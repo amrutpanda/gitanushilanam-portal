@@ -11,6 +11,12 @@
 		"enabled": true
 	},
 	"upload_source_maps": true,
+	"queues": {
+		"producers": [{ "binding": "EMAIL_CAMPAIGNS", "queue": "gitanushilanam-email-campaigns" }],
+		"consumers": [{ "queue": "gitanushilanam-email-campaigns", "max_batch_size": 1,
+			"max_batch_timeout": 1, "max_concurrency": 1, "max_retries": 5, "retry_delay": 60 }]
+	},
+	"triggers": { "crons": ["*/5 * * * *"] },
 	"d1_databases": [
 		{
 			"binding": "gitanushilanam_db",

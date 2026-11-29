@@ -10,6 +10,7 @@ export interface Env {
     TURNSTILE_SECRET_KEY: string;
     RESEND_API_KEY: string;
     REGISTRATION_DEADLINE: string;
+    EMAIL_CAMPAIGNS?: Queue<{ campaign_id: string }>;
 }
 
 interface TurnstileResult {

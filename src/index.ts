@@ -8,6 +8,8 @@ import { handleInstituteRegistration, validateInstituteEdit } from "./institute-
 import { handleSchoolQuizUploads } from "./school-quiz-uploads";
 import { handleMentorRoutes } from "./mentor-routes";
 import { handleCompetitionSubmissions } from "./competition-submissions";
+import { handleEmailCampaigns } from "./admin-email-campaigns";
+import { handleEmailCampaignQueue, recoverEmailCampaigns, type EmailCampaignMessage } from "./email-campaign-worker";
 import {
     ADMIN_EMAIL_MAX_RECIPIENTS,
     type AdminEmailParticipant,
@@ -455,6 +457,12 @@ function normalizeFilter(value: string | null, maximumLength: number): string {
 }
 
 export default {
+    async queue(batch: MessageBatch<EmailCampaignMessage>, env: Env) {
+        await handleEmailCampaignQueue(batch, env);
+    },
+    async scheduled(_event: ScheduledController, env: Env) {
+        await recoverEmailCampaigns(env);
+    },
     async fetch(request: Request, env: Env): Promise<Response> {
         const url = new URL(request.url);
 
@@ -465,6 +473,10 @@ export default {
                 status: 204,
                 headers: getCorsHeaders(request)
             });
+        }
+
+        if (url.pathname === "/admin/api/email-campaigns" || url.pathname.startsWith("/admin/api/email-campaigns/")) {
+            return handleEmailCampaigns(request, env, requireSuperAdminSession);
         }
 
         if (url.pathname === "/api/institute/register" && request.method === "POST") {
@@ -2215,4 +2227,4 @@ export default {
             message: "Not Found"
         }, 404);
     }
-} satisfies ExportedHandler<Env>;
+} satisfies ExportedHandler<Env, EmailCampaignMessage>;
