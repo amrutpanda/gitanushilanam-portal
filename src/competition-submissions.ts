@@ -1,6 +1,6 @@
 import { type Env, ValidationError, jsonResponse, isAllowedOrigin } from './registration-support';
 import { submissionParticipant, participantSubmissionLogin, participantSubmissionLogout } from './participant-submission-auth';
-import { submissionCompetitions, competitionNames, readCompetition, closesAt, canSubmit, driveFileLink, readSubmissionJson,
+import { submissionCompetitions, competitionNames, readCompetition, closesAt, canSubmit, driveFileLink, reelVideoLink, readSubmissionJson,
     submissionHash, requestId, submissionColumns, type SubmissionParticipant, type SubmissionRecord, type SubmissionCompetition } from './submission-support';
 import { listCompetitionSubmissions, submissionHistory } from './submission-admin';
 
@@ -26,7 +26,7 @@ async function save(request: Request, env: Env, participant: SubmissionParticipa
     const data = await readSubmissionJson(request), key = requestId(data.request_id), revision = data.expected_revision;
     if (data.action !== 'save' && data.action !== 'remove') throw new ValidationError('Choose save or remove.');
     if (typeof revision !== 'number' || !Number.isSafeInteger(revision) || revision < 0) throw new ValidationError('Please reload your saved submission and retry.');
-    const link = data.action === 'save' ? driveFileLink(data.link) : null;
+    const link = data.action === 'save' ? (competition === 'animated_bg_video' ? reelVideoLink(data.link) : driveFileLink(data.link)) : null;
     const fingerprint = await submissionHash(JSON.stringify([participant.id, competition, revision, data.action, link]));
     const db = env.gitanushilanam_db;
     async function receipt(): Promise<Response | null> {

@@ -1,13 +1,34 @@
 import { env } from 'cloudflare:test';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from '../src/index';
-import { closesAt, driveFileLink } from '../src/submission-support';
+import { closesAt, driveFileLink, reelVideoLink } from '../src/submission-support';
 
 const migrations = import.meta.glob('../migrations/*.sql', { eager: true, query: '?raw', import: 'default' });
 const db = env.gitanushilanam_db, origin = 'https://gitanushilanam.net';
 const testEnv = { ...env, TURNSTILE_SECRET_KEY: 'test', RESEND_API_KEY: 'test' };
 const shloka = 'shloka_recitation', reel = 'animated_bg_video';
 const video1 = 'https://drive.google.com/file/d/firstVideo12345/view', video2 = 'https://drive.google.com/file/d/secondVideo12345/view';
+const reelLinks = [
+    video1,
+    'https://drive.google.com/open?id=firstVideo12345&usp=sharing&resourcekey=0-abc',
+    'https://drive.google.com/file/u/0/d/firstVideo12345/preview',
+    'https://www.youtube.com/watch?v=video123456&t=10',
+    'https://m.youtube.com/shorts/video123456',
+    'https://youtu.be/video123456?si=share-token',
+    'https://www.instagram.com/reel/Reel123/?igsh=share-token',
+    'https://www.instagram.com/p/Post123/',
+    'https://www.facebook.com/reel/1234567890',
+    'https://m.facebook.com/watch/?v=1234567890',
+    'https://www.facebook.com/share/v/Share123/',
+    'https://fb.watch/Video123/',
+    'https://www.dropbox.com/scl/fi/file123/reel.mp4?rlkey=access-key&dl=0',
+    'https://dl.dropboxusercontent.com/s/file123/reel.mp4',
+    'https://db.tt/Share123',
+    'https://onedrive.live.com/?id=FILE123&cid=OWNER123&authkey=access-key',
+    'https://1drv.ms/v/s!Owner123/File123?e=Share123',
+    'https://school-my.sharepoint.com/:v:/g/personal/participant_school_com/File123?e=Share123',
+    'http://www.youtube.com/watch?v=video123456'
+];
 function api(path: string, method = 'GET', data?: unknown, token?: string, requestOrigin = origin) {
     return worker.fetch(new Request('https://example.com' + path, { method, headers: { Origin: requestOrigin,
         ...(data ? { 'Content-Type': 'application/json' } : {}), ...(token ? { Authorization: 'Bearer ' + token } : {}) },
@@ -97,6 +118,62 @@ describe('Participant submission login', () => {
     });
 });
 describe('Saving and replacing competition links', () => {
+    it.each(reelLinks)('accepts and preserves a supported Reel sharing link: %s', link => {
+        expect(reelVideoLink('  ' + link + '  ')).toBe(link);
+    });
+    it.each([
+        'https://vimeo.com/123456', 'https://example.com/reel.mp4', 'https://bit.ly/Video123',
+        'https://youtube.com.evil.example/watch?v=123', 'https://notfacebook.com/reel/123',
+        'https://evilsharepoint.com/:v:/123', 'https://drive.google.com.evil.example/file/d/123/view',
+        'https://drive.google.com/drive/folders/firstVideo12345',
+        'https://drive.google.com/drive/u/0/folders/firstVideo12345',
+        'https://drive.google.com/drive/%66olders/firstVideo12345',
+        'https://drive.google.com/drive/home', 'https://www.youtube.com/',
+        'https://user:password@www.youtube.com/watch?v=123', 'https://youtube.com@evil.example/video',
+        'https://www.youtube.com:8080/watch?v=123', 'javascript:alert(1)', 'data:text/html,video',
+        'file:///video.mp4', 'ftp://www.dropbox.com/video.mp4', 'www.youtube.com/watch?v=123',
+        'https://you\ntube.com/watch?v=123', 'https://youtube.com\\@evil.example/video',
+        'https://l.facebook.com/l.php?u=https%3A%2F%2Fexample.com',
+        'https://www.youtube.com/redirect?q=https%3A%2F%2Fexample.com'
+    ])('rejects an unsupported or malformed Reel link: %s', link => {
+        expect(() => reelVideoLink(link)).toThrow();
+    });
+    it('supports long sharing tokens and rejects empty, non-text or oversized links', () => {
+        const link = 'https://onedrive.live.com/?id=FILE123&authkey=' + 'a'.repeat(3000);
+        expect(reelVideoLink(link)).toBe(link);
+        for (const invalid of ['', '  ', null, 123, 'https://youtu.be/' + 'a'.repeat(8192)]) {
+            expect(() => reelVideoLink(invalid)).toThrow();
+        }
+    });
+    it('saves and replaces supported Reel links without contacting the video providers', async () => {
+        const token = await session();
+        vi.mocked(globalThis.fetch).mockClear();
+        for (const [revision, link] of reelLinks.entries()) {
+            const response = await change(token, reel, revision, link);
+            expect(response.status).toBe(200);
+            expect(await response.json()).toMatchObject({ submission: { link, revision: revision + 1 } });
+        }
+        expect(globalThis.fetch).not.toHaveBeenCalled();
+        const result = await (await api('/api/participant-submissions', 'GET', undefined, token)).json<any>();
+        expect(result.competitions.find((c: any) => c.key === reel).submission.link).toBe(reelLinks.at(-1));
+        const reviewer = await admin('judge');
+        const review = await (await api('/admin/api/submissions', 'GET', undefined, reviewer)).json<any>();
+        expect(review.participants[0].reel_link).toBe(reelLinks.at(-1));
+    });
+    it('keeps the saved Reel and history when an unsupported provider or Drive folder is submitted', async () => {
+        const token = await session();
+        await change(token, reel, 0, reelLinks[3]);
+        for (const link of ['https://vimeo.com/12345', 'https://drive.google.com/drive/folders/firstVideo12345']) {
+            expect((await change(token, reel, 1, link)).status).toBe(400);
+        }
+        expect(await db.prepare('SELECT link FROM competition_submissions WHERE competition=?').bind(reel).first<string>('link')).toBe(reelLinks[3]);
+        expect(await db.prepare('SELECT COUNT(*) AS n FROM competition_submission_history').first<number>('n')).toBe(1);
+    });
+    it('continues to require a Google Drive file for Shloka Recitation', async () => {
+        const response = await change(await session(), shloka, 0, reelLinks[3]);
+        expect(response.status).toBe(400);
+        expect(await response.json()).toMatchObject({ message: 'Use an HTTPS Google Drive file-sharing link.' });
+    });
     it('keeps one link per competition with independent revisions', async () => {
         const token=await session();
         expect((await change(token)).status).toBe(200);

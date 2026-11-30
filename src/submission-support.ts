@@ -42,6 +42,37 @@ export function driveFileLink(value: unknown): string {
     }
     return canonical.href;
 }
+const reelLinkDomains = [
+    'youtube.com', 'youtu.be', 'instagram.com', 'facebook.com', 'fb.watch',
+    'dropbox.com', 'dropboxusercontent.com', 'db.tt',
+    'onedrive.live.com', 'onedrive.com', '1drv.ms', 'sharepoint.com'
+];
+export function reelVideoLink(value: unknown): string {
+    const text = readRequiredText(value, 'Video link', 8192);
+    let url: URL;
+    try { url = new URL(text); } catch { throw new ValidationError('Paste a complete video link starting with https:// or http://.'); }
+    if (!/^https?:\/\//iu.test(text) || /[\u0000-\u0020\u007f\\]/u.test(text) ||
+        !['https:', 'http:'].includes(url.protocol) || url.username || url.password || url.port) {
+        throw new ValidationError('Use a complete HTTP or HTTPS video link without login details or a custom port.');
+    }
+    const host = url.hostname;
+    if (host === 'drive.google.com' || host === 'www.drive.google.com') {
+        // Check only the sharing URL format. No file or permission requests are made.
+        const file = url.pathname.match(/^\/file\/(?:u\/\d+\/)?d\/([A-Za-z0-9_-]{1,200})(?:\/(?:view|preview|edit))?\/?$/u);
+        const id = file?.[1] || (/^\/(?:u\/\d+\/)?(?:open|uc)\/?$/u.test(url.pathname) ? url.searchParams.get('id') : null);
+        if (!id || !/^[A-Za-z0-9_-]{1,200}$/u.test(id)) {
+            throw new ValidationError('For Google Drive, share the individual video file link. Google Drive folder links are not accepted.');
+        }
+    } else if (!reelLinkDomains.some(domain => host === domain || host.endsWith('.' + domain))) {
+        throw new ValidationError('Supported links only: Google Drive video files, YouTube, Instagram, Facebook, Dropbox and OneDrive.');
+    }
+    if (['l.facebook.com', 'lm.facebook.com', 'l.instagram.com'].includes(host) || /^\/(?:redirect|l\.php)(?:\/|$)/iu.test(url.pathname)) {
+        throw new ValidationError('Paste the video sharing link itself, rather than a link that redirects to another website.');
+    }
+    if (url.pathname === '/' && !url.search) throw new ValidationError('Paste the link to your video or file, rather than the platform home page.');
+    // Preserve sharing tokens, resource keys and playback timestamps exactly as copied.
+    return text;
+}
 export async function readSubmissionJson(request: Request): Promise<Record<string, unknown>> {
     if (!/^application\/json(?:\s*;|$)/iu.test(request.headers.get('Content-Type') || '')) throw new ValidationError('Please submit the form as JSON.');
     if (!request.body) throw new ValidationError('Please complete the form.');
