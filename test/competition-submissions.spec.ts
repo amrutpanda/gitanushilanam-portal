@@ -1,12 +1,16 @@
 import { env } from 'cloudflare:test';
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from '../src/index';
-import { closesAt, driveFileLink, reelVideoLink } from '../src/submission-support';
+import { closesAt, driveFileLink, reelVideoLink, submissionCompetitions } from '../src/submission-support';
 
 const migrations = import.meta.glob('../migrations/*.sql', { eager: true, query: '?raw', import: 'default' });
 const db = env.gitanushilanam_db, origin = 'https://gitanushilanam.net';
 const testEnv = { ...env, TURNSTILE_SECRET_KEY: 'test', RESEND_API_KEY: 'test' };
 const shloka = 'shloka_recitation', reel = 'animated_bg_video';
+const originalDeadlines = { [shloka]: submissionCompetitions[shloka].deadline, [reel]: submissionCompetitions[reel].deadline };
+afterEach(() => {
+    for (const competition of [shloka, reel] as const) submissionCompetitions[competition].deadline = originalDeadlines[competition];
+});
 const video1 = 'https://drive.google.com/file/d/firstVideo12345/view', video2 = 'https://drive.google.com/file/d/secondVideo12345/view';
 const reelLinks = [
     video1,
@@ -253,8 +257,20 @@ describe('Saving and replacing competition links', () => {
         expect((await change(token,'treasure_hunt')).status).toBe(400);
         expect((await change(token,'bhagavad_gita_quiz')).status).toBe(400);
     });
-    it.each([shloka,reel])('locks saves and removals at the exact deadline for %s, while allowing retry recovery and viewing', async competition=>{
-        const end=closesAt(competition as any);vi.spyOn(Date,'now').mockReturnValue(end-1);
+    it.each([shloka,reel] as const)('keeps %s open beyond the former cutoff while its new deadline is pending', async competition => {
+        expect(submissionCompetitions[competition].deadline).toBeNull();
+        expect(closesAt(competition)).toBeNull();
+        vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2030-12-15T00:00:00+05:30'));
+        const token = await session();
+        const result = await (await api('/api/participant-submissions', 'GET', undefined, token)).json<any>();
+        expect(result.competitions.find((item: any) => item.key === competition)).toMatchObject({ deadline: null, closed: false });
+        expect((await change(token, competition)).status).toBe(200);
+        expect((await change(token, competition, 1, video2)).status).toBe(200);
+        expect((await change(token, competition, 2, null)).status).toBe(200);
+    });
+    it.each([shloka,reel] as const)('locks saves and removals at the exact deadline for %s, while allowing retry recovery and viewing', async competition=>{
+        submissionCompetitions[competition].deadline = '2030-12-20T23:59:59+05:30';
+        const end=closesAt(competition)!;vi.spyOn(Date,'now').mockReturnValue(end-1);
         const token=await session(),key=crypto.randomUUID();expect((await change(token,competition,0,video1,key)).status).toBe(200);
         vi.spyOn(Date,'now').mockReturnValue(end);
         expect((await change(token,competition,1,video2)).status).toBe(410);

@@ -15,9 +15,10 @@ async function overview(request: Request, env: Env, participant: SubmissionParti
         server_time: new Date().toISOString(), competitions: Object.entries(competitionNames).filter(([key]) => participant[key as keyof typeof competitionNames] === 1)
             .map(([key, name]) => {
                 const supported = key === 'shloka_recitation' || key === 'animated_bg_video', eligible = supported && canSubmit(participant, key);
+                const deadline = supported ? closesAt(key) : null;
                 return { key, name, accepts_links: eligible, page: eligible ? submissionCompetitions[key].page : null,
                     deadline: supported ? submissionCompetitions[key].deadline : null,
-                    closed: supported ? Date.now() >= closesAt(key) : false,
+                    closed: deadline !== null && Date.now() >= deadline,
                     submission: eligible ? result.results.find(row => row.competition === key) || null : null };
             }) });
 }
@@ -38,7 +39,8 @@ async function save(request: Request, env: Env, participant: SubmissionParticipa
     }
     const previous = await receipt(); if (previous) return previous;
     const deadline = closesAt(competition);
-    if (Date.now() >= deadline) return jsonResponse(request, { success: false, code: 'submission_closed', message: 'The submission deadline has passed. Saved links remain available to view.' }, 410);
+    if (deadline !== null && Date.now() >= deadline) return jsonResponse(request, { success: false, code: 'submission_closed', message: 'The submission deadline has passed. Saved links remain available to view.' }, 410);
+    const deadlineSeconds = deadline === null ? null : deadline / 1000;
     const timestamp = new Date().toISOString();
     // The revision, eligibility and clock checks are part of the write. A stale tab
     // or delayed request cannot overwrite a newer entry or extend the deadline.
@@ -49,21 +51,21 @@ async function save(request: Request, env: Env, participant: SubmissionParticipa
             SELECT ?, ?, ?, 1, ?, ?, ?, ? WHERE
                 ? = COALESCE((SELECT revision FROM competition_submissions WHERE registration_id = ? AND competition = ?), 0)
                 AND (? = 'save' OR EXISTS (SELECT 1 FROM competition_submissions WHERE registration_id = ? AND competition = ? AND link IS NOT NULL))
-                AND unixepoch('now') < ?
+                AND (? IS NULL OR unixepoch('now') < ?)
                 AND EXISTS (SELECT 1 FROM registrations WHERE id = ? AND registration_type = 'individual' AND ${competition} = 1 AND email = ? COLLATE NOCASE AND phone = ?)
             ON CONFLICT(registration_id, competition) DO UPDATE SET
                 link = excluded.link, revision = competition_submissions.revision + 1, updated_at = excluded.updated_at,
                 request_id = excluded.request_id, request_hash = excluded.request_hash
             RETURNING ${submissionColumns}`)
             .bind(participant.id, competition, link, timestamp, timestamp, key, fingerprint, revision, participant.id, competition,
-                data.action, participant.id, competition, deadline / 1000, participant.id, participant.email, participant.phone).first<SubmissionRecord>();
+                data.action, participant.id, competition, deadlineSeconds, deadlineSeconds, participant.id, participant.email, participant.phone).first<SubmissionRecord>();
     } catch (error) {
         const retry = await receipt(); if (retry) return retry;
         throw error;
     }
     if (!record) {
         const retry = await receipt(); if (retry) return retry;
-        if (Date.now() >= deadline) return jsonResponse(request, { success: false, code: 'submission_closed', message: 'The submission deadline has passed.' }, 410);
+        if (deadline !== null && Date.now() >= deadline) return jsonResponse(request, { success: false, code: 'submission_closed', message: 'The submission deadline has passed.' }, 410);
         return jsonResponse(request, { success: false, code: 'submission_conflict', message: 'Your saved submission or registration changed. Reload it before saving again.' }, 409);
     }
     return jsonResponse(request, { success: true, already_saved: false, applied_revision: record.revision, submission: record });

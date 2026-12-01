@@ -1,10 +1,11 @@
 import { ValidationError, readRequiredText } from './registration-support';
 
-export const submissionCompetitions = {
-    shloka_recitation: { name: 'Shloka Recitation', deadline: '2026-12-06T23:59:59+05:30', page: 'shloka-submission.html' },
-    animated_bg_video: { name: 'Gita Reel Making', deadline: '2026-12-10T23:59:59+05:30', page: 'reel-submission.html' }
-} as const;
-export type SubmissionCompetition = keyof typeof submissionCompetitions;
+export type SubmissionCompetition = 'shloka_recitation' | 'animated_bg_video';
+// A null deadline keeps submissions open while the revised schedule is pending.
+export const submissionCompetitions: Record<SubmissionCompetition, { name: string; deadline: string | null; page: string }> = {
+    shloka_recitation: { name: 'Shloka Recitation', deadline: null, page: 'shloka-submission.html' },
+    animated_bg_video: { name: 'Gita Reel Making', deadline: null, page: 'reel-submission.html' }
+};
 export const competitionNames = {
     bhagavad_gita_quiz: 'Bhagavad Gita Quiz', shloka_recitation: 'Shloka Recitation',
     animated_bg_video: 'Gita Reel Making', treasure_hunt: 'Treasure Hunt'
@@ -20,7 +21,10 @@ export function readCompetition(value: string): SubmissionCompetition {
     if (value !== 'shloka_recitation' && value !== 'animated_bg_video') throw new ValidationError('Link submissions are available only for Shloka Recitation and Gita Reel Making.');
     return value;
 }
-export function closesAt(competition: SubmissionCompetition): number { return Date.parse(submissionCompetitions[competition].deadline) + 1000; }
+export function closesAt(competition: SubmissionCompetition): number | null {
+    const deadline = submissionCompetitions[competition].deadline;
+    return deadline === null ? null : Date.parse(deadline) + 1000;
+}
 export function canSubmit(participant: SubmissionParticipant, competition: SubmissionCompetition): boolean {
     return participant.registration_type === 'individual' && participant[competition] === 1;
 }

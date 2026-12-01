@@ -219,6 +219,16 @@ describe("Registration API", () => {
         log.mockRestore();
     });
 
+    it.each(['2026-12-01T12:00:00+05:30', '2026-12-14T23:59:59+05:30'])("accepts individual registrations during the extended window at %s", async now => {
+        expect(env.REGISTRATION_DEADLINE).toBe('2026-12-14T23:59:59+05:30');
+        vi.spyOn(Date, 'now').mockReturnValue(Date.parse(now));
+        expect((await submit(validRegistration, { REGISTRATION_DEADLINE: env.REGISTRATION_DEADLINE })).status).toBe(200);
+    });
+    it("closes individual registration after 14 December IST", async () => {
+        vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-15T00:00:00+05:30'));
+        expect((await submit(validRegistration, { REGISTRATION_DEADLINE: env.REGISTRATION_DEADLINE })).status).toBe(410);
+        expect(await db.prepare('SELECT COUNT(*) FROM registrations').first<number>('COUNT(*)')).toBe(0);
+    });
     it("closes registration after the configured deadline without exposing the date", async () => {
         const response = await submit(validRegistration, {
             REGISTRATION_DEADLINE: "2000-11-01T23:59:59+05:30"
@@ -458,6 +468,15 @@ describe("Institute registration", () => {
     ])("rejects %s without saving", async (_label, changes) => {
         expect((await institute(changes)).status).toBe(400);
         expect(await db.prepare("SELECT COUNT(*) FROM registrations").first("COUNT(*)")).toBe(0);
+    });
+    it.each(['2026-12-01T12:00:00+05:30', '2026-12-14T23:59:59+05:30'])("accepts school registrations during the extended window at %s", async now => {
+        vi.spyOn(Date, 'now').mockReturnValue(Date.parse(now));
+        expect((await institute({}, { REGISTRATION_DEADLINE: env.REGISTRATION_DEADLINE })).status).toBe(200);
+    });
+    it("closes new school registrations after 14 December IST", async () => {
+        vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-15T00:00:00+05:30'));
+        expect((await institute({}, { REGISTRATION_DEADLINE: env.REGISTRATION_DEADLINE })).status).toBe(410);
+        expect(await db.prepare('SELECT COUNT(*) FROM registrations').first<number>('COUNT(*)')).toBe(0);
     });
     it("enforces origin, Turnstile and deadline checks", async () => {
         expect((await institute({}, {}, "https://elsewhere.example")).status).toBe(403);
