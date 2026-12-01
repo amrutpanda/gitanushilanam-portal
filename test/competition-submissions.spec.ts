@@ -258,6 +258,7 @@ describe('Saving and replacing competition links', () => {
         expect((await change(token,'bhagavad_gita_quiz')).status).toBe(400);
     });
     it.each([shloka,reel] as const)('keeps %s open beyond the former cutoff while its new deadline is pending', async competition => {
+        submissionCompetitions[competition].deadline = null;
         expect(submissionCompetitions[competition].deadline).toBeNull();
         expect(closesAt(competition)).toBeNull();
         vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2030-12-15T00:00:00+05:30'));
@@ -269,14 +270,23 @@ describe('Saving and replacing competition links', () => {
         expect((await change(token, competition, 2, null)).status).toBe(200);
     });
     it.each([shloka,reel] as const)('locks saves and removals at the exact deadline for %s, while allowing retry recovery and viewing', async competition=>{
-        submissionCompetitions[competition].deadline = '2030-12-20T23:59:59+05:30';
+        expect(submissionCompetitions[competition].deadline).toBe(competition === shloka ? '2026-12-16T23:59:59+05:30' : '2026-12-17T23:59:59+05:30');
         const end=closesAt(competition)!;vi.spyOn(Date,'now').mockReturnValue(end-1);
         const token=await session(),key=crypto.randomUUID();expect((await change(token,competition,0,video1,key)).status).toBe(200);
+        const open = await (await api('/api/participant-submissions','GET',undefined,token)).json<any>();
+        expect(open.competitions.find((item: any) => item.key === competition)).toMatchObject({ deadline: submissionCompetitions[competition].deadline, closed: false });
         vi.spyOn(Date,'now').mockReturnValue(end);
         expect((await change(token,competition,1,video2)).status).toBe(410);
         expect((await change(token,competition,1,null)).status).toBe(410);
         expect((await change(token,competition,0,video1,key)).status).toBe(200);
-        expect((await api('/api/participant-submissions','GET',undefined,token)).status).toBe(200);
+        const closed = await (await api('/api/participant-submissions','GET',undefined,token)).json<any>();
+        expect(closed.competitions.find((item: any) => item.key === competition)).toMatchObject({ closed: true, submission: { link: video1 } });
+    });
+    it('closes Shloka while keeping Reel submissions open on 17 December IST', async () => {
+        vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-17T12:00:00+05:30'));
+        const token = await session();
+        expect((await change(token, shloka)).status).toBe(410);
+        expect((await change(token, reel)).status).toBe(200);
     });
     it('remains independent of the registration closing date',async()=>{
         const token=await session();

@@ -3,8 +3,8 @@ import { ValidationError, readRequiredText } from './registration-support';
 export type SubmissionCompetition = 'shloka_recitation' | 'animated_bg_video';
 // A null deadline keeps submissions open while the revised schedule is pending.
 export const submissionCompetitions: Record<SubmissionCompetition, { name: string; deadline: string | null; page: string }> = {
-    shloka_recitation: { name: 'Shloka Recitation', deadline: null, page: 'shloka-submission.html' },
-    animated_bg_video: { name: 'Gita Reel Making', deadline: null, page: 'reel-submission.html' }
+    shloka_recitation: { name: 'Shloka Recitation', deadline: '2026-12-16T23:59:59+05:30', page: 'shloka-submission.html' },
+    animated_bg_video: { name: 'Gita Reel Making', deadline: '2026-12-17T23:59:59+05:30', page: 'reel-submission.html' }
 };
 export const competitionNames = {
     bhagavad_gita_quiz: 'Bhagavad Gita Quiz', shloka_recitation: 'Shloka Recitation',
