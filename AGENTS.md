@@ -39,3 +39,6 @@ If the application uses Durable Objects or Workflows, refer to the relevant best
 
 - Durable Objects: https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/
 - Workflows: https://developers.cloudflare.com/workflows/build/rules-of-workflows/
+- Don't run all the test for all codes when a feature is changed. Only run test for specific feature we have implemented. 
+  If things don't work out then report to user and user will instruct what to do.
+- Only take those files in consideration which are getting affected by the change not the entire codebase.
