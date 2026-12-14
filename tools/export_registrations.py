@@ -2,7 +2,7 @@
 
 Requires Python 3.10+, openpyxl and Poppler (pdftotext).
 From a logged-in project checkout, with the project dependencies installed:
-    python3 tools/export_registrations.py .backups/registration-export --remote
+    python3 tools/export_registrations.py exports/ --remote
 For an existing Wrangler JSON snapshot, use --snapshot FILE instead of --remote.
 The PDF can be supplied offline with --directory-pdf FILE.
 """
