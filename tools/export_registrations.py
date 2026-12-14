@@ -5,6 +5,7 @@ From a logged-in project checkout, with the project dependencies installed:
     python3 tools/export_registrations.py exports/ --remote
 For an existing Wrangler JSON snapshot, use --snapshot FILE instead of --remote.
 The PDF can be supplied offline with --directory-pdf FILE.
+The shareable JNV sheet includes only published school contacts and student counts.
 """
 import argparse
 import hashlib
@@ -22,6 +23,11 @@ from urllib.request import urlopen
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
+
+if __package__:
+    from . import jnv_summary
+else:
+    import jnv_summary
 
 DIRECTORY_URL = "https://www.indiacustomercare.com/sites/default/files/Directory-23-2024_0.pdf"
 GROUPS = {"sub_junior": "Sub-junior", "junior": "Junior", "senior": "Senior", "youth_adult": "Youth / Adult"}
@@ -263,6 +269,35 @@ def sheet(book, name, headings, records, widths):
     return ws
 
 
+def summary_counts(rows, schools, index, matches):
+    mailboxes = defaultdict(set)
+    for key, school in schools.items():
+        for email in school["email"]:
+            mailboxes[email.casefold()].add(key)
+    students = Counter()
+    for row in rows:
+        location = tuple(str(row[k] or "") for k in ("institution_organization", "state", "city"))
+        institution, state, city = map(norm, location)
+        campus, basis = matches.get(location, (None, ""))
+        if not campus:
+            mailbox = mailboxes.get((row["email"] or "").strip().casefold(), set())
+            local = index.get(state_key(state), {}).get(city, set())
+            if len(mailbox & local) == 1:
+                campus = next(iter(mailbox & local))
+        if not campus and location not in matches:
+            continue
+        if not campus:
+            variants = {key for phrase, key in jnv_summary.CAMPUS_SPELLINGS.items()
+                        if f" {phrase} " in f" {institution} "}
+            if len(variants) == 1:
+                campus = next(iter(variants))
+        if not campus or basis == "Registration city and state (inferred)":
+            campus = jnv_summary.CAMPUS_LOCATIONS.get((state, city), campus)
+        if campus:
+            students[campus] += int(row["participant_group"] != "youth_adult")
+    return students
+
+
 def generate(rows, schools, out):
     book = Workbook()
     book.remove(book.active)
@@ -338,6 +373,11 @@ def generate(rows, schools, out):
         ("Registration names", "Spelling variants were matched locally. A blank directory entry means unresolved."),
     ], [34,110])
     book.save(out / "JNV school contacts.xlsx")
+    matches = {(name, state, city): (key, basis) for key, name, state, city, basis in candidates}
+    counts = summary_counts(rows, schools, index, matches)
+    records = [jnv_summary.contact_row(key, schools[key], state_key(schools[key]["state"]), count, DIRECTORY_URL)
+               for key, count in counts.items()]
+    jnv_summary.write_workbook(records, out)
     print(f"{len(rows)} registrations, {sum(candidates.values())} JNV name matches, {len(keys)} campuses,"
           f" {len(email_rows)} distinct published emails, {sum(review.values())} registrations need review.")
 
