@@ -1,5 +1,6 @@
 import { type Env, jsonResponse } from './registration-support';
 import { submissionHash } from './submission-support';
+import { schoolDisplayNameSql } from './school-display-name';
 
 export interface SchoolParticipant {
     registration_type: 'school';
@@ -65,7 +66,7 @@ export async function schoolLogin(request: Request, env: Env, email: string, id:
 
 export function schoolParticipant(db: D1Database, hash: string, now: number): Promise<SchoolParticipant | null> {
     // Recheck the issued credentials and use the latest Super Admin corrections.
-    return db.prepare(`SELECT 'school' AS registration_type, r.registration_no, r.school_id, s.name AS school_name,
+    return db.prepare(`SELECT 'school' AS registration_type, r.registration_no, r.school_id, ${schoolDisplayNameSql} AS school_name,
             r.name, r.email, r.participant_group
         FROM school_student_sessions a
         JOIN school_students t ON t.registration_no = a.registration_no AND t.login_digest = a.login_digest AND t.email = a.email

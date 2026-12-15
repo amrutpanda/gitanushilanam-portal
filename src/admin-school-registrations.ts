@@ -4,6 +4,7 @@ import {
 } from "./registration-support";
 import { readSubmissionJson } from "./submission-support";
 import { rosterWorkbook } from "./school-roster-workbook";
+import { schoolDisplayNameSql } from "./school-display-name";
 
 const ROOT = "/admin/api/school-registrations";
 const PAGE_SIZE = 30;
@@ -77,7 +78,7 @@ async function list(request: Request, db: D1Database, input: Input, download: bo
         throw new ValidationError("Invalid page number.");
     }
     const { sql, values } = filters(input);
-    const query = db.prepare(`SELECT r.school_id, s.name AS school_name, s.state, s.district, s.place,
+    const query = db.prepare(`SELECT r.school_id, ${schoolDisplayNameSql} AS school_name, s.state, s.district, s.place,
         r.registration_no, r.name, r.email, r.participant_group, r.gender, r.age, r.phone, r.whatsapp,
         r.login_issued, r.review_reason, r.source_batch, r.source_row, r.revision, r.corrected_at
         ${sql} ORDER BY s.name COLLATE NOCASE, r.school_id, r.student_no LIMIT ? OFFSET ?`)
@@ -89,7 +90,7 @@ async function list(request: Request, db: D1Database, input: Input, download: bo
         return rosterWorkbook(request, results);
     }
     const [schools, count, rows] = await db.batch([
-        db.prepare(`SELECT s.school_id, s.name, s.state, s.district, s.place,
+        db.prepare(`SELECT s.school_id, ${schoolDisplayNameSql} AS name, s.state, s.district, s.place,
                     COUNT(t.registration_no) AS total, COUNT(t.login_digest) AS issued
                     FROM schools s LEFT JOIN school_students t ON t.school_id = s.school_id
                     GROUP BY s.school_id ORDER BY s.name COLLATE NOCASE, s.school_id`),

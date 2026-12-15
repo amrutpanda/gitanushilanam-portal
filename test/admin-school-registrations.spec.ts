@@ -95,6 +95,18 @@ describe("Super Admin school registrations", () => {
         expect(xml).not.toContain("1000200001");
         expect(xml).not.toContain("0".repeat(64));
     });
+    it("uses the Kalukheda workbook label in the school selector, student rows and Excel", async () => {
+        await db.prepare("UPDATE schools SET name='JNV Ratlam I', place='Kalukheda' WHERE school_id=10001").run();
+        const label = "JNV Ratlam I - Kalukheda";
+        const result = await lookup({school_id:"10001"});
+        expect(result.schools.find(s => s.school_id === 10001)?.name).toBe(label);
+        expect(result.schools.find(s => s.school_id === 10002)?.name).toBe("School 10002");
+        expect(result.students[0]).toMatchObject({school_name: label, place: "Kalukheda"});
+        const response = await send({school_id:"10001"}, "/export");
+        const files = unzipSync(new Uint8Array(await response.arrayBuffer()));
+        const xml = strFromU8(files["xl/worksheets/sheet1.xml"]);
+        expect(xml.split("<t>" + label + "</t>").length - 1).toBe(31);
+    });
     it("records corrections in the school DB, rejects stale edits and protects login data", async () => {
         const data = { revision:0, name:"Updated", gender:"Female", age:14, participant_group:"senior", phone:"9999999999", whatsapp:null };
         const path = "/1000100001";

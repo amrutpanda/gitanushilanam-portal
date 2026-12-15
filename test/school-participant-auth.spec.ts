@@ -83,6 +83,13 @@ describe('School participant login', () => {
         expect((await login(Number(id))).status).toBe(400);
         expect((await login('+91 ' + id + '0')).status).toBe(400);
     });
+    it('shows the Kalukheda campus on the participant dashboard without changing the registration number', async () => {
+        await db.prepare("UPDATE schools SET name='JNV Ratlam I', place='Kalukheda' WHERE school_id=10001").run();
+        const overview = await api('', undefined, await session());
+        expect(await overview.json()).toMatchObject({
+            participant: { id: '1000100001', phone: 'JNV Ratlam I - Kalukheda' },
+        });
+    });
     it('distinguishes students with the same email and rejects attempts to submit video links', async () => {
         const one = await session(), two = await session('+44 ' + other);
         const result = await (await api('', undefined, two)).json<any>();
