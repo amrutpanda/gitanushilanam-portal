@@ -2,19 +2,20 @@ import { env } from 'cloudflare:test';
 import { beforeAll, beforeEach, describe, it, expect } from 'vitest';
 import worker from '../src/index';
 import schema from '../migrations-quiz/0001_quiz.sql?raw';
+import countsOnly from '../migrations-quiz/0002_demo_counts_only.sql?raw';
 import school from '../migrations-school-students/0001_school_students.sql?raw';
 import roster from '../migrations-school-students/0002_school_admin.sql?raw';
 import login from '../migrations-school-students/0003_school_login.sql?raw';
 import { submissionHash } from '../src/submission-support';
 import { expireQuizAttempts } from '../src/quiz-session';
-import { DEMO, TOTAL_MS, SAVE_MS } from '../src/quiz-support';
+import { DEMO, TOTAL_MS } from '../src/quiz-support';
 
 const quiz = env.QUIZ_DB, users = env.gitanushilanam_db, schools = env.SCHOOL_STUDENTS_DB;
 const testEnv = {...env, TURNSTILE_SECRET_KEY: 'test', RESEND_API_KEY: 'test'};
 const regular = 'a'.repeat(64), student = 'school.'+'b'.repeat(64), excluded = 'c'.repeat(64);
 const sample = Array(15).fill(1);
 sample[1] = 3;
-const input = () => ({id: crypto.randomUUID(), language: 'en'});
+const input = () => ({id: crypto.randomUUID(), language: 'en', previous: 0});
 async function call(endpoint: string, data: object = {}, token = regular, origin = 'https://gitanushilanam.net') {
     const response = await worker.fetch(new Request('https://example.com/api/quiz/demo/'+endpoint, {
         method: 'POST', headers: {Origin: origin, 'Content-Type':'application/json', Authorization:'Bearer '+token},
@@ -26,8 +27,8 @@ async function call(endpoint: string, data: object = {}, token = regular, origin
     return { code: response.status, ...body };
 }
 beforeAll(async () => {
-    for (const [db, sql] of [[quiz,schema],[schools,school],[schools,roster],[schools,login]] as const) {
-        for (const stmt of sql.replace(/--.*$/gmu,'').split(';')) if (stmt.trim()) await db.prepare(stmt).run();
+    for (const [db, sql] of [[quiz,schema],[quiz,countsOnly],[schools,school],[schools,roster],[schools,login]] as const) {
+        for (const stmt of sql.replace(/--.*$/gmu,'').split(/;(?!\s*END\b)/iu)) if (stmt.trim()) await db.prepare(stmt).run();
     }
     await users.prepare(`CREATE TABLE registrations (id INTEGER PRIMARY KEY, name, email, phone, participant_group,
         registration_type, bhagavad_gita_quiz, shloka_recitation, animated_bg_video, treasure_hunt)`).run();
@@ -50,11 +51,11 @@ beforeAll(async () => {
             .bind(DEMO,language,JSON.stringify(questions),JSON.stringify(sample)).run();
     }
 });
-beforeEach(async () => { await quiz.prepare('DELETE FROM quiz_attempts').run(); });
+beforeEach(async () => { await quiz.prepare('DELETE FROM quiz_attempts').run(); await quiz.prepare('DELETE FROM quiz_attempt_counts').run(); });
 
 describe('Demo Quiz', () => {
     it('guards every endpoint and denies invalid languages and foreign origins', async () => {
-        for (const route of ['status','start','checkpoint','submit']) {
+        for (const route of ['status','start','submit']) {
             expect((await call(route,{},'invalid')).code).toBe(401);
             expect((await call(route,{},excluded)).code).toBe(403);
         }
@@ -66,7 +67,7 @@ describe('Demo Quiz', () => {
         const first = await call('start',input());
         expect(first.code).toBe(200);
         expect(first.attempt.deadline-first.started_at).toBe(TOTAL_MS);
-        expect(first.next_at-first.started_at).toBe(60000);
+        expect(first.step_ms).toBe(60000);
         expect(first.questions).toHaveLength(15);
         expect(Object.keys(first.questions[0]).sort()).toEqual(['multiple','options','text']);
         expect(first.attempt).not.toHaveProperty('score');
@@ -85,38 +86,40 @@ describe('Demo Quiz', () => {
         expect(response.attempt).toMatchObject({score:12,incorrect:2,unanswered:1,total:15,finished:true});
         expect(response).not.toHaveProperty('answers');
         expect(response).not.toHaveProperty('questions');
-        expect((await call('submit',{...data,answers:sample})).attempt).toEqual(response.attempt);
-        expect((await call('start',data)).attempt).toEqual(response.attempt);
-        expect((await call('start',input())).attempt.attempt_no).toBe(2);
+        expect((await call('submit',{...data,answers:sample})).code).toBe(404);
+        expect((await call('start',data)).code).toBe(409);
+        expect((await call('status')).attempt).toEqual({finished:true,attempt_no:1});
+        expect(await quiz.prepare('SELECT * FROM quiz_attempts').first()).toBeNull();
+        expect(await quiz.prepare('SELECT * FROM quiz_attempt_counts').first())
+            .toEqual({exam:DEMO,participant:'registration:1',attempt_no:1});
+        expect((await call('start',{...input(),previous:1})).attempt.attempt_no).toBe(2);
         const extra=sample.slice(); extra[1]=7;
         const id=(await call('status')).attempt.id;
         expect((await call('submit',{id,answers:extra})).attempt.score).toBe(14);
+        expect((await call('status')).attempt).toEqual({finished:true,attempt_no:2});
     });
-    it('rejects invalid masks and stores one checkpoint without returning the provisional score', async () => {
-        const {id} = input();
-        const start = await call('start',{id,language:'en'});
+    it('rejects checkpoints, invalid selections and late submissions, with no answer or score storage', async () => {
+        const data = input(), {id} = data;
+        await call('start',data);
         for (const answers of [[], Array(15).fill(16), Array(15).fill(3), Array(15).fill('A')]) {
             expect((await call('submit',{id,answers})).code).toBe(400);
         }
-        const payload = {id,answers:sample,position:10,next_at:start.next_at};
-        expect((await call('checkpoint',payload)).code).toBe(400);
-        await quiz.prepare('UPDATE quiz_attempts SET started_at=started_at-?, deadline=deadline-?').bind(SAVE_MS,SAVE_MS).run();
-        const saved=await call('checkpoint',payload);
-        expect(saved.code).toBe(200);
-        expect(saved.attempt).not.toHaveProperty('score');
-        expect((await call('checkpoint',{...payload,answers:Array(15).fill(0)})).saved_at).toBe(saved.saved_at);
+        expect((await call('checkpoint',{id,answers:sample})).code).toBe(404);
+        const active = await quiz.prepare('SELECT * FROM quiz_attempts').first();
+        expect(Object.keys(active!).sort()).toEqual(['attempt_no','deadline','exam','id','language','participant','started_at']);
         const resumed=await call('start',input());
-        expect(resumed.answers).toEqual(sample);
-        expect(resumed.position).toBe(10);
-        expect(resumed.attempt).not.toHaveProperty('score');
+        expect(resumed.attempt.id).toBe(id);
+        expect(resumed).not.toHaveProperty('answers');
         await quiz.prepare('UPDATE quiz_attempts SET deadline=1').run();
-        expect((await call('submit',{id,answers:Array(15).fill(0)})).attempt.score).toBe(15);
+        expect((await call('submit',{id,answers:sample})).code).toBe(404);
+        expect((await call('status')).attempt).toEqual({finished:true,attempt_no:1});
     });
-    it('automatically closes abandoned attempts with the last saved state', async () => {
+    it('purges abandoned attempts and retains just the count', async () => {
         await call('start',input(),student);
         await quiz.prepare('UPDATE quiz_attempts SET deadline=1').run();
         await expireQuizAttempts(quiz);
-        expect((await call('status',{},student)).attempt).toMatchObject({finished:true,score:0,unanswered:15});
-        expect((await call('start',input(),student)).attempt.attempt_no).toBe(2);
+        expect(await quiz.prepare('SELECT * FROM quiz_attempts').first()).toBeNull();
+        expect((await call('status',{},student)).attempt).toEqual({finished:true,attempt_no:1});
+        expect((await call('start',{...input(),previous:1},student)).attempt.attempt_no).toBe(2);
     });
 });

@@ -19,10 +19,10 @@ The Worker records a start and a 20-minute deadline. Each question advances afte
 
 The browser keeps an answer draft in tab storage under a random attempt ID. The school login token stays in memory. A refresh requires school login again. Resume returns the active attempt with its original language and deadline. The school inactivity check pauses while the quiz is running and while the final submission is in flight.
 
-The only answer uploads are a ten-minute checkpoint and the final submission. A failed checkpoint is retried. If a device is offline or closed at the deadline, only the last server backup can be graded. Without a backup the attempt is blank. The existing five-minute Worker schedule closes expired attempts, and a subsequent status request also closes them.
+Answers stay in this browser tab until manual or automatic submission. There is no intermediate answer upload. Keep the tab open and stay connected. If submission does not reach the server before the delivery window closes, no result is available. The five-minute Worker schedule cleans up expired session metadata only.
 
 ## Scoring and verification
 
-Each of the four options corresponds to one bit of a selection mask. Each question earns one point only for an exact match. A checkpoint stores provisional totals privately for expiry recovery. Final submission recalculates the score and closes the attempt once. Results contain only totals. An active attempt can be resumed without increasing the stored attempt number.
+The Worker awards one point for an exact match and zero otherwise. It scores selections in memory at submission and returns totals once. The database stores no participant selections or scores. Starting an attempt creates a temporary timing record and increments a participant counter. Resuming keeps that count unchanged. Submission or expiry removes the timing record, leaving only the count.
 
 Use `npx vitest run test/demo-quiz.spec.ts` for isolated tests. Test fixtures contain synthetic questions and credentials. For the first website and Worker rollout, include the school session migration and secret described in [School participant login](school-registration.md#first-release).

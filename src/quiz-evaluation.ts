@@ -2,11 +2,15 @@ import { ValidationError } from './registration-support';
 import { COUNT, DEMO, type Attempt } from './quiz-support';
 
 // Four bits represent options A through D. Zero is unanswered. Exact matches earn one point.
-export async function evaluate(db: D1Database, language: Attempt['language'], answers: unknown) {
+export function selections(answers: unknown): number[] {
     if (!Array.isArray(answers) || answers.length !== COUNT ||
         !answers.every(mask => Number.isInteger(mask) && mask >= 0 && mask <= 15)) {
         throw new ValidationError('Invalid quiz selections. Please reload your attempt.');
     }
+    return answers;
+}
+
+export async function evaluate(db: D1Database, language: Attempt['language'], answers: number[]) {
     const encoded = await db.prepare('SELECT answer_key FROM quiz_papers WHERE exam = ? AND language = ?')
         .bind(DEMO, language).first<string>('answer_key');
     if (!encoded) throw new Error('Missing grading key');
@@ -22,5 +26,5 @@ export async function evaluate(db: D1Database, language: Attempt['language'], an
         if (mask) answered++;
         if (mask === key[i]) score++;
     }
-    return { score, answered, selections: JSON.stringify(answers) };
+    return { score, total: COUNT, incorrect: answered - score, unanswered: COUNT - answered };
 }
