@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:test';
-import { beforeAll, beforeEach, describe, it, expect } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, it, expect, vi } from 'vitest';
 import worker from '../src/index';
 import schema from '../migrations-quiz/0001_quiz.sql?raw';
 import countsOnly from '../migrations-quiz/0002_demo_counts_only.sql?raw';
@@ -51,9 +51,36 @@ beforeAll(async () => {
             .bind(SAMPLE,language,JSON.stringify(questions),JSON.stringify(sample)).run();
     }
 });
-beforeEach(async () => { await quiz.prepare('DELETE FROM quiz_attempts').run(); await quiz.prepare('DELETE FROM quiz_attempt_counts').run(); });
+const opening = Date.parse('2026-12-15T18:30:00Z'); // Midnight on 16 December in India.
+beforeEach(async () => {
+    vi.spyOn(Date, 'now').mockReturnValue(opening + 60_000);
+    await quiz.prepare('DELETE FROM quiz_attempts').run();
+    await quiz.prepare('DELETE FROM quiz_attempt_counts').run();
+});
+afterEach(() => { vi.restoreAllMocks(); });
 
 describe('Sample Quiz', () => {
+    it('allows instructions but blocks starts and submissions before midnight IST for both login types', async () => {
+        vi.mocked(Date.now).mockReturnValue(opening - 1);
+        for (const token of [regular, student]) {
+            expect(await call('status',{},token)).toMatchObject({code:200, attempt:null, opens_at:opening});
+            const blocked = await call('start',{...input(),server_time:opening+1},token);
+            expect(blocked.code).toBe(403);
+            expect(blocked).not.toHaveProperty('questions');
+            expect((await call('submit',{...input(),answers:sample},token)).code).toBe(403);
+        }
+        expect(await quiz.prepare('SELECT * FROM quiz_attempts').first()).toBeNull();
+        expect(await quiz.prepare('SELECT * FROM quiz_attempt_counts').first()).toBeNull();
+    });
+    it('opens exactly at midnight IST and remains available on subsequent days', async () => {
+        for (const [time,token] of [[opening,regular],[opening+86400000,student]] as const) {
+            vi.mocked(Date.now).mockReturnValue(time);
+            expect(await call('status',{},token)).not.toHaveProperty('opens_at');
+            const first = await call('start',input(),token);
+            expect(first).toMatchObject({code:200, started_at:time, attempt:{attempt_no:1,deadline:time+TOTAL_MS}});
+            expect((await call('submit',{id:first.attempt.id,answers:sample},token)).code).toBe(200);
+        }
+    });
     it('guards every endpoint and denies invalid languages and foreign origins', async () => {
         for (const route of ['status','start','submit']) {
             expect((await call(route,{},'invalid')).code).toBe(401);

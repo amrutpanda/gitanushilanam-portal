@@ -1,6 +1,7 @@
 import { ValidationError } from './registration-support';
 
 export const SAMPLE = 'demo-v2';
+export const SAMPLE_OPENS_AT = Date.parse('2026-12-16T00:00:00+05:30');
 export const COUNT = 15;
 export const STEP_MS = 60_000;
 export const TOTAL_MS = 15 * 60_000;

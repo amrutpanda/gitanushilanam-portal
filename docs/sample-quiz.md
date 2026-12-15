@@ -15,6 +15,8 @@ The importer keeps question text as supplied in the two Word files, including an
 
 ## Timing and recovery
 
+The Sample Quiz opens on 16 December 2026 at 12:00 AM IST (15 December at 18:30 UTC) with no closing date. Before opening, eligible participants can sign in and read instructions in either language. The Worker uses its own clock to block starts and submissions. The page checks availability again at opening without starting the timer or counting an attempt.
+
 The Worker sets a fixed deadline 15 minutes after Start. The overall countdown always shows the time remaining until that deadline. For example, pressing Next 10 seconds into the quiz leaves 14 minutes 50 seconds on the overall clock. Each new question gets up to 60 seconds. Advancing is one-way and sends no network request.
 
 Participants can submit early. The browser advances automatically when a question times out and submits directly when question 15 expires or the overall deadline arrives, whichever comes first. There is no review period. The five-second delivery allowance only covers the final request in transit. It adds no time to the clock.
