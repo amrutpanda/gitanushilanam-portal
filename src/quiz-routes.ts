@@ -1,16 +1,16 @@
 import { type Env, isAllowedOrigin, jsonResponse, ValidationError } from './registration-support';
 import { submissionParticipant } from './participant-submission-auth';
 import { readSubmissionJson, requestId } from './submission-support';
-import { readLanguage, summary, STEP_MS } from './quiz-support';
+import { readLanguage, summary, STEP_MS, REVIEW_MS } from './quiz-support';
 import { questions } from './quiz-questions';
-import { status, findAttempt, submitAttempt, startAttempt } from './quiz-session';
+import { status, findAttempt, beginReview, submitAttempt, startAttempt } from './quiz-session';
 
 export async function handleQuiz(request: Request, env: Env): Promise<Response> {
     const reply = (data: object, status = 200) => jsonResponse(request, {
         success: status === 200, server_time: Date.now(), ...data,
     }, status);
     try {
-        const route = new URL(request.url).pathname.match(/^\/api\/quiz\/demo\/(status|start|submit)$/u);
+        const route = new URL(request.url).pathname.match(/^\/api\/quiz\/sample\/(status|start|review|submit)$/u);
         if (!route) return reply({message: 'Quiz not found.'}, 404);
         if (request.method !== 'POST') return reply({message: 'Use POST.'}, 405);
         if (!isAllowedOrigin(request)) return reply({message: 'Request origin is not allowed.'}, 403);
@@ -31,8 +31,12 @@ export async function handleQuiz(request: Request, env: Env): Promise<Response> 
                 const paper = await questions(db, language);
                 const row = await startAttempt(db, owner, requestId(data.id), language, data.previous);
                 if (!row) return reply({message: 'Attempt closed. Please reopen the quiz.'}, 409);
-                return reply({attempt: summary(row), started_at: row.started_at, step_ms: STEP_MS,
+                return reply({attempt: summary(row), started_at: row.started_at, step_ms: STEP_MS, review_ms: REVIEW_MS,
                     questions: row.language === language ? paper : await questions(db, row.language)});
+            }
+            case 'review': {
+                const attempt = await beginReview(db, owner, requestId(data.id), data.at, received);
+                return attempt ? reply({attempt}) : reply({message: 'Attempt closed or unavailable.'}, 404);
             }
             default: {
                 const row = await findAttempt(db, owner);

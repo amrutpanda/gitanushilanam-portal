@@ -12,20 +12,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
-EXAM = "demo-v1"
-# Remove counts in the stems, without changing the options or their order.
-STEMS = {
-    "en": {
-        5: "Which of Arjuna’s actions mark a turning point in the Bhagavad Gita?",
-        10: "Which option gives the correct sequence in the chain of downfall, from start to finish?",
-        11: "What must a person be free from to attain lasting peace?",
-    },
-    "hi": {
-        5: "अर्जुन के कौन-कौन से कार्य भगवद्गीता में एक महत्वपूर्ण मोड़ लाते हैं?",
-        10: "किस विकल्प में पतन की श्रृंखला का आरंभ से अंत तक सही क्रम दिया गया है?",
-        11: "वास्तविक शांति पाने के लिए मनुष्य को किन चीज़ों से मुक्त होना चाहिए?",
-    },
-}
+EXAM = "demo-v2"
 TERMS = {"dhīra": "धीर", "viṣāda": "विषाद", "svadharma": "स्वधर्म", "prasāda": "प्रसाद", "titikṣasva": "तितिक्षस्व"}
 
 
@@ -36,7 +23,7 @@ def require(ok, message):
 
 def text(node):
     raw = "".join(t.text or "" for t in node.findall(".//w:t", NS))
-    return " ".join(raw.split())
+    return raw.strip()
 
 
 def read_paper(language, suffix):
@@ -60,8 +47,7 @@ def read_paper(language, suffix):
         multiple = "MULTI" in header
         require(len(set(letters)) == len(letters) and multiple == (len(letters) > 1), error)
         key.append(sum(1 << "ABCD".index(c) for c in letters))
-        stem = STEMS[language].get(number, stem)
-        stem = re.sub(r" *\((Select ALL that apply|सभी सही उत्तर चुनें)\)$", "", stem)
+        # Preserve the source question verbatim, including any selection instructions.
         options = [c[2:].strip() for c in choices]
         if language == "hi":
             for old, new in TERMS.items():
@@ -102,7 +88,7 @@ def import_papers(target, rows):
         path = Path(directory) / "quiz.sql"
         path.write_text(sql, encoding="utf-8")
         execute("--file", str(path), "--yes")
-        data = execute("--command", "SELECT exam,language,questions,answer_key FROM quiz_papers WHERE exam='demo-v1' ORDER BY language")
+        data = execute("--command", f"SELECT exam,language,questions,answer_key FROM quiz_papers WHERE exam='{EXAM}' ORDER BY language")
         saved = json.loads(data)[0]["results"]
         require([tuple(r[c] for c in ("exam", "language", "questions", "answer_key")) for r in saved] == rows,
                 "A published paper differs. Keep existing attempts intact and use a new version.")

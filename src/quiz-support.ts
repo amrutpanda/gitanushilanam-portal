@@ -1,9 +1,10 @@
 import { ValidationError } from './registration-support';
 
-export const DEMO = 'demo-v1';
+export const SAMPLE = 'demo-v2';
 export const COUNT = 15;
 export const STEP_MS = 60_000;
-export const TOTAL_MS = COUNT * STEP_MS + 5 * 60_000;
+export const REVIEW_MS = 5 * 60_000;
+export const TOTAL_MS = COUNT * STEP_MS + REVIEW_MS;
 // Allow an automatic submission already in transit to reach the Worker.
 export const DELIVERY_MS = 5_000;
 

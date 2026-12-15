@@ -1,15 +1,27 @@
 import { ValidationError } from './registration-support';
-import { DEMO, DELIVERY_MS, TOTAL_MS, type Attempt, summary } from './quiz-support';
+import { SAMPLE, DELIVERY_MS, REVIEW_MS, TOTAL_MS, type Attempt, summary } from './quiz-support';
 import { evaluate, selections } from './quiz-evaluation';
 
 export function findAttempt(db: D1Database, participant: string) {
     return db.prepare('SELECT * FROM quiz_attempts WHERE exam = ? AND participant = ?')
-        .bind(DEMO, participant).first<Attempt>();
+        .bind(SAMPLE, participant).first<Attempt>();
 }
 
 export async function expireQuizAttempts(db: D1Database) {
     await db.prepare('DELETE FROM quiz_attempts WHERE exam = ? AND deadline < ?')
-        .bind(DEMO, Date.now() - DELIVERY_MS).run();
+        .bind(SAMPLE, Date.now() - DELIVERY_MS).run();
+}
+
+// Only the first transition to review can shorten the deadline. Retrying, reloading
+// or returning to a question must never award additional time.
+export async function beginReview(db: D1Database, participant: string, id: string, at: unknown, received: number) {
+    if (typeof at !== 'number' || !Number.isSafeInteger(at)) throw new ValidationError('Invalid review start.');
+    const row = await db.prepare(`UPDATE quiz_attempts SET deadline = MIN(deadline, ?)
+        WHERE exam = ? AND participant = ? AND id = ? AND started_at <= ?
+        AND deadline = started_at + ? AND deadline > ? RETURNING *`)
+        .bind(Math.min(at, received) + REVIEW_MS, SAMPLE, participant, id, at, TOTAL_MS, received).first<Attempt>()
+        ?? await findAttempt(db, participant);
+    return row?.id === id && row.deadline > received ? summary(row) : null;
 }
 
 export async function status(db: D1Database, participant: string) {
@@ -17,13 +29,13 @@ export async function status(db: D1Database, participant: string) {
     if (row && Date.now() <= row.deadline + DELIVERY_MS) return summary(row);
     if (row) await db.prepare('DELETE FROM quiz_attempts WHERE id = ? AND participant = ?').bind(row.id, participant).run();
     const count = await db.prepare('SELECT attempt_no FROM quiz_attempt_counts WHERE exam = ? AND participant = ?')
-        .bind(DEMO, participant).first<number>('attempt_no');
+        .bind(SAMPLE, participant).first<number>('attempt_no');
     return count ? { finished: true, attempt_no: count } : null;
 }
 
 export async function startAttempt(db: D1Database, participant: string, id: string, language: Attempt['language'], previous: unknown) {
     if (typeof previous !== 'number' || !Number.isSafeInteger(previous) || previous < 0) {
-        throw new ValidationError('Please reopen the demo quiz.');
+        throw new ValidationError('Please reopen the Sample Quiz.');
     }
     const now = Date.now();
     // Compare the last observed count to guard against a delayed retry after submission.
@@ -32,7 +44,7 @@ export async function startAttempt(db: D1Database, participant: string, id: stri
         SELECT ?, ?, ?, ?, ?, ?, ?
         WHERE COALESCE((SELECT attempt_no FROM quiz_attempt_counts WHERE exam = ? AND participant = ?),0) = ?
         ON CONFLICT DO NOTHING RETURNING *`)
-        .bind(id, DEMO, participant, previous + 1, language, now, now + TOTAL_MS, DEMO, participant, previous).first<Attempt>();
+        .bind(id, SAMPLE, participant, previous + 1, language, now, now + TOTAL_MS, SAMPLE, participant, previous).first<Attempt>();
     if (row) return row;
     const active = await findAttempt(db, participant);
     if (active && now < active.deadline) return active;

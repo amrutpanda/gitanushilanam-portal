@@ -1,5 +1,5 @@
 import { ValidationError } from './registration-support';
-import { COUNT, DEMO, type Attempt } from './quiz-support';
+import { COUNT, SAMPLE, type Attempt } from './quiz-support';
 
 // Four bits represent options A through D. Zero is unanswered. Exact matches earn one point.
 export function selections(answers: unknown): number[] {
@@ -12,7 +12,7 @@ export function selections(answers: unknown): number[] {
 
 export async function evaluate(db: D1Database, language: Attempt['language'], answers: number[]) {
     const encoded = await db.prepare('SELECT answer_key FROM quiz_papers WHERE exam = ? AND language = ?')
-        .bind(DEMO, language).first<string>('answer_key');
+        .bind(SAMPLE, language).first<string>('answer_key');
     if (!encoded) throw new Error('Missing grading key');
     const key: number[] = JSON.parse(encoded);
     if (key.length !== COUNT || !key.every(mask => Number.isInteger(mask) && mask > 0 && mask <= 15)) {

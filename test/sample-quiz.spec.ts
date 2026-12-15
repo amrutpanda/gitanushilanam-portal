@@ -8,7 +8,7 @@ import roster from '../migrations-school-students/0002_school_admin.sql?raw';
 import login from '../migrations-school-students/0003_school_login.sql?raw';
 import { submissionHash } from '../src/submission-support';
 import { expireQuizAttempts } from '../src/quiz-session';
-import { DEMO, TOTAL_MS } from '../src/quiz-support';
+import { SAMPLE, REVIEW_MS, TOTAL_MS } from '../src/quiz-support';
 
 const quiz = env.QUIZ_DB, users = env.gitanushilanam_db, schools = env.SCHOOL_STUDENTS_DB;
 const testEnv = {...env, TURNSTILE_SECRET_KEY: 'test', RESEND_API_KEY: 'test'};
@@ -17,7 +17,7 @@ const sample = Array(15).fill(1);
 sample[1] = 3;
 const input = () => ({id: crypto.randomUUID(), language: 'en', previous: 0});
 async function call(endpoint: string, data: object = {}, token = regular, origin = 'https://gitanushilanam.net') {
-    const response = await worker.fetch(new Request('https://example.com/api/quiz/demo/'+endpoint, {
+    const response = await worker.fetch(new Request('https://example.com/api/quiz/sample/'+endpoint, {
         method: 'POST', headers: {Origin: origin, 'Content-Type':'application/json', Authorization:'Bearer '+token},
         body: JSON.stringify(data),
     }), testEnv);
@@ -48,14 +48,14 @@ beforeAll(async () => {
     for (const language of ['en','hi']) {
         const questions = sample.map((mask,i)=>({text:language+i, options:['A','B','C','D'], multiple: mask===3, secret:'never send'}));
         await quiz.prepare('INSERT INTO quiz_papers VALUES (?,?,?,?)')
-            .bind(DEMO,language,JSON.stringify(questions),JSON.stringify(sample)).run();
+            .bind(SAMPLE,language,JSON.stringify(questions),JSON.stringify(sample)).run();
     }
 });
 beforeEach(async () => { await quiz.prepare('DELETE FROM quiz_attempts').run(); await quiz.prepare('DELETE FROM quiz_attempt_counts').run(); });
 
-describe('Demo Quiz', () => {
+describe('Sample Quiz', () => {
     it('guards every endpoint and denies invalid languages and foreign origins', async () => {
-        for (const route of ['status','start','submit']) {
+        for (const route of ['status','start','review','submit']) {
             expect((await call(route,{},'invalid')).code).toBe(401);
             expect((await call(route,{},excluded)).code).toBe(403);
         }
@@ -77,6 +77,27 @@ describe('Demo Quiz', () => {
         expect(another.attempt.attempt_no).toBe(1);
         expect((await call('submit',{id:first.attempt.id,answers:sample},student)).code).toBe(404);
     });
+    it('caps an early review at five minutes, including retries and resuming on another device', async () => {
+        const data = input();
+        const first = await call('start',data);
+        const request = { id: data.id, at: first.started_at + 1 };
+        expect(first.review_ms).toBe(300000);
+        expect((await call('review',request,student)).code).toBe(404);
+        const review = await call('review',request);
+        expect(review.attempt.deadline).toBe(request.at + REVIEW_MS);
+        expect(review.attempt.deadline).toBeLessThan(first.attempt.deadline);
+        expect((await call('review',{...request,at:request.at+120000})).attempt).toEqual(review.attempt);
+        expect((await call('start',input())).attempt).toEqual(review.attempt);
+        expect((await call('submit',{id:data.id, answers:sample})).attempt.score).toBe(15);
+    });
+    it('never extends the original deadline when the last question times out', async () => {
+        const data = input();
+        const first = await call('start',data);
+        const deadline = Date.now() + REVIEW_MS - 1000;
+        await quiz.prepare('UPDATE quiz_attempts SET deadline=?, started_at=?').bind(deadline,deadline-TOTAL_MS).run();
+        const review = await call('review',{id:first.attempt.id,at:Date.now()});
+        expect(review.attempt.deadline).toBe(deadline);
+    });
     it('awards exact matches only, accepts early submission once, counts repeat attempts and returns only totals', async () => {
         const data = input();
         await call('start',data);
@@ -91,7 +112,7 @@ describe('Demo Quiz', () => {
         expect((await call('status')).attempt).toEqual({finished:true,attempt_no:1});
         expect(await quiz.prepare('SELECT * FROM quiz_attempts').first()).toBeNull();
         expect(await quiz.prepare('SELECT * FROM quiz_attempt_counts').first())
-            .toEqual({exam:DEMO,participant:'registration:1',attempt_no:1});
+            .toEqual({exam:SAMPLE,participant:'registration:1',attempt_no:1});
         expect((await call('start',{...input(),previous:1})).attempt.attempt_no).toBe(2);
         const extra=sample.slice(); extra[1]=7;
         const id=(await call('status')).attempt.id;
