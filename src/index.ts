@@ -6,6 +6,7 @@ import {
 } from "./registration-support";
 import { handleInstituteRegistration, validateInstituteEdit } from "./institute-registration";
 import { handleSchoolQuizUploads } from "./school-quiz-uploads";
+import { handleSchoolRegistrations } from "./admin-school-registrations";
 import { handleMentorRoutes } from "./mentor-routes";
 import { handleCompetitionSubmissions } from "./competition-submissions";
 import { handleEmailCampaigns } from "./admin-email-campaigns";
@@ -473,6 +474,12 @@ export default {
                 status: 204,
                 headers: getCorsHeaders(request)
             });
+        }
+
+        if (url.pathname === "/admin/api/school-registrations" || url.pathname.startsWith("/admin/api/school-registrations/")) {
+            const session = await requireSuperAdminSession(request, env);
+            if (session instanceof Response) return session;
+            return handleSchoolRegistrations(request, env.SCHOOL_STUDENTS_DB, session.admin_id);
         }
 
         if (url.pathname === "/admin/api/email-campaigns" || url.pathname.startsWith("/admin/api/email-campaigns/")) {

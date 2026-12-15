@@ -3,6 +3,7 @@ declare namespace Cloudflare {
         gitanushilanam_db: D1Database;
         SCHOOL_QUIZ_UPLOADS: D1Database;
         MENTORS_DB: D1Database;
+        SCHOOL_STUDENTS_DB: D1Database;
     }
 }
 

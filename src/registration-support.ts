@@ -6,6 +6,7 @@ export interface Env {
     gitanushilanam_db: D1Database;
     SCHOOL_QUIZ_UPLOADS: D1Database;
     MENTORS_DB: D1Database;
+    SCHOOL_STUDENTS_DB: D1Database;
     MENTOR_WHATSAPP_GROUP: string;
     TURNSTILE_SECRET_KEY: string;
     RESEND_API_KEY: string;

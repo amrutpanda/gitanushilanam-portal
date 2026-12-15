@@ -15,6 +15,7 @@ const testEnv = {
     gitanushilanam_db: db,
     SCHOOL_QUIZ_UPLOADS: env.SCHOOL_QUIZ_UPLOADS,
     MENTORS_DB: env.MENTORS_DB,
+    SCHOOL_STUDENTS_DB: env.SCHOOL_STUDENTS_DB,
     MENTOR_WHATSAPP_GROUP: env.MENTOR_WHATSAPP_GROUP,
     TURNSTILE_SECRET_KEY: "turnstile-secret",
     RESEND_API_KEY: "resend-secret",
