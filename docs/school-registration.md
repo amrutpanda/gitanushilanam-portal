@@ -61,7 +61,7 @@ The ten-digit registration number joins the five-digit school number to a five-d
 
 On `submissions.html`, enter the registration email and put the 16-digit Login ID in **Registered phone number**. Leave any country code selected. The page sends the code and the typed value separated by a space. The Worker removes that prefix and ignores spaces between digits. Exactly 16 ASCII digits select school login. Other entries use ordinary phone validation.
 
-Give each student only their own credentials. On shared computers, use a new private browsing window for each student. Log out and close all private windows before handing over the computer. The existing phone field displays the ID and can retain it after logout.
+Give each student only their own credentials. On shared computers, click **Log out** before handing over the computer. The page clears both fields on submission and logout. School sessions stay in memory and end on refresh, navigation or five minutes of inactivity.
 
 The participant login endpoint checks Turnstile, then matches the trimmed, case-insensitive email and HMAC-SHA-256 of `school-login-v1:` followed by the ID against an issued school record. Keep IDs as text, including in tests. The Worker never returns the ID. Failed credential checks count toward the school rate limits. Students can share a school email and internet connection.
 
@@ -71,6 +71,6 @@ School sessions last eight hours and use only `SCHOOL_STUDENTS_DB`. The current 
 
 1. Verify the private copies with `python3 scripts/school_students.py verify`. Back up the school database and apply `migrations-school-students/0003_school_login.sql` to `SCHOOL_STUDENTS_DB` only.
 2. Provision the Worker secret `SCHOOL_LOGIN_KEY_HEX` with the 64 hexadecimal characters encoding the original 32 bytes in `.backups/school-students/login.key`. Pass the value directly through standard input to Wrangler. Never print it, generate a replacement, or put it in Git or `wrangler.jsonc`. Missing or malformed keys disable new school sign-ins.
-3. Deploy the Worker and verify that the school login route is available. The website requires no changes.
+3. Publish the participant pages with the updated shared login script before enabling school login. Deploy the Worker and verify that the school login route is available.
 
 Run `npx vitest run test/school-participant-auth.spec.ts test/competition-submissions.spec.ts -t 'School participant login|Participant submission login'` for focused tests with synthetic credentials.
