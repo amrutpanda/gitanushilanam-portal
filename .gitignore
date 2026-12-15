@@ -172,3 +172,4 @@ resendKey
 # Local database exports contain participant and admin data
 .backups/
 /exports/
+/school_registration_excels/
