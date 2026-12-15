@@ -85,6 +85,20 @@ export async function handleCompetitionSubmissions(request: Request, env: Env, a
         } else {
             const participant = await submissionParticipant(request, env);
             if (!participant) return jsonResponse(request, { success: false, message: 'Please log in with your registered email and phone number.' }, 401);
+            if (participant.registration_type === 'school') {
+                if (path !== '/api/participant-submissions' || request.method !== 'GET') {
+                    return jsonResponse(request, { success: false, message: 'School registrations are for the Bhagavad Gita Quiz only.' }, 403);
+                }
+                // The existing page renders email and phone as the two contact labels.
+                // Show the school name there without exposing a credential or a shared contact number.
+                return jsonResponse(request, {
+                    success: true, server_time: new Date().toISOString(),
+                    participant: { id: participant.registration_no, name: participant.name, email: participant.email,
+                        phone: participant.school_name, participant_group: participant.participant_group },
+                    competitions: [{ key: 'bhagavad_gita_quiz', name: competitionNames.bhagavad_gita_quiz,
+                        accepts_links: false, page: null, deadline: null, closed: false, submission: null }],
+                });
+            }
             if (path === '/api/participant-submissions' && request.method === 'GET') return await overview(request, env, participant);
             const match = path.match(/^\/api\/participant-submissions\/([^/]+)$/u);
             if (match && request.method === 'POST') return await save(request, env, participant, readCompetition(match[1]));

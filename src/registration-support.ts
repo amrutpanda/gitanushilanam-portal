@@ -7,6 +7,7 @@ export interface Env {
     SCHOOL_QUIZ_UPLOADS: D1Database;
     MENTORS_DB: D1Database;
     SCHOOL_STUDENTS_DB: D1Database;
+    SCHOOL_LOGIN_KEY_HEX?: string;
     MENTOR_WHATSAPP_GROUP: string;
     TURNSTILE_SECRET_KEY: string;
     RESEND_API_KEY: string;

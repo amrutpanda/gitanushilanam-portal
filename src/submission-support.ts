@@ -12,7 +12,7 @@ export const competitionNames = {
 } as const;
 export interface SubmissionParticipant {
     id: number; name: string; email: string; phone: string; participant_group: string | null;
-    registration_type: string; bhagavad_gita_quiz: number; shloka_recitation: number; animated_bg_video: number; treasure_hunt: number;
+    registration_type: 'individual' | 'institute'; bhagavad_gita_quiz: number; shloka_recitation: number; animated_bg_video: number; treasure_hunt: number;
 }
 export const participantColumns = 'r.id, r.name, r.email, r.phone, r.participant_group, r.registration_type, r.bhagavad_gita_quiz, r.shloka_recitation, r.animated_bg_video, r.treasure_hunt';
 export interface SubmissionRecord { competition: SubmissionCompetition; link: string | null; revision: number; first_submitted_at: string; updated_at: string }
