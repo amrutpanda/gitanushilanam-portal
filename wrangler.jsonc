@@ -40,6 +40,12 @@
 			"database_name": "gitanushilanam-school-students",
 			"database_id": "fb618a1d-e4e5-44da-af47-51e40489e440",
 			"migrations_dir": "migrations-school-students"
+		},
+		{
+			"binding": "QUIZ_DB",
+			"database_name": "gitanushilanam-quiz",
+			"database_id": "f9472616-f412-4c6e-b7f0-2e201ab0f9d0",
+			"migrations_dir": "migrations-quiz"
 		}
 	],
 	"vars": {

@@ -9,6 +9,8 @@ import { handleSchoolQuizUploads } from "./school-quiz-uploads";
 import { handleSchoolRegistrations } from "./admin-school-registrations";
 import { handleMentorRoutes } from "./mentor-routes";
 import { handleCompetitionSubmissions } from "./competition-submissions";
+import { handleQuiz } from "./quiz-routes";
+import { expireQuizAttempts } from "./quiz-session";
 import { handleEmailCampaigns } from "./admin-email-campaigns";
 import { handleEmailCampaignQueue, recoverEmailCampaigns, type EmailCampaignMessage } from "./email-campaign-worker";
 import {
@@ -462,7 +464,7 @@ export default {
         await handleEmailCampaignQueue(batch, env);
     },
     async scheduled(_event: ScheduledController, env: Env) {
-        await recoverEmailCampaigns(env);
+        await Promise.all([recoverEmailCampaigns(env), expireQuizAttempts(env.QUIZ_DB)]);
     },
     async fetch(request: Request, env: Env): Promise<Response> {
         const url = new URL(request.url);
@@ -489,6 +491,8 @@ export default {
         if (url.pathname === "/api/institute/register" && request.method === "POST") {
             return handleInstituteRegistration(request, env);
         }
+
+        if (url.pathname.startsWith("/api/quiz/")) return handleQuiz(request, env);
 
         if (url.pathname === "/api/participant-submissions" || url.pathname.startsWith("/api/participant-submissions/") ||
             url.pathname === "/admin/api/submissions" || url.pathname.startsWith("/admin/api/submissions/")) {

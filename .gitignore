@@ -173,3 +173,6 @@ resendKey
 .backups/
 /exports/
 /school_registration_excels/
+
+# Private question papers include their answer keys
+/exam_questions/
