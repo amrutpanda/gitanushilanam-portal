@@ -15,7 +15,9 @@ The importer keeps question text as supplied in the two Word files, including an
 
 ## Timing and recovery
 
-The Worker records a start and a maximum deadline of 20 minutes. Each question advances after 60 seconds or on Next. Review lasts five minutes from the end of question 15. Finishing early sends only the attempt identifier and review start time to shorten the deadline. Reloading or repeating the request cannot extend it. The browser locks answers at submission or timeout. There is a five-second allowance for the final request to reach the Worker.
+The Worker sets a fixed deadline 15 minutes after Start. The overall countdown always shows the time remaining until that deadline. For example, pressing Next 10 seconds into the quiz leaves 14 minutes 50 seconds on the overall clock. Each new question gets up to 60 seconds. Advancing is one-way and sends no network request.
+
+Participants can submit early. The browser advances automatically when a question times out and submits directly when question 15 expires or the overall deadline arrives, whichever comes first. There is no review period. The five-second delivery allowance only covers the final request in transit. It adds no time to the clock.
 
 The browser keeps an answer draft in tab storage under a random attempt ID. The school login token stays in memory. A refresh requires school login again. Resume returns the active attempt with its original language and deadline. The school inactivity check pauses while the quiz is running and while the final submission is in flight.
 

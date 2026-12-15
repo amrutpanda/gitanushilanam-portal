@@ -1,5 +1,5 @@
 import { ValidationError } from './registration-support';
-import { SAMPLE, DELIVERY_MS, REVIEW_MS, TOTAL_MS, type Attempt, summary } from './quiz-support';
+import { SAMPLE, DELIVERY_MS, TOTAL_MS, type Attempt, summary } from './quiz-support';
 import { evaluate, selections } from './quiz-evaluation';
 
 export function findAttempt(db: D1Database, participant: string) {
@@ -10,18 +10,6 @@ export function findAttempt(db: D1Database, participant: string) {
 export async function expireQuizAttempts(db: D1Database) {
     await db.prepare('DELETE FROM quiz_attempts WHERE exam = ? AND deadline < ?')
         .bind(SAMPLE, Date.now() - DELIVERY_MS).run();
-}
-
-// Only the first transition to review can shorten the deadline. Retrying, reloading
-// or returning to a question must never award additional time.
-export async function beginReview(db: D1Database, participant: string, id: string, at: unknown, received: number) {
-    if (typeof at !== 'number' || !Number.isSafeInteger(at)) throw new ValidationError('Invalid review start.');
-    const row = await db.prepare(`UPDATE quiz_attempts SET deadline = MIN(deadline, ?)
-        WHERE exam = ? AND participant = ? AND id = ? AND started_at <= ?
-        AND deadline = started_at + ? AND deadline > ? RETURNING *`)
-        .bind(Math.min(at, received) + REVIEW_MS, SAMPLE, participant, id, at, TOTAL_MS, received).first<Attempt>()
-        ?? await findAttempt(db, participant);
-    return row?.id === id && row.deadline > received ? summary(row) : null;
 }
 
 export async function status(db: D1Database, participant: string) {

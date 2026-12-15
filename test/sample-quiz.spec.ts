@@ -8,7 +8,7 @@ import roster from '../migrations-school-students/0002_school_admin.sql?raw';
 import login from '../migrations-school-students/0003_school_login.sql?raw';
 import { submissionHash } from '../src/submission-support';
 import { expireQuizAttempts } from '../src/quiz-session';
-import { SAMPLE, REVIEW_MS, TOTAL_MS } from '../src/quiz-support';
+import { SAMPLE, TOTAL_MS } from '../src/quiz-support';
 
 const quiz = env.QUIZ_DB, users = env.gitanushilanam_db, schools = env.SCHOOL_STUDENTS_DB;
 const testEnv = {...env, TURNSTILE_SECRET_KEY: 'test', RESEND_API_KEY: 'test'};
@@ -55,7 +55,7 @@ beforeEach(async () => { await quiz.prepare('DELETE FROM quiz_attempts').run(); 
 
 describe('Sample Quiz', () => {
     it('guards every endpoint and denies invalid languages and foreign origins', async () => {
-        for (const route of ['status','start','review','submit']) {
+        for (const route of ['status','start','submit']) {
             expect((await call(route,{},'invalid')).code).toBe(401);
             expect((await call(route,{},excluded)).code).toBe(403);
         }
@@ -77,26 +77,23 @@ describe('Sample Quiz', () => {
         expect(another.attempt.attempt_no).toBe(1);
         expect((await call('submit',{id:first.attempt.id,answers:sample},student)).code).toBe(404);
     });
-    it('caps an early review at five minutes, including retries and resuming on another device', async () => {
-        const data = input();
-        const first = await call('start',data);
-        const request = { id: data.id, at: first.started_at + 1 };
-        expect(first.review_ms).toBe(300000);
-        expect((await call('review',request,student)).code).toBe(404);
-        const review = await call('review',request);
-        expect(review.attempt.deadline).toBe(request.at + REVIEW_MS);
-        expect(review.attempt.deadline).toBeLessThan(first.attempt.deadline);
-        expect((await call('review',{...request,at:request.at+120000})).attempt).toEqual(review.attempt);
-        expect((await call('start',input())).attempt).toEqual(review.attempt);
-        expect((await call('submit',{id:data.id, answers:sample})).attempt.score).toBe(15);
+    it('sets a fixed 15-minute deadline that cannot be shortened by advancing or resuming', async () => {
+        const first = await call('start',input());
+        const { id, deadline } = first.attempt;
+        expect(deadline - first.started_at).toBe(15 * 60_000);
+        expect(first.review_ms).toBe(0);
+        expect((await call('review',{id,at:first.started_at+1})).code).toBe(404);
+        expect((await call('status')).attempt).toEqual(first.attempt);
+        const resumed = await call('start',{...input(), deadline:deadline+60_000});
+        expect(resumed.attempt).toEqual(first.attempt);
+        expect(resumed.started_at).toBe(first.started_at);
     });
-    it('never extends the original deadline when the last question times out', async () => {
-        const data = input();
-        const first = await call('start',data);
-        const deadline = Date.now() + REVIEW_MS - 1000;
+    it('allows delivery just after timeout but gives no extra time for answering', async () => {
+        const first = await call('start', input());
+        const deadline = Date.now() - 100;
         await quiz.prepare('UPDATE quiz_attempts SET deadline=?, started_at=?').bind(deadline,deadline-TOTAL_MS).run();
-        const review = await call('review',{id:first.attempt.id,at:Date.now()});
-        expect(review.attempt.deadline).toBe(deadline);
+        expect((await call('start',input())).code).toBe(409);
+        expect((await call('submit',{id:first.attempt.id, answers:sample})).attempt.score).toBe(15);
     });
     it('awards exact matches only, accepts early submission once, counts repeat attempts and returns only totals', async () => {
         const data = input();
