@@ -28,30 +28,12 @@ export function closesAt(competition: SubmissionCompetition): number | null {
 export function canSubmit(participant: SubmissionParticipant, competition: SubmissionCompetition): boolean {
     return participant.registration_type === 'individual' && participant[competition] === 1;
 }
-export function driveFileLink(value: unknown): string {
-    const text = readRequiredText(value, 'Video link', 2048);
-    let url: URL;
-    try { url = new URL(text); } catch { throw new ValidationError('Paste a complete Google Drive file-sharing link.'); }
-    if (url.protocol !== 'https:' || url.hostname !== 'drive.google.com' || url.username || url.password || url.port) {
-        throw new ValidationError('Use an HTTPS Google Drive file-sharing link.');
-    }
-    const match = url.pathname.match(/^\/file\/d\/([A-Za-z0-9_-]{10,200})(?:\/(?:view|preview|edit))?\/?$/u);
-    const id = match?.[1] || (['/open', '/uc'].includes(url.pathname) ? url.searchParams.get('id') : null);
-    if (!id || !/^[A-Za-z0-9_-]{10,200}$/u.test(id)) throw new ValidationError('Share the video file itself, rather than a Drive folder.');
-    const canonical = new URL(`https://drive.google.com/file/d/${id}/view`);
-    const resourceKey = url.searchParams.get('resourcekey');
-    if (resourceKey) {
-        if (!/^[A-Za-z0-9_-]{1,200}$/u.test(resourceKey)) throw new ValidationError('The Drive resource key is invalid. Please copy the sharing link again.');
-        canonical.searchParams.set('resourcekey', resourceKey);
-    }
-    return canonical.href;
-}
-const reelLinkDomains = [
+const videoLinkDomains = [
     'youtube.com', 'youtu.be', 'instagram.com', 'facebook.com', 'fb.watch',
     'dropbox.com', 'dropboxusercontent.com', 'db.tt',
     'onedrive.live.com', 'onedrive.com', '1drv.ms', 'sharepoint.com'
 ];
-export function reelVideoLink(value: unknown): string {
+export function submissionVideoLink(value: unknown): string {
     const text = readRequiredText(value, 'Video link', 8192);
     let url: URL;
     try { url = new URL(text); } catch { throw new ValidationError('Paste a complete video link starting with https:// or http://.'); }
@@ -67,8 +49,8 @@ export function reelVideoLink(value: unknown): string {
         if (!id || !/^[A-Za-z0-9_-]{1,200}$/u.test(id)) {
             throw new ValidationError('For Google Drive, share the individual video file link. Google Drive folder links are not accepted.');
         }
-    } else if (!reelLinkDomains.some(domain => host === domain || host.endsWith('.' + domain))) {
-        throw new ValidationError('Supported links only: Google Drive video files, YouTube, Instagram, Facebook, Dropbox and OneDrive.');
+    } else if (!videoLinkDomains.some(domain => host === domain || host.endsWith('.' + domain))) {
+        throw new ValidationError('Use a Google Drive video file, YouTube, Instagram, Facebook, Dropbox or OneDrive link.');
     }
     if (['l.facebook.com', 'lm.facebook.com', 'l.instagram.com'].includes(host) || /^\/(?:redirect|l\.php)(?:\/|$)/iu.test(url.pathname)) {
         throw new ValidationError('Paste the video sharing link itself, rather than a link that redirects to another website.');

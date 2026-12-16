@@ -1,7 +1,7 @@
 import { env } from 'cloudflare:test';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from '../src/index';
-import { closesAt, driveFileLink, reelVideoLink, submissionCompetitions } from '../src/submission-support';
+import { closesAt, submissionVideoLink, submissionCompetitions } from '../src/submission-support';
 
 const migrations = import.meta.glob('../migrations/*.sql', { eager: true, query: '?raw', import: 'default' });
 const db = env.gitanushilanam_db, origin = 'https://gitanushilanam.net';
@@ -12,7 +12,7 @@ afterEach(() => {
     for (const competition of [shloka, reel] as const) submissionCompetitions[competition].deadline = originalDeadlines[competition];
 });
 const video1 = 'https://drive.google.com/file/d/firstVideo12345/view', video2 = 'https://drive.google.com/file/d/secondVideo12345/view';
-const reelLinks = [
+const sharingLinks = [
     video1,
     'https://drive.google.com/open?id=firstVideo12345&usp=sharing&resourcekey=0-abc',
     'https://drive.google.com/file/u/0/d/firstVideo12345/preview',
@@ -122,8 +122,8 @@ describe('Participant submission login', () => {
     });
 });
 describe('Saving and replacing competition links', () => {
-    it.each(reelLinks)('accepts and preserves a supported Reel sharing link: %s', link => {
-        expect(reelVideoLink('  ' + link + '  ')).toBe(link);
+    it.each(sharingLinks)('accepts and preserves a supported video sharing link: %s', link => {
+        expect(submissionVideoLink('  ' + link + '  ')).toBe(link);
     });
     it.each([
         'https://vimeo.com/123456', 'https://example.com/reel.mp4', 'https://bit.ly/Video123',
@@ -133,50 +133,54 @@ describe('Saving and replacing competition links', () => {
         'https://drive.google.com/drive/u/0/folders/firstVideo12345',
         'https://drive.google.com/drive/%66olders/firstVideo12345',
         'https://drive.google.com/drive/home', 'https://www.youtube.com/',
+        'https://user@drive.google.com/file/d/firstVideo12345/view',
         'https://user:password@www.youtube.com/watch?v=123', 'https://youtube.com@evil.example/video',
         'https://www.youtube.com:8080/watch?v=123', 'javascript:alert(1)', 'data:text/html,video',
         'file:///video.mp4', 'ftp://www.dropbox.com/video.mp4', 'www.youtube.com/watch?v=123',
         'https://you\ntube.com/watch?v=123', 'https://youtube.com\\@evil.example/video',
         'https://l.facebook.com/l.php?u=https%3A%2F%2Fexample.com',
         'https://www.youtube.com/redirect?q=https%3A%2F%2Fexample.com'
-    ])('rejects an unsupported or malformed Reel link: %s', link => {
-        expect(() => reelVideoLink(link)).toThrow();
+    ])('rejects an unsupported or malformed video link: %s', link => {
+        expect(() => submissionVideoLink(link)).toThrow();
     });
     it('supports long sharing tokens and rejects empty, non-text or oversized links', () => {
         const link = 'https://onedrive.live.com/?id=FILE123&authkey=' + 'a'.repeat(3000);
-        expect(reelVideoLink(link)).toBe(link);
+        expect(submissionVideoLink(link)).toBe(link);
         for (const invalid of ['', '  ', null, 123, 'https://youtu.be/' + 'a'.repeat(8192)]) {
-            expect(() => reelVideoLink(invalid)).toThrow();
+            expect(() => submissionVideoLink(invalid)).toThrow();
         }
     });
-    it('saves and replaces supported Reel links without contacting the video providers', async () => {
+    it.each([shloka, reel])('saves and replaces supported links for %s without contacting the video providers', async competition => {
         const token = await session();
         vi.mocked(globalThis.fetch).mockClear();
-        for (const [revision, link] of reelLinks.entries()) {
-            const response = await change(token, reel, revision, link);
+        for (const [revision, link] of sharingLinks.entries()) {
+            const response = await change(token, competition, revision, link);
             expect(response.status).toBe(200);
             expect(await response.json()).toMatchObject({ submission: { link, revision: revision + 1 } });
         }
         expect(globalThis.fetch).not.toHaveBeenCalled();
         const result = await (await api('/api/participant-submissions', 'GET', undefined, token)).json<any>();
-        expect(result.competitions.find((c: any) => c.key === reel).submission.link).toBe(reelLinks.at(-1));
+        expect(result.competitions.find((c: any) => c.key === competition).submission.link).toBe(sharingLinks.at(-1));
         const reviewer = await admin('judge');
         const review = await (await api('/admin/api/submissions', 'GET', undefined, reviewer)).json<any>();
-        expect(review.participants[0].reel_link).toBe(reelLinks.at(-1));
+        expect(review.participants[0][competition === shloka ? 'shloka_link' : 'reel_link']).toBe(sharingLinks.at(-1));
     });
-    it('keeps the saved Reel and history when an unsupported provider or Drive folder is submitted', async () => {
+    it.each([shloka, reel])('keeps the saved %s video and history when an unsupported provider or Drive folder is submitted', async competition => {
         const token = await session();
-        await change(token, reel, 0, reelLinks[3]);
+        await change(token, competition, 0, sharingLinks[3]);
         for (const link of ['https://vimeo.com/12345', 'https://drive.google.com/drive/folders/firstVideo12345']) {
-            expect((await change(token, reel, 1, link)).status).toBe(400);
+            expect((await change(token, competition, 1, link)).status).toBe(400);
         }
-        expect(await db.prepare('SELECT link FROM competition_submissions WHERE competition=?').bind(reel).first<string>('link')).toBe(reelLinks[3]);
+        expect(await db.prepare('SELECT link FROM competition_submissions WHERE competition=?').bind(competition).first<string>('link')).toBe(sharingLinks[3]);
         expect(await db.prepare('SELECT COUNT(*) AS n FROM competition_submission_history').first<number>('n')).toBe(1);
     });
-    it('continues to require a Google Drive file for Shloka Recitation', async () => {
-        const response = await change(await session(), shloka, 0, reelLinks[3]);
-        expect(response.status).toBe(400);
-        expect(await response.json()).toMatchObject({ message: 'Use an HTTPS Google Drive file-sharing link.' });
+    it('allows a Shloka participant to replace a Drive file with a YouTube Short and keeps both in review history', async () => {
+        const token = await session();
+        const short = 'https://youtube.com/shorts/AbCde123_45?si=share-token';
+        expect((await change(token, shloka, 0, video1)).status).toBe(200);
+        expect((await change(token, shloka, 1, short)).status).toBe(200);
+        const review = await api('/admin/api/submissions/1/shloka_recitation/history', 'GET', undefined, await admin('judge'));
+        expect((await review.json<any>()).history[0]).toMatchObject({ link: short, previous_link: video1 });
     });
     it('keeps one link per competition with independent revisions', async () => {
         const token=await session();
@@ -192,13 +196,6 @@ describe('Saving and replacing competition links', () => {
         expect((await change(token,shloka,1,'javascript:alert(1)')).status).toBe(400);
         expect(await db.prepare('SELECT link FROM competition_submissions').first<string>('link')).toBe(video1);
         expect(await db.prepare('SELECT COUNT(*) AS n FROM competition_submission_history').first<number>('n')).toBe(1);
-    });
-    it.each(['http://drive.google.com/file/d/firstVideo12345/view','https://drive.google.com.evil.example/file/d/firstVideo12345/view',
-        'https://drive.google.com/drive/folders/firstVideo12345','https://user@drive.google.com/file/d/firstVideo12345/view','https://example.com/video'])('rejects invalid file link %s',link=>{
-        expect(()=>driveFileLink(link)).toThrow();
-    });
-    it('normalizes Drive share links while retaining resource keys',()=>{
-        expect(driveFileLink('https://drive.google.com/open?id=firstVideo12345&usp=sharing&resourcekey=0-abc')).toBe(video1+'?resourcekey=0-abc');
     });
     it('records withdrawal, preserves history and allows a later replacement', async () => {
         const token=await session();await change(token);
