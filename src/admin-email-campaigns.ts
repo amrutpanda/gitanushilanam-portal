@@ -1,4 +1,5 @@
 import { type Env, ValidationError, jsonResponse, isAllowedOrigin } from './registration-support';
+import { navodayaIds } from './navodaya';
 import { type Campaign, CAMPAIGN_BATCH_SIZE, CAMPAIGN_MAX_RECIPIENTS, campaignId, campaignInput,
     readCampaignBody, fingerprint, snapshotSQL, snapshotFrom, renderCampaignEmail,
     epoch, utcDay, getEmailUsage, quotaAllows, enqueueCampaign } from './email-campaign-support';
@@ -54,6 +55,8 @@ export async function handleEmailCampaigns(request: Request, env: Env, authorize
             }
             // Bind selected IDs as one JSON value; D1 permits at most 100 bound parameters.
             const where = input.audience === 'selected' ? 'r.id IN (SELECT value FROM json_each(?))'
+                : input.audience === 'jnv' ? `r.id IN (${navodayaIds})`
+                : input.audience === 'non_jnv' ? `r.id NOT IN (${navodayaIds})`
                 : input.audience === 'all' ? '1=1' : `r.${input.audience}=1`;
             const values = input.audience === 'selected' ? [JSON.stringify(input.ids)] : [];
             const count = await db.prepare(`SELECT COUNT(*) n FROM registrations r WHERE ${where}`).bind(...values).first<number>('n');

@@ -38,7 +38,7 @@ export async function readCampaignBody(request: Request): Promise<Record<string,
 }
 export function campaignInput(body: Record<string, unknown>) {
     const id = campaignId(body.request_id), audience = String(body.audience || '');
-    if (!['selected', 'all', ...Object.keys(competitionNames)].includes(audience)) throw new ValidationError('Choose a valid audience.');
+    if (!['selected', 'all', 'jnv', 'non_jnv', ...Object.keys(competitionNames)].includes(audience)) throw new ValidationError('Choose a valid audience.');
     let ids: number[] = [];
     if (audience === 'selected') {
         if (!Array.isArray(body.registration_ids) || !body.registration_ids.length || body.registration_ids.length > 100 ||

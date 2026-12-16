@@ -78,6 +78,23 @@ describe('Admin email campaign audiences and preview',()=>{
     it.each([['bhagavad_gita_quiz',4],['shloka_recitation',1],['animated_bg_video',2]])('targets only %s registrations',async(audience,count)=>{
         const {id}=await create(audience);expect((await campaign(id)).recipient_count).toBe(count);
     });
+    it('splits online registrations into complementary Navodaya audiences and freezes their membership',async()=>{
+        const schools = ['PM SHRI J. N. V. Saputara','Jawahar Navodaya Vidyalaya','J-N-V','JNV',
+            'N.V.S.', 'जवाहर नवोदय विद्यालय', 'Jnvm Inter College', null, 'Other school', 'JNVU', 'Jawahar Novodaya Vidyalaya'];
+        for (const [i,school] of schools.entries()) {
+            if(i>=4) await seed(i+1);
+            await db.prepare("UPDATE registrations SET institution_organization=?, city='Saputara' WHERE id=?").bind(school,i+1).run();
+        }
+        const jnv=await create('jnv'), others=await create('non_jnv');
+        await db.prepare("UPDATE registrations SET institution_organization='JNV' WHERE id=8").run();
+        for(const [id,expected] of [[jnv.id,[1,2,3,4,5,6,11]],[others.id,[7,8,9,10]]] as const){
+            const {campaign,recipients}=await (await api('/'+id)).json<any>();
+            expect(campaign.recipient_count).toBe(expected.length);
+            expect(recipients.map((r:any)=>r.registration_id)).toEqual(expected);
+        }
+        expect((await campaign(jnv.id)).unique_email_count).toBe(6);
+        expect(sends).toHaveLength(0);
+    });
     it('supports selected IDs, removes repeated IDs and rejects missing participants',async()=>{
         const {id}=await create('selected',{registration_ids:[4,2,4]});expect((await campaign(id)).recipient_count).toBe(2);
         expect((await api('','POST',{request_id:crypto.randomUUID(),audience:'selected',registration_ids:[999],subject:'Test',message:'Test'})).status).toBe(400);
