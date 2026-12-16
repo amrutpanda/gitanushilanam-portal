@@ -3,6 +3,7 @@ import { submissionParticipant } from './participant-submission-auth';
 import { readSubmissionJson, requestId } from './submission-support';
 import { readLanguage, summary, SAMPLE_OPENS_AT, STEP_MS } from './quiz-support';
 import { questions } from './quiz-questions';
+import { tilePaper } from './quiz-tiles';
 import { status, findAttempt, submitAttempt, startAttempt } from './quiz-session';
 
 export async function handleQuiz(request: Request, env: Env): Promise<Response> {
@@ -37,9 +38,10 @@ export async function handleQuiz(request: Request, env: Env): Promise<Response> 
                 const paper = await questions(db, language);
                 const row = await startAttempt(db, owner, requestId(data.id), language, data.previous);
                 if (!row) return reply({message: 'Attempt closed. Please reopen the quiz.'}, 409);
-                // Cached pages add this field to their timer. Zero lets those clients finish on time.
+                const current = row.language === language ? paper : await questions(db, row.language);
+                // Cached clients still render the original multiple-choice paper.
                 return reply({attempt: summary(row), started_at: row.started_at, step_ms: STEP_MS, review_ms: 0,
-                    questions: row.language === language ? paper : await questions(db, row.language)});
+                    questions: data.tiles === true ? await tilePaper(current, row) : current});
             }
             default: {
                 const row = await findAttempt(db, owner);

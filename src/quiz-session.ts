@@ -43,7 +43,7 @@ export async function submitAttempt(db: D1Database, participant: string, attempt
     answers: unknown, received: number) {
     // Score only in memory. Exactly one submission can consume the active session.
     const result = received <= attempt.deadline + DELIVERY_MS
-        ? await evaluate(db, attempt.language, selections(answers)) : null;
+        ? await evaluate(db, attempt, selections(answers)) : null;
     const removed = await db.prepare('DELETE FROM quiz_attempts WHERE id = ? AND participant = ?')
         .bind(attempt.id, participant).run();
     if (!result || removed.meta.changes !== 1) return null;

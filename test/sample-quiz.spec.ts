@@ -15,6 +15,9 @@ const testEnv = {...env, TURNSTILE_SECRET_KEY: 'test', RESEND_API_KEY: 'test'};
 const regular = 'a'.repeat(64), student = 'school.'+'b'.repeat(64), excluded = 'c'.repeat(64);
 const sample = Array(15).fill(1);
 sample[1] = 3;
+sample[9] = 2;
+sample[11] = 5;
+const stages = (lang: string) => Array.from({length:8},(_,i)=>lang+'-stage-'+i);
 const input = () => ({id: crypto.randomUUID(), language: 'en', previous: 0});
 async function call(endpoint: string, data: object = {}, token = regular, origin = 'https://gitanushilanam.net') {
     const response = await worker.fetch(new Request('https://example.com/api/quiz/sample/'+endpoint, {
@@ -46,7 +49,10 @@ beforeAll(async () => {
     await schools.prepare("INSERT INTO school_student_sessions VALUES (?,'1000100001','a@example.org',?,9999999999)")
         .bind(await submissionHash(student),fake).run();
     for (const language of ['en','hi']) {
-        const questions = sample.map((mask,i)=>({text:language+i, options:['A','B','C','D'], multiple: mask===3, secret:'never send'}));
+        const questions = sample.map((mask,i)=>({text:language+i, options:['A','B','C','D'], multiple: (mask & (mask-1))!==0, secret:'never send'}));
+        const order = stages(language);
+        questions[9].options = [2,0,1,4].map(n=>order.slice(n).concat(order.slice(0,n)).join(' → '));
+        questions[11].options = ['A','B','C','D'].map(t=>t+'  —  '+language+' meaning '+t);
         await quiz.prepare('INSERT INTO quiz_papers VALUES (?,?,?,?)')
             .bind(SAMPLE,language,JSON.stringify(questions),JSON.stringify(sample)).run();
     }
@@ -60,6 +66,45 @@ beforeEach(async () => {
 afterEach(() => { vi.restoreAllMocks(); });
 
 describe('Sample Quiz', () => {
+    it.each(['en','hi'])('shuffles tiles, resumes the same layout and awards exact %s placements only', async language => {
+        const data = {...input(), language, tiles:true};
+        const first = await call('start', data);
+        expect(first.code).toBe(200);
+        const order=first.questions[9], match=first.questions[11];
+        expect(Object.keys(order).sort()).toEqual(['kind','text','tiles']);
+        expect(Object.keys(match).sort()).toEqual(['kind','terms','text','tiles']);
+        expect(order.kind).toBe('sequence');
+        expect(match.kind).toBe('match');
+        expect(order.tiles.slice().sort()).toEqual(stages(language));
+        expect(match.terms).toEqual(['A','B','C','D']);
+        expect(first.questions[10].options).toEqual(['A','B','C','D']);
+        const resumed=await call('start',{...data,id:crypto.randomUUID(),language:language==='hi'?'en':'hi'});
+        expect(resumed.questions).toEqual(first.questions);
+        const answers = Array(15).fill(0);
+        answers[9]=stages(language).map(s=>order.tiles.indexOf(s)+1);
+        answers[11]=match.terms.map((t:string,i:number)=>i%2 ? 0 : match.tiles.indexOf(language+' meaning '+t)+1);
+        const result=await call('submit',{id:data.id,answers});
+        expect(result.attempt).toEqual({score:2,total:15,incorrect:0,unanswered:13,finished:true,language,attempt_no:1});
+        const next=await call('start',{...data,id:crypto.randomUUID(),previous:1});
+        const tiles=next.questions[9].tiles;
+        answers[9]=stages(language).map(s=>tiles.indexOf(s)+1).reverse();
+        answers[11]=[1,2,3,4];
+        expect((await call('submit',{id:next.attempt.id,answers})).attempt).toMatchObject({score:0,incorrect:2,unanswered:13});
+    });
+    it('rejects duplicate, invalid or misplaced tiles and distinguishes partial from blank answers', async()=>{
+        const data = {...input(),tiles:true};
+        await call('start',data,student);
+        for (const [i,bad] of [[11,[1,1,0,0]],[9,[1,2]],[9,[1,2,3,4,5,6,7,9]],[11,[0,0,0,'1']],[0,[1,2,3,4]]] as const) {
+            const answers=Array(15).fill(0);
+            answers[i]=bad;
+            expect((await call('submit',{id:data.id,answers},student)).code).toBe(400);
+        }
+        const answers=Array(15).fill(0);
+        answers[9]=[1,0,0,0,0,0,0,0];
+        answers[11]=[0,0,0,0];
+        expect((await call('submit',{id:data.id,answers},student)).attempt).toMatchObject({score:0,incorrect:1,unanswered:14});
+        expect(await quiz.prepare('SELECT count(*) AS n FROM quiz_attempts').first('n')).toBe(0);
+    });
     it('allows instructions but blocks starts and submissions before midnight IST for both login types', async () => {
         vi.mocked(Date.now).mockReturnValue(opening - 1);
         for (const token of [regular, student]) {
