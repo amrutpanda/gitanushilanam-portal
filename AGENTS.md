@@ -42,3 +42,7 @@ If the application uses Durable Objects or Workflows, refer to the relevant best
 - Don't run all the test for all codes when a feature is changed. Only run test for specific feature we have implemented. 
   If things don't work out then report to user and user will instruct what to do.
 - Only take those files in consideration which are getting affected by the change not the entire codebase.
+
+## Project reference
+
+[Gitanushilanam 2026 exam and competition management plan](docs/Gitanushilanam-2026-Exam-Plan.md) records the agreed decisions, open questions and starting steps for the official papers, evaluation and qualification work.

@@ -1,0 +1,254 @@
+# Gitanushilanam 2026 exam and competition management plan
+
+**Updated 17 December 2026 IST · Planning only · Awaiting official papers and instructions**
+
+This is the handoff for the next work session. It incorporates the 15 December draft and the decisions through 17 December. The portal copy in `docs/Gitanushilanam-2026-Exam-Plan.md` is the maintained version. The original local location is `exports/Gitanushilanam-2026-Exam-Plan.md`.
+
+## 1. Start here when the questions arrive
+
+1. Read this plan and the new instructions. Use the confirmed decisions below. Ask only about missing rules that affect the supplied papers or conflicts with newer instructions.
+2. Check the current branches and local edits in both the portal (`gitanushilanam-portal`) and website (`gitanushilanam2026`). Both used `feature/school-quiz` when this plan was written. Production uses the portal Worker and the website's `website` branch.
+3. Inspect the new files in the portal's private `exam_questions/` folder or the supplied attachments. The two Sample Quiz documents already there are practice material. Keep real papers, keys, rosters, exports and credentials out of Git. Files in ignored folders do not transfer with a Git pull.
+4. Produce a paper inventory by competition, round, group, language and question type. Check keys, translations, media, timing and question counts against [the open decisions](#9-open-decisions-for-the-organizer). Preserve the supplied wording. Flag ambiguous questions for review.
+5. Once official questions and instructions are supplied for implementation, start with the [Round 1 workflow](#10-implementation-and-verification-order). Reuse the existing database and practice components.
+
+### Confirmed scope
+
+| Competition | What the portal handles | What happens elsewhere |
+| --- | --- | --- |
+| Bhagavad Gita Quiz, Round 1 | One official online attempt, grading, analytics and qualification. Record approved offline passes too. | Some participants already took an offline screening. |
+| Bhagavad Gita Quiz, Round 2 | Export the approved list, import returned results and select finalists. | The planned external vendor runs the rapid quiz. |
+| Bhagavad Gita Quiz, final | Record the result and publish approved information. | Organizers conduct the in-person interview. |
+| Shloka Recitation | Review existing video submissions and record one score per student per round. Provide places for Round 1, Round 2 and final evaluation. | Confirm later-round format and score scales. |
+| Gita Reel Making | Review existing video submissions, record one score per student and show final results. | Evaluators assign the marks. |
+| Treasure Hunt | One online exam with optional linked pictures or videos, saved answers, analytics and standings. | No further round or interview. |
+| Sample Quiz | Keep unlimited practice and attempt counts, with no permanent responses or marks. | Exclude practice from competition rankings and qualification. |
+
+**Design decisions.** Use one shared exam implementation for the Main Quiz and Treasure Hunt. Use the existing `gitanushilanam-quiz` database and a dedicated **Competition Management** page for all four competitions. Keep the existing Gitanushilanam 2026 theme. The proposed table names, binary format and UI details below are implementation guidance. The examples do not set the official paper length, quotas, dates or marking scheme.
+
+## 2. Competition Management and evaluation
+
+Add one **Competition Management** link to the Super Admin navigation in `admin.html`. This expands the earlier two-exam proposal. A dedicated page such as `admin-competitions.html` opens in the same tab. Keep registration, roster corrections, existing submission review and email tools accessible in their current locations.
+
+Reuse the signed-in admin session. Check Super Admin access on page entry and on every management request, including imports, exports and direct links. Show **Gitanushilanam 2026**, the signed-in administrator, **Back to dashboard** and **Log out**. Show the active competition, round and group. Load only the selected view and isolate drafts and actions when switching events.
+
+| View | What the Super Admin can do |
+| --- | --- |
+| Overview | Compare registration, participation, submissions and evaluation progress across competitions. Open a participant's competition history with each round, score, maximum, status and qualification. |
+| Exam setup | Import and validate papers, configure group and language, question mix, marking, timers and window. Preview the exact instructions, shuffled questions, tiles and media without consuming an attempt. |
+| Live status | Find students by name, school or registration reference. See starts, last confirmed saves, submissions and incomplete attempts, with daily counts in IST. |
+| Evaluation | Open a submitted video, enter or revise a score, filter pending and evaluated rows and inspect the change history. Provide an evaluation view for each round even before its format is finalized. |
+| Results and selection | Review analytics and change a draft cutoff for either exam. Inspect ties and the resulting list before confirming. Manage approved offline and manual qualifications for the Quiz. |
+| Import, export and publication | Preview offline and vendor files, resolve conflicts, export approved lists, show decision history and publish approved results separately. |
+
+### Scoring Shloka Recitation and Gita Reel
+
+Reuse the existing submission reference and review links. Identify the submission revision being evaluated. If a video changes, flag the previous evaluation for review. Keep one current score and maximum per participant per round, with evaluator, time and edit history. A blank score means pending. A recorded zero is a completed evaluation. Preserve earlier rounds when advancing a participant. Filter by group, name, school and evaluation status. Allow selection for later Shloka rounds once rules are confirmed.
+
+### Agreed theme
+
+Use the existing **Gitanushilanam 2026 Bhagavad Gita Quiz and Sample Quiz** as the visual reference for the official exams and Competition Management. Keep the open-book mark, cream background, warm gold accents, indigo headings and primary buttons, rounded panels and readable English and Hindi typography. Reuse the website palette from `css/styles.css` and the quiz layouts from `css/competition.css` and `css/sample-quiz.css`.
+
+Keep the participant greeting, instructions, question view, timers and submission receipt visually consistent. On phones, keep the timer and actions visible while questions and pictures scroll. On the management page, keep the familiar admin navigation, filters and tables, with the quiz palette applied only to this page. Use text labels alongside status colours. Review desktop and phone previews against the Sample Quiz before release.
+
+## 3. What to reuse
+
+The website files below live in `gitanushilanam2026`. The Worker, import scripts and tests live in `gitanushilanam-portal`.
+
+| Existing feature and source | How to use it for the official exams |
+| --- | --- |
+| Participant login and competition cards in `js/submissions.js`, `src/participant-submission-auth.ts` and `src/school-participant-auth.ts` | Reuse email and phone login, 16-digit school IDs, shared-computer logout and the registered competition list. Show each official exam only to eligible participants and check eligibility again on the Worker. |
+| Bilingual instructions and question controls in `sample-quiz.html` and `js/sample-quiz.js` | Share the named greeting, language switch, Start button, single and multiple selections, forward-only Next, Submit and timeout handling. Fix the overall deadline when the attempt starts. Add picture zoom for Treasure Hunt. |
+| Drag and tap controls in `js/quiz-tiles.js` and `src/quiz-tiles.ts` | Keep touch, mouse, keyboard, undo by removing or swapping tiles, Reset, incomplete slots and repeatable shuffling. Drive official questions by type and stable item IDs. The practice code assumes positions 10 and 12 and parses arrows and dashes. |
+| Video review in `js/admin-submissions.js`, `src/submission-admin.ts` and `src/competition-submissions.ts` | Reuse existing submission records and the controls for opening links. Store scores in the competition results tables. |
+| Private paper import in `scripts/import_sample_quiz.py` and question delivery in `src/quiz-questions.ts` | Reuse the source wording checks, paper versions and separation of questions from answer keys. Support the supplied groups, languages, question counts and picture references. The existing importer expects a fixed sample paper. |
+| Session and grading logic in `src/quiz-routes.ts`, `src/quiz-session.ts`, `src/quiz-support.ts` and `src/quiz-evaluation.ts` | Reuse attempt ownership, server deadlines, resume checks, option bit masks and exact-match grading. Add separate official routes and tables for attempt limits, five-minute saves, packed responses, retained marks and submission receipts. Keep practice cleanup away from official results. |
+| Admin session, charts and permissions in `js/admin.js` and `src/index.ts` | Extract the small session, authenticated request, logout and chart helpers needed by both pages. Keep dashboard initialization on the original page. Reuse the Worker’s existing Super Admin check. |
+| School roster, filters and Excel downloads in `js/admin-school-registrations.js`, `src/admin-school-registrations.ts` and `src/school-roster-workbook.ts` | Reuse the current school names, corrected profiles, filters, pagination and Excel formatting. Build the exam-specific offline import, matching, selection history and exports separately. Keep Login IDs out of exports. |
+
+Build the official Worker routes, grading, binary encoding, import and management functions in separate TypeScript modules. Keep the new page scripts separate from the main admin dashboard. Preserve the practice API and its existing records. See [Sample Quiz](sample-quiz.md) and [school registration](school-registration.md).
+
+## 4. Question banks and fair paper selection
+
+Store questions by exam, category, version and language. The four groups are Sub Junior, Junior, Senior and Youth/Adult. A group may have its own bank or use a shared one if the organizer supplies identical material. Resolve the group from the authenticated registration. Never silently substitute another group's questions.
+
+### Agreed order of difficulty
+
+| Level | Type | Response to retain |
+| --- | --- | --- |
+| 1, easiest | Single correct answer | Selected option ID or blank |
+| 2 | Multiple correct answers | Set of selected option IDs |
+| 3 | Match the following | One chosen right-hand ID per left-hand item, including empty positions |
+| 4, hardest | Arrange tiles in sequence | Ordered tile IDs for every slot, including empty positions |
+
+- Keep English and Hindi versions of the same item under one logical question ID. Align option and tile IDs across equivalent translations. Store explicit types and stable IDs independently of wording, question number or displayed order. Keep the correct order, correct mappings and any intentionally unmatched items in the private key.
+- Keep the original question and answer text. Use clear bilingual instructions. Identify multiple-answer items without revealing how many choices are correct. Allow dragging, tapping a tile then its destination, keyboard placement, swaps, removal and resetting the current arrangement. Never reveal the solution.
+- Support a fixed paper and random draws from a larger pool, such as 50 or 100 questions. Configure a common mix per group and round, optionally by chapter. A possible 20-question mix is 10 single, 5 multiple, 3 matching and 2 ordering. These are examples only. Block publication if any configured quota cannot be met without repetition.
+- At Start the Worker draws distinct questions from the eligible bank, shuffles permitted options and tiles, fixes the order and persists the assignment once. Deliver only the assigned content. Reconnection and retries reproduce the same language, questions and shuffles. No fresh draw on refresh or device change.
+- Validate source wording, missing translations, duplicate logical IDs, answer keys, allowed choices, tile counts and media availability before releasing a version. Freeze the bank and grading key used by an attempt. Corrections require a new version and an auditable regrading decision for existing results.
+
+### Treasure Hunt media
+
+Treat a small image or video link as an optional property of any question. Keep the URL, media type, language and neutral description with the question version. Use organizer-provided links first. No separate media service is planned. Confirm that links embed, play on phones and school networks, work without a personal sign-in and reveal no answers. Keep unpublished links out of the public site. Public host links may be shareable independently of the exam.
+
+Support image zoom, video playback and retry without losing selections. Confirm whether media loading or playback affects the timer and how failures are handled. If written or numeric questions arrive, agree on grading, accepted variants and manual review before extending the answer format.
+
+## 5. One database for examinations and evaluation
+
+Use the existing Cloudflare D1 database **`gitanushilanam-quiz`** through **`QUIZ_DB`** in `wrangler.jsonc`. No new database or binding is needed. Put future additive migrations in `migrations-quiz/`. The current `quiz_papers`, `quiz_attempts` and `quiz_attempt_counts` tables continue to serve `demo-v2`. Practice removes submitted or expired sessions. Keep that cleanup away from permanent official attempts.
+
+Keep the existing regular and school registration databases as the sources of identity, eligibility and contact details. Video submissions stay in their existing database. Resolve references through the Worker. Use a stable, source-qualified participant reference such as `registration:<id>`, `school:<registration_no>` or a reviewed offline reference. Never use the 16-digit Login ID, a shared email or a name as the join key.
+
+### Proposed records in QUIZ_DB
+
+| Table | Purpose |
+| --- | --- |
+| `competitions`, `competition_rounds` | Competition, round, evaluation method, window, duration, group rules, question mix, status and maximum marks. Assign a stable exam ID to each online round. |
+| `question_bank` | A shared bank with an `exam_id` column identifying Main Quiz Round 1 or Treasure Hunt, plus group, version, logical question ID, language, type, difficulty, chapter, wording, options, tiles and optional linked media. |
+| `answer_keys` | Private, versioned correct responses and marking rules. Exclude keys from participant-facing API responses, public assets and exports. |
+| `exam_attempts` | Participant, exam, registration source, group, language, paper and key versions, two BLOBs, current position, timing, save revision, participation, submission status and receipt. Enforce a single Main Quiz attempt with a unique exam and participant pair across all languages, paper versions and devices. |
+| `competition_results` | One current record per participant, competition and round. Include attendance mode, grading method, actual and maximum marks, evaluation status and the source attempt, submission or import reference. Use this record for score analytics. |
+| `competition_cutoffs`, `competition_qualifications` | Versioned thresholds per round and group, draft or published state, score-based qualification, verified offline passes and independent manual approvals. |
+| `competition_audit_log` | Who changed a score, reviewed an import, granted or revoked an exception, approved a cutoff or published a result, with time, reason and prior values. |
+
+Store timestamps in UTC and display calendar days in IST. Keep start, last confirmed save, submission, evaluation and publication times separately. Distinguish daily first starts, submissions and currently open sessions. The Sample Quiz only retains cumulative counts, so it cannot supply historical daily breakdowns. Index ordinary columns used in dashboards. Score distributions and attendance should be available without decoding every response.
+
+### Proposed binary format, version 1
+
+Maintain two independent BLOBs per official online attempt. Keep the question text, correct answers, media files and contact details outside both.
+
+1. **Assigned paper.** Write once at Start. Keep the format version, ordered question IDs and the exact mapping of displayed choices and tiles to stable IDs, including both sides of matching questions if shuffled. Resolve it against the pinned paper version. Keep this mapping authoritative on the Worker.
+2. **Participant responses.** Replace at each confirmed save and on submission. Use a byte-aligned format with a length prefix for each record so different question types can coexist and be decoded in sequence. Store stable IDs after resolving the displayed choices.
+
+| Response BLOB field | Size | Meaning |
+| --- | --- | --- |
+| Format version | 1 byte once | Select the decoder |
+| Question count | 2 bytes once | Include every assigned question, even unanswered ones |
+| Record length | 1 byte per question | Number of bytes after this length field in this record |
+| Question ID | 2 bytes | Unique within the pinned paper bank and version |
+| Question type | 1 byte | 1 single, 2 multiple, 3 matching, 4 ordering |
+| Response | Variable | Option mask or packed slot IDs |
+
+Use a consistent byte order, proposed as most significant byte first. A record can have up to 255 bytes after the length byte, including the ID and type. Reject sizes outside the supported format during import. Version the format before supporting longer records.
+
+| Response example | Payload | Complete record |
+| --- | ---: | ---: |
+| Single or multiple choice, up to eight options. Bit 0 represents A. A and C give `00000101`. | 1 byte | 5 bytes |
+| Four matches, e.g. `[3,1,0,2]` stored as `31 02` in hexadecimal | 2 bytes | 6 bytes |
+| Eight ordered tiles, e.g. `[3,5,2,8,1,4,7,6]` stored as `35 28 14 76` in hexadecimal | 4 bytes | 8 bytes |
+
+Use zero for an empty slot and IDs starting at 1 for tiles. Pack two four-bit IDs per byte, earlier slot first, with zero padding for an odd final slot. For more than 15 tile choices use a byte per tile ID, within the format bounds. For more than eight MCQ options extend the mask by whole bytes. Preserve partial arrangements and distinguish an intentionally unmatched pair using the answer key.
+
+The illustrative 20-question mix occupies **112 bytes** for responses. This includes the three-byte header, 15 choice records, three matching records and two ordering records (3 + 15 × 5 + 3 × 6 + 2 × 8). The assigned paper occupies additional space.
+
+Validate the version, lengths, question count, ordered IDs, types, options, number of slots and duplicate tiles against the assigned paper. Reject invalid or truncated data. Always grade the original assignment on the Worker. Test exact encoding and decoding with synthetic fixtures, including translations, empty slots, odd counts and shuffled options.
+
+## 6. Participant experience, timing and recovery
+
+- Reuse the registered email and phone login or email and 16-digit school Login ID. Keep shared-computer protections, failed-login limits, blank credential fields for the next student and inactivity logout outside an active examination. Check competition eligibility on the Worker on each request. School roster and institute registrations currently have Quiz access only. Confirm any Treasure Hunt exceptions.
+- Show each eligible event, participant greeting, category, language choice and instructions before Start. Instructions and Super Admin previews consume zero attempts. The Main Quiz permits **one official attempt**. A repeated start, including a simultaneous request, returns the same active attempt or the completed receipt. Prevent concurrent sessions from overwriting each other's progress.
+- The Worker fixes the overall deadline on Start. Keep Next and Submit visible. Moving early costs only elapsed time. Advance automatically when the question timer expires. No backward navigation or review period. Accept early submission and auto-submit when the last question or total time expires, whichever comes first.
+- Keep the per-question limit configurable. The Sample Quiz uses 60 seconds per question and 15 minutes overall. The website advertised an 18–19 December 2026 window and a 10-minute Round 1 attempt. Confirm official timing before configuration. Do not copy the practice duration into the official exam.
+- Save position and the current question deadline as well as the absolute deadline. Refresh or login on another device must never restart time or redraw a paper. Five-minute saves can leave up to five minutes of unsynced changes during normal operation. A failed save can lengthen that gap. If strict server enforcement of every question transition is required, review the request frequency before launch.
+- Track **Participated** and **Submitted** separately. Starting the official paper or verified offline attendance counts as participation. Only a confirmed submission counts as submitted. Preserve incomplete attempts separately from absence. Proposed scoring is one point for a fully correct response, zero otherwise, with no negative marking. Confirm any alternate rules for partial or unmatched items.
+- Grade on the Worker using the pinned key. Commit the final responses, result, status and receipt together. A repeated submission returns the same receipt. Preserve a history of authorized corrections. Show a receipt and pending status until publication. Keep solutions private even after publication.
+
+### Save progress every five minutes
+
+Apply this schedule to **official online Quiz Round 1 and Treasure Hunt**. Leave Sample Quiz practice and offline records unchanged.
+
+| When | What the system saves |
+| --- | --- |
+| On Start | Create the attempt, record participation and fix the paper, server start time and deadline. |
+| After each answer or navigation change | Update a private draft in the current browser tab. No per-question database write. |
+| Every five minutes from Start until submission | Replace the attempt’s last recovery copy in the database with the current responses, question position, question deadline, fixed exam deadline, revision and server save time. Include written answers if used. Question images stay separate. |
+| On early submission or timeout | Send the latest full responses immediately. If a scheduled save is due at the same time, final submission takes priority. Stop periodic saves. |
+
+For a 10-minute Quiz, save progress at minute 5 and submit at minute 10. A 30-minute exam would save at minutes 5, 10, 15, 20 and 25, then submit at minute 30.
+
+- Show the last confirmed save time. If a save fails, keep the local draft, show a connection warning and retry the latest changes when connectivity returns within the deadline. After login, restore only that participant’s attempt. Reconcile a newer same-tab draft with the latest confirmed revision. The original timer continues.
+- Check ownership, revision and server deadlines on every save. Reject stale or late updates. A delayed save must never overwrite a submitted result. Retry a lost submission receipt safely without scoring twice.
+- A progress save leaves the attempt unsubmitted. If no final submission reaches the server by the allowed deadline, preserve the last confirmed save, mark the attempt incomplete and flag it for Super Admin review. Leave marks pending and exclude it from cutoff calculations until resolved. Agree on a recovery policy before opening either exam.
+- Let Super Admins see in-progress attempts, last confirmed save time and submission status. A stale save may indicate a connection problem. It does not establish absence.
+
+## 7. Analytics, selection and publication
+
+### Review the results
+
+Open **Competition Management → Results** for either the Main Quiz or Treasure Hunt. Start with a separate view for Sub Junior, Junior, Senior and Youth/Adult. Allow filtering by school, registration source, JNV or other institution, online or offline participation, language, paper and submission status. Resolve missing groups before selection. Keep the school registration source separate from JNV membership. Use the institution rules in `src/navodaya.ts` for online registrations and distinguish missing institutions.
+
+- Show registered, attended online, attended offline, absent, incomplete, graded and awaiting review. Count each person once in combined totals. Mark attendance unknown if an offline roster is still outstanding.
+- Plot a score histogram and a table with the number at each mark and the cumulative number at or above it. Show the maximum possible score, highest score, average, median, attendance rate and number of graded papers behind each chart.
+- Keep ungraded entries and manual decisions out of score statistics. A genuine score of zero belongs in the distribution. Keep different papers separate unless their scoring is comparable.
+- Offer question-level assignment, correct, incorrect and unanswered counts to help identify possible grading problems before approving a cutoff. Calculate question rates using only papers that included that question.
+
+### Interactive cutoff preview for both exams
+
+Use a loaded score distribution to recalculate locally while the slider moves. Show how the threshold changes the selected population, number of distinct schools, ties, online and offline counts and JNV representation. Recheck the approved population on the Worker before saving. For the Quiz, preview eligibility for the next round. For Treasure Hunt, preview a merit or award list and tied ranks within its single exam.
+
+1. Select a group and move a cutoff slider or enter an exact mark. Show a live preview with the qualifying percentage, number exactly on the boundary, number qualifying by marks, additional offline approvals, additional manual approvals and final unique total.
+2. The proposed rule includes **everyone scoring at or above the cutoff**, including ties. If the rapid quiz has limited seats, show a capacity warning and the next higher threshold. Agree on a tie policy before applying a hard cap.
+3. Set a separate cutoff for each group. Ordinary filters help inspect the data. They should never silently narrow the population affected by a cutoff. Show the group, paper, score scale and eligible population next to **Save draft**.
+4. Preview and download the draft. Use **Confirm cutoff** to freeze the reviewed threshold and counts. **Publish** is a separate action after checking offline entries, unresolved conflicts and manual additions. No automatic publication or email.
+
+Illustrative figures for one group, assuming 100 comparable graded papers out of 30. These are examples only.
+
+| Cutoff | Exactly at cutoff | At or above | Additional offline | Additional manual | Unique invitations |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 20 | 8 | 42 | 5 | 2 | 49 |
+| 21 | 6 | 34 | 5 | 2 | 41 |
+| 22 | 4 | 28 | 5 | 2 | 35 |
+
+Recalculate the additional counts at every threshold. A person already selected by marks contributes zero additional invitations.
+
+### Quiz Round 1 offline participants and individual exceptions
+
+- Provide **Add offline participant** and **Import offline Excel**. Accept a source and registration number, group, attendance, school or centre, optional marks and maximum, and an explicit Round 2 approval. Preview matched, unmatched, duplicate and conflicting rows before applying the import.
+- Match by registration source and stable registration number. Shared school emails and names alone cannot identify students reliably. For someone without an existing registration, create a separate offline record with a persistent reference after review. Link it to an existing registration if one is later found.
+- Allow a verified offline attendee to qualify with no online attempt or recorded mark. Let the Super Admin approve a reviewed batch of offline qualifiers in one action. Keep unknown scores blank. Include offline marks in the cutoff calculation only when the paper and marking rules are confirmed equivalent.
+- If an online attempt and an offline entry refer to the same person, flag the conflict. Resolve which score applies before publication. Preserve both source records and invite the person only once.
+- Provide **Make eligible for Round 2** inside Competition Management for an individual result or a participant found through the school filter, including someone without an online attempt. Require a reason and confirmation. Support undoing a manual approval with a reason. Preserve original marks, attendance and submission history.
+
+A participant qualifies by meeting the approved cutoff, receiving offline approval or receiving a manual approval. Changing a draft cutoff preserves the two types of approval. Undoing one approval leaves any other valid qualification in place.
+
+Save who changed each decision, when, the reason and the previous and new values. Freeze a dated version of the published list with the cutoff, grading version and qualification reasons. Corrections create a new draft with a comparison against the published list.
+
+## 8. Quiz Round 2 vendor exchange and final selection
+
+Export one row per qualified person, grouped by category or external session. Include the participant reference, name, group, school and only the contact details needed by the organizer. Keep marks, qualification reasons and audit notes in a separate internal export. Exclude Login IDs, answer keys and individual responses from the handoff.
+
+Keep the reference stable and unique across online, school and offline records. Keep the exported list version so the returned file can be checked against the actual invitations. Send the approved file to the vendor only when explicitly authorized.
+
+1. Import the vendor's Excel result file with participant reference, attendance, marks, maximum marks and any vendor qualification decision. Confirm the vendor's column names and who makes the final selection.
+2. Preview missing and duplicate references, uninvited participants, wrong rounds or groups, out-of-range scores, absent participants with scores and changes to existing records. Resolve discrepancies before acceptance. Re-importing the same file must never duplicate results.
+3. Store approved scores under Round 2 with import history. Retain Round 1 marks and qualification reasons. Reuse the cutoff preview and manual approval controls for final selection. Record the interview outcome in its own round.
+
+Before publication, show participants a submission receipt and a pending result. After publication, each signed-in participant sees only their own eligibility and any approved joining instructions. An offline participant without a portal account can receive the invitation through their coordinator.
+
+## 9. Open decisions for the organizer
+
+Check the official instructions first. Only request details still missing for the task at hand.
+
+| Area | Still to confirm |
+| --- | --- |
+| Question papers | Source files, authoritative keys, bank size, paper length, group coverage, language equivalence, type and chapter quotas, fixed positions and permissible shuffling. |
+| Timing | Exact opening and closing times in IST, last allowed start, duration per group, per-question limits, what happens near window close, delivery allowance and recovery after disconnection. |
+| Scoring | Points, partial credit, treatment of blanks and deliberate unmatched items, negative marks if any, grading of any new response types and what results participants may see. |
+| Selection | Seats, tie rules, any group-specific exceptions, offline evidence and comparability of marks, vendor file layout and final selection authority. Cutoff values can wait for actual distributions. |
+| Treasure Hunt | Eligible groups, attempt policy, actual media URLs, playback and loading rules, response types, judging, ties and awards. |
+| Manual evaluation | Number of Shloka stages, format of later rounds, evaluation scales, any weighting between rounds, Gita Reel score range and final publication rules. |
+
+## 10. Implementation and verification order
+
+1. Compare the approved rules with the website's `quiz.html`, `treasure-hunt.html` and `index.html`. Flag any outdated language, schedule, Kahoot, Zoom, Google Forms or weighting claims for reconciliation before publication.
+2. Begin with one synthetic Main Quiz Round 1 paper in both languages. Implement the private import and preview, group checks, one-attempt start, reproducible paper, question controls, checkpoint, resume, grading and receipt. Verify the result in Competition Management. Keep the Sample Quiz running independently.
+3. Add analytics, cutoff simulation, offline import and approvals, manual evaluation for Shloka and Gita Reel, vendor export and re-import, and participant history. Exercise the full selection workflow with a mock shortlist.
+4. Reuse the shared components for a Treasure Hunt example with linked media. Check constrained connections, failed playback and retry, zoom, mobile layout and standings. Verify that changing event or round never carries over a paper, cutoff or draft.
+5. Run focused tests for the features changed. Cover session expiry, sequential students on a shared computer, access checks, changed devices, duplicate starts, stale saves, malformed answers, incomplete attempts, late submissions, retry receipts, tied scores, approved exceptions and duplicate vendor rows. Rehearse approximately 1,000 concurrent participants with clustered saves and submissions in an isolated environment using synthetic accounts.
+6. Review the final papers, timing, mobile and desktop previews, score calculations, export totals and mock results with organizers. Keep launching an exam, confirming a cutoff and publishing results as distinct decisions. No live attempts, emails or result releases are needed to verify a preview.
+
+### Implementation references
+
+- Portal sources include `migrations-quiz/`, `src/quiz-routes.ts`, `src/quiz-tiles.ts`, `src/quiz-evaluation.ts`, `src/admin-school-registrations.ts` and `test/sample-quiz.spec.ts`.
+- Website tests include `tests/sample-quiz.test.cjs`, `tests/quiz-tiles.test.cjs` and `tests/participant-login.test.cjs`.
+- Follow the portal's `AGENTS.md` when implementation begins. Check Cloudflare's current [D1 binary type mapping](https://developers.cloudflare.com/d1/worker-api/) and [transactional batches](https://developers.cloudflare.com/d1/worker-api/d1-database/#batch).
