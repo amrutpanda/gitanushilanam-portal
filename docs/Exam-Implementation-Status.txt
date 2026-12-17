@@ -9,6 +9,8 @@ Five production D1 backups passed restore/integrity verification before migratio
 Both feature/school-quiz branches are pushed; website production uses its website
 branch. See docs/Office-Exam-Handoff.md for live links, versions and office setup.
 No registration emails or result publications were triggered by deployment.
+Latest website fixes are deployed at 07e5ff1; the Worker remains at the release
+version recorded in the office handoff. See sections 10–12 for the follow-up work.
 
 1. QUESTION AND ANSWER PREPARATION — IMPLEMENTED
 - Source workbooks renamed and preserved in exam_questions/.
@@ -66,8 +68,9 @@ No registration emails or result publications were triggered by deployment.
   submissions become incomplete and retain the last confirmed save.
 - Completion shows Submission received and a centered Close button. Scores,
   solutions and receipt numbers are hidden. An internal receipt is retained.
-- Super Admin can reopen incomplete exams, extend individual timers, transfer
-  the existing paper to another session, or set the remaining allowance to zero.
+- Super Admin can reopen incomplete exams, transfer the existing paper to another
+  session, or set the remaining allowance to zero. Individual timer extension is
+  implemented but has a known browser synchronization issue; see section 12.
 
 5. OFFICIAL SCHEDULE — DEPLOYED
 - Opens: 18 December 2026, 12:00 noon IST.
@@ -103,6 +106,8 @@ No registration emails or result publications were triggered by deployment.
 - Per-person allowance, explicit incomplete reopening, timer extension, session
   transfer, submission history and audit history. Every write requires a preview,
   reason and confirmation; stale previews fail and repeated requests are safe.
+  The organizer will not use individual timer extensions in actual exams; the
+  known limitation is explicitly deferred, not fixed or removed (section 12).
 - Shloka and Gita Reel: existing submitted/missing/removed links, View video,
   revision history, per-round score/maximum/notes/evaluator. Zero is a score;
   blank is pending. Replaced/removed videos flag evaluations for fresh review.
@@ -171,6 +176,77 @@ No registration emails or result publications were triggered by deployment.
   establish Cloudflare Free-plan capacity for all participants simultaneously.
 - Production deployment completed after explicit organizer approval; see the
   office handoff for versions, backups, live checks and remaining verification.
+
+10. ADMIN DASHBOARD FOLLOW-UP — DEPLOYED 18 DECEMBER
+- Website commits: 8f1a83d (cache/submission navigation) and c2c33f0 (initial load).
+- js/admin-read-cache.js keeps successful summary, filter and registration-page
+  reads in tab memory for 45 seconds, with up to 20 entries and separate keys for
+  different filters/pages. Concurrent identical reads share one request.
+- Expiration alone makes no request. The next read after expiration fetches again.
+  Refresh dashboard data explicitly reloads the summary, filters and current page;
+  fetch timestamps are shown in IST. Authentication and writes remain uncached.
+- Writes invalidate snapshots; logout, permission failures and leaving the page
+  clear them. Participant snapshots are not persisted in browser storage.
+- School-list and export requests use POST but are reads. They do not invalidate
+  dashboard data. Previously treating these as writes interrupted initial loads.
+- Summary, filters and registrations now load automatically and independently of
+  auxiliary admin panels. Refresh is a prominent blue button on desktop/mobile.
+- Super Admin uses Competition Management for Shloka/Reel submissions; the old
+  duplicate section is hidden. Regular admins retain their read-only viewer.
+- Relevant website tests: tests/admin-read-cache.test.cjs and
+  tests/admin-dashboard.browser.cjs. Full dashboard script startup is covered,
+  including read-only school POSTs and an unavailable auxiliary admin panel.
+- Competition Management already provides score distribution, mean/median/highest,
+  participation counters, cutoff estimates, daily participation and question-level
+  tables. State/school comparison charts and participation-trend graphs in that
+  separate management page are not yet implemented.
+
+11. EXAM WINDOW MESSAGES AND VERIFICATION — DEPLOYED 18 DECEMBER
+- Website commit 07e5ff1 updates js/official-exam.js and the script versions in
+  main-quiz.html and treasure-hunt-exam.html. Public files were verified against
+  the tested files. GitHub Pages publishes the website branch; no Worker update,
+  migration, schedule change or production-submission change was needed.
+- First-time login before opening shows the server's unavailable message and
+  the scheduled IST window; Start stays disabled.
+- A previously submitted participant with submissions remaining now sees the
+  unavailable window/pause message, with the previous submission and remaining
+  count noted separately. Previously the page showed only Submission received.
+- Once eligible to start again, instructions allow a new paper. A waiting page
+  rechecks status at the scheduled opening; that check does not start an attempt.
+- A submitted participant with zero remaining submissions sees completion plus
+  No submissions remaining. Active-attempt resume and incomplete-attempt handling
+  retain their existing behavior; changing dates does not restore allowances.
+- Website regression test: tests/exam-window-message.browser.cjs. Covers first
+  login, previous submission, closed/paused windows, fresh attempt, exhaustion,
+  active resume, incomplete attempts and automatic opening using synthetic data.
+- The latest focused backend run passed all 23 tests in test/official-exam.spec.ts,
+  including concurrent retries, one-time allowance deduction and window overrides.
+- Additional Chrome mobile emulation passed at 360x800 (English), 390x844 (Hindi)
+  and 844x390 landscape: welcome position, horizontal fit, scrolling, touch answers,
+  tap-to-place matching, failed submission-response retry and centered Close.
+  Screenshots were visually inspected. This does not establish physical Android,
+  iPhone/Safari, mobile-keyboard or production Turnstile behavior on real devices.
+- The ad hoc mobile/timer reproduction script and screenshots remain local under
+  /tmp/exam-review; these temporary artifacts are not available through Git.
+- No production data was changed during this follow-up review. Production load
+  testing remains outside the completed verification scope.
+
+12. KNOWN LIMITATION — INDIVIDUAL TIMER EXTENSION DEFERRED
+- An admin extension updates the stored deadline, but the open exam page learns
+  it only through a subsequent server response. Its local timer can still submit
+  at the old deadline if no recovery checkpoint occurs before that deadline.
+- Reproduced with synthetic browser responses: an attempt with two minutes left
+  was granted five additional minutes after one minute; the browser submitted at
+  the old deadline with approximately 299 seconds still remaining on the server.
+- Affected code: src/competition-actions.ts timer action; website
+  js/official-exam.js tick(), scheduleSave() and checkpoint().
+- Organizer decision on 18 December: individual timer extensions will not be used
+  in actual exams. Leave the implementation unchanged and defer this fix. The
+  control was not removed or disabled. Do not describe this limitation as resolved.
+- This concerns extra time granted to an active attempt, not editing the overall
+  start/end window for new starts. The normal schedule/allowance workflow remains.
+- Before future use of timer extensions, implement and verify synchronization of
+  the running browser's deadline, including extensions after the last checkpoint.
 
 RELATED DOCUMENTS
 docs/Gitanushilanam-2026-Exam-Plan.md — agreed plan and latest decisions

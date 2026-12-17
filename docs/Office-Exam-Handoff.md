@@ -21,8 +21,16 @@ and **End date and time (IST)**. Choose Preview change, enter a reason, confirm 
 preview, then Confirm change. The saved database setting overrides the code/env
 default immediately for new starts, without a Worker deployment. Closing must be
 after opening. The end is exclusive: choose 21 December 00:00 to allow all of
-20 December. Active attempts retain their original deadlines; extend an individual
-timer separately when needed. The Allow exam starts checkbox pauses new starts.
+20 December. Active attempts retain their original deadlines. The Allow exam starts
+checkbox pauses new starts. Individual timer extensions have a known browser
+synchronization issue and will not be used in actual exams, by organizer decision;
+see the follow-up record below.
+
+The dashboard's saved settings are the current authority. A temporary test opening
+does not reset an account's used submissions. When the window is unavailable,
+returning participants with allowance remaining now see that window status and a
+separate note about their previous submission. Exhausted accounts see completion
+with No submissions remaining. This frontend correction is live at `07e5ff1`.
 
 ## Pull the same work on the office computer
 
@@ -88,6 +96,16 @@ Browser checks use Playwright Core and Chrome; their paths can be set with
 `scripts/test_exam_window_browser.cjs` verifies IST date editing and restores the
 local schedule after its check. It never targets production.
 
+The website repository also includes synthetic browser regression checks:
+
+```bash
+EXAM_PLAYWRIGHT_MODULE=/path/to/playwright-core node tests/exam-window-message.browser.cjs
+EXAM_PLAYWRIGHT_MODULE=/path/to/playwright-core node tests/admin-dashboard.browser.cjs
+node --test tests/admin-read-cache.test.cjs
+```
+
+These checks do not require real participant credentials or a production database.
+
 ## Test accounts and private files
 
 Four normal production registrations were created with new production IDs and
@@ -111,7 +129,9 @@ reviewers. Production management always uses the existing Super Admin login.
 - Backend application commit: `251e739` (later commits may update handoff docs).
 - Worker version: `cf0384d6-6f4c-4326-b4a9-5ee38e1536c7`.
 - Previous Worker version: `a15c559f-1118-4069-93db-81d9e105bccc`.
-- Website production/feature commit: `5cf7656`; GitHub Pages build succeeded.
+- Original website release: `5cf7656`; GitHub Pages build succeeded.
+- Latest verified website production/feature commit: `07e5ff1`. The subsequent
+  frontend fixes required no Worker redeployment or database migration.
 - QUIZ_DB migrations `0003`–`0006` applied; three category banks loaded.
 - Four synthetic production registrations created; no real registration changed.
 - No result publication or registration email was triggered by deployment.
@@ -128,3 +148,28 @@ Live API checks used temporary synthetic sessions, then removed them, without
 starting/submitting an exam. Production browser Turnstile login requires the normal
 security verification. Full production-load testing remains pending. Broader
 unimplemented plan items are tracked in `Exam-Implementation-Status.txt`.
+
+## Follow-up implementation and review — 18 December
+
+- `8f1a83d`: short-lived dashboard read cache and Super Admin submission navigation.
+- `c2c33f0`: automatic dashboard loading restored; read-only school POST requests
+  no longer invalidate startup reads. Summary/registration loading is independent
+  of auxiliary panels; Refresh is clearly visible on desktop and mobile.
+- `07e5ff1`: distinguish an unavailable next attempt from a previous submission's
+  confirmation. Update participant script versions and add a browser regression.
+- Verification: 23 focused backend tests passed, plus window-message and dashboard
+  browser checks. Additional Chrome mobile emulation covered 360x800, 390x844 and
+  landscape 844x390, English/Hindi, scrolling, touch matching, submission retry and
+  completion layout. Physical-device/Safari and production-load testing remain
+  unverified. Ad hoc mobile screenshots/scripts are local in `/tmp/exam-review`,
+  not part of an office clone.
+- Known issue: the browser can auto-submit at an old deadline after an individual
+  admin timer extension, before it learns the new deadline. The organizer explicitly
+  will not use this feature in actual exams and chose to defer the fix. The existing
+  control remains present; it is not fixed. Overall exam-window editing remains
+  separate and applies to new starts.
+
+The detailed behavior, affected files, verification scope and deferred issue are
+recorded in sections 10–12 of [implementation status](Exam-Implementation-Status.txt).
+Credentials in `review_accounts/` remain private and must not be included in this
+documentation push.
