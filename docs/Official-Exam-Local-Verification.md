@@ -1,6 +1,6 @@
 # Official exam local verification
 
-The participant exam is implemented locally. **Do not deploy to production, apply remote migrations, or publish the pages until the organizer verifies this preview and explicitly approves deployment.** Competition Management is now available for local verification.
+The organizer approved production deployment on 18 December 2026 IST after local verification and complete database backups. The release is live; see [office handoff](Office-Exam-Handoff.md). The commands below remain an isolated local preview and must never be used as the production entry point.
 
 ## Open the preview
 

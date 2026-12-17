@@ -2,6 +2,8 @@
 
 Prepared on 17 December 2026 from the two supplied Excel workbooks.
 
+On 18 December 2026 the organizer explicitly confirmed including these question banks and answer keys in the public GitHub repository. The exam API still omits keys from participant responses; the repository files themselves are public.
+
 The **selected 20-question participant sets** and their separate organizer keys are in [question_sets](question_sets/README.md). The files below are complete organizer banks and contain answers.
 
 ## Files to open

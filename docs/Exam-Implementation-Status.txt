@@ -3,10 +3,12 @@ Updated: 18 December 2026 (IST)
 Reference: docs/Gitanushilanam-2026-Exam-Plan.md
 
 CURRENT STATUS
-The official Main Quiz participant flow, normal test registrations and core
-Competition Management workflow are implemented for LOCAL verification.
-No production deployments, remote migrations, registration emails or pushes were
-performed. Remaining plan items and policy decisions are listed below.
+The official Main Quiz, normal production test registrations and core Competition
+Management are deployed on 18 December 2026 IST after organizer authorization.
+Five production D1 backups passed restore/integrity verification before migrations.
+Both feature/school-quiz branches are pushed; website production uses its website
+branch. See docs/Office-Exam-Handoff.md for live links, versions and office setup.
+No registration emails or result publications were triggered by deployment.
 
 1. QUESTION AND ANSWER PREPARATION — IMPLEMENTED
 - Source workbooks renamed and preserved in exam_questions/.
@@ -31,7 +33,7 @@ performed. Remaining plan items and policy decisions are listed below.
 - Shuffled question/option/tile maps are saved with the attempt and reused on
   refresh. Youth/Adult paired-statement True/False retains its supplied options.
 
-3. PARTICIPANT PAGES — IMPLEMENTED LOCALLY
+3. PARTICIPANT PAGES — DEPLOYED
 - Website pages: main-quiz.html and treasure-hunt-exam.html.
 - Main Quiz uses the competition theme, fonts, language chooser and Sample Quiz
   timer style, with interactive matching/ordering tiles.
@@ -43,7 +45,7 @@ performed. Remaining plan items and policy decisions are listed below.
   no live question bank or playable examination yet.
 - The Sample Quiz remains a separate practice experience.
 
-4. EXAM LIFECYCLE AND BACKEND — IMPLEMENTED LOCALLY
+4. EXAM LIFECYCLE AND BACKEND — DEPLOYED
 - Dedicated modules: exam-config.ts, exam-model.ts, exam-selection.ts,
   exam-codec.ts and exam-routes.ts, with routing from src/index.ts.
 - Additive schema: migrations-quiz/0003_official_exams.sql in QUIZ_DB.
@@ -59,8 +61,7 @@ performed. Remaining plan items and policy decisions are listed below.
 - Server enforces the overall deadline, ownership, revisions and valid answers.
 - Assignment/response BLOBs are versioned. Grading keys stay server-side.
 - Exact-answer grading currently awards one point per correct question; blank,
-  partial or incorrect answers receive zero. Final scoring-policy approval is
-  still required before production.
+  partial or incorrect answers receive zero. This is the current deployed policy.
 - Final submission stores results with idempotent retry handling. Missing final
   submissions become incomplete and retain the last confirmed save.
 - Completion shows Submission received and a centered Close button. Scores,
@@ -68,7 +69,7 @@ performed. Remaining plan items and policy decisions are listed below.
 - Super Admin can reopen incomplete exams, extend individual timers, transfer
   the existing paper to another session, or set the remaining allowance to zero.
 
-5. OFFICIAL SCHEDULE — CONFIGURED, NOT DEPLOYED
+5. OFFICIAL SCHEDULE — DEPLOYED
 - Opens: 18 December 2026, 12:00 noon IST.
 - Ends: 20 December 2026 at midnight (exclusive 21 December, 00:00 IST).
 - src/exam-config.ts exposes OFFICIAL_EXAM_OPENS_AT and OFFICIAL_EXAM_DEADLINE.
@@ -78,7 +79,7 @@ performed. Remaining plan items and policy decisions are listed below.
 - Audited Competition Management window/timer overrides take precedence over
   code/environment defaults. Active attempts retain their original deadlines.
 
-6. NORMAL TEST REGISTRATIONS — IMPLEMENTED LOCALLY
+6. NORMAL TEST REGISTRATIONS — DEPLOYED
 - The separate reviewer page/login/access codes/database binding are retired.
 - Four ordinary registrations use email plus +91 phone on main-quiz.html:
   Junior, Senior, Youth/Adult and postponed Sub Junior.
@@ -89,9 +90,10 @@ performed. Remaining plan items and policy decisions are listed below.
   qualification and default exports. Include test accounts to manage them.
 - Private copy/share file: review_accounts/Reviewer_Access.txt.
 - Organizer-only local token: review_accounts/Organizer_Only.txt.
-- Both files are Git-ignored. Production test registrations are not created yet.
+- Both files are Git-ignored. Four production test registrations are now created;
+  their actual production IDs were resolved before test tags/allowances were added.
 
-7. COMPETITION MANAGEMENT — IMPLEMENTED LOCALLY
+7. COMPETITION MANAGEMENT — DEPLOYED
 - New website page: admin-competitions.html, linked only for Super Admins from
   admin.html. Ordinary dashboard initialization makes no management requests.
 - Separate competition-admin.ts, competition-data.ts, competition-actions.ts;
@@ -117,7 +119,9 @@ performed. Remaining plan items and policy decisions are listed below.
   Each row is an audited, retryable update; earlier saved rows survive failures.
 - Excel roster and published-invitation exports omit school Login IDs and keys.
   Later-round scores require qualification in the preceding published list.
-- Online exam window, duration, question timer and pause controls. Question-bank
+- Online exam start/end date-time pickers explicitly use IST. Confirmed changes
+  override code defaults immediately for new starts without redeployment.
+- Duration, question timer and pause controls. Question-bank
   inventory and private shuffled preview use the shared instructions, language
   chooser, interactive tiles, timer and completion screen without an attempt.
 - A Main Quiz shortcut is added below the homepage hero alongside Sample Quiz
@@ -130,7 +134,11 @@ performed. Remaining plan items and policy decisions are listed below.
 - The local fixture schema adds missing registration display fields only locally.
 - Scripts: seed_exam_preview.py, prepare_exam_test_accounts.py,
   seed_competition_preview.py. None uses remote D1 or sends email.
-- TypeScript and 22 focused official exam/management backend tests pass.
+- TypeScript and the original 22 focused official exam/management tests pass.
+- The added dashboard-window test passes separately: saved start/end overrides
+  code defaults, boundary checks hold, pause blocks starts, active timers survive.
+- The IST window browser check passes, including a non-India browser timezone
+  and persistence after refresh. Script: scripts/test_exam_window_browser.cjs.
 - Local Chrome management checks pass: separate Shloka/Reel links and revision
   history, Excel round trip/import including zero, cutoff draft, allowance edit,
   shared interactive paper preview, mobile layout and no idle/slider polling.
@@ -161,8 +169,8 @@ performed. Remaining plan items and policy decisions are listed below.
   allowance, recovery policy and competition-specific judging rules.
 - Production-size/load verification remains outstanding. Local checks do not
   establish Cloudflare Free-plan capacity for all participants simultaneously.
-- Production migrations, bank/test-account import, coordinated website/Worker
-  deployment and live verification only after explicit organizer approval.
+- Production deployment completed after explicit organizer approval; see the
+  office handoff for versions, backups, live checks and remaining verification.
 
 RELATED DOCUMENTS
 docs/Gitanushilanam-2026-Exam-Plan.md — agreed plan and latest decisions

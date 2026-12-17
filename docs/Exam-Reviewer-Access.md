@@ -23,11 +23,15 @@ npx wrangler dev --config dev/wrangler.exam.jsonc --local --persist-to .wrangler
 
 Serve the website as described in [local verification](Official-Exam-Local-Verification.md). The test-account script preserves existing attempts and allowances when rerun. The management fixture script adds two local video participants with placeholder Drive URLs, so the tables and evaluation workflow can be reviewed without real student data.
 
-## Deployment boundary
+## Production deployment
 
-No production registrations, migrations, deployment or emails were performed. After local approval, deploy the production entry point with migrations `0003`–`0006` in the existing `QUIZ_DB`, prepared banks and website changes. The ordinary registration/submission database keeps its existing schema. Create the four test registrations using the normal production schema, resolve their actual new IDs, then insert those references in `official_test_participants` and give them allowances. Fixed local IDs must never be copied over production registrations.
+Production is live as of 18 December 2026 IST. Open https://gitanushilanam.net/main-quiz.html and use the private production handout. Four production registrations have ten submissions each and actual resolved IDs. Production emails differ from the public local fixtures. Test accounts obey the official opening/closing window; Sub Junior remains postponed.
 
-Production management uses the existing Super Admin session, never the local token. The website and Worker must be deployed together after verification. Update the handout with the verified live Main Quiz URL only afterwards. No new review database is needed.
+QUIZ_DB migrations `0003`–`0006` and the three prepared banks are loaded. The ordinary registration/submission database schema is unchanged. All five production databases were backed up and verified before deployment. No registration emails or result publication were triggered.
+
+Production management uses the existing Super Admin session. Choose Quiz · Round 1 → Exam setup & preview to change start/end through the IST date/time pickers, preview and confirm. No redeployment is required; existing active timers remain unchanged. See [office handoff](Office-Exam-Handoff.md) for production versions and repository synchronization.
+
+Local setup on a fresh computer generates local credentials only. Where the private manifest already contains production IDs, rerunning the local setup writes `Local_Test_Access.txt` and preserves the production `Reviewer_Access.txt` handout.
 
 ## Repeat the browser checks
 
