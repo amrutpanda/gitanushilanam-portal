@@ -1,0 +1,3211 @@
+{
+  "schemaVersion": 1,
+  "bankVersion": "prepared-c2f37d3ccf98cbba",
+  "category": "Youth_Adult",
+  "questionCount": 50,
+  "sourceHashes": {
+    "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx": "46fbf86c15e471356c53d94ad5f5408d9324fb3c5154f5fd9bb8da2d311c7046"
+  },
+  "questions": [
+    {
+      "id": "YA-001",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 2,
+        "question_id": 1,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.1",
+      "languages": {
+        "en": {
+          "question": "Who speaks the first verse of Chapter 2 (BG 2.1)?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Sañjaya"
+            },
+            {
+              "id": "B",
+              "text": "Lord Kṛṣṇa"
+            },
+            {
+              "id": "C",
+              "text": "Arjuna"
+            },
+            {
+              "id": "D",
+              "text": "Dhṛtarāṣṭra"
+            }
+          ]
+        },
+        "hi": {
+          "question": "अध्याय 2 का पहला श्लोक (गीता 2.1) कौन बोलता है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "संजय"
+            },
+            {
+              "id": "B",
+              "text": "भगवान कृष्ण"
+            },
+            {
+              "id": "C",
+              "text": "अर्जुन"
+            },
+            {
+              "id": "D",
+              "text": "धृतराष्ट्र"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-002",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 3,
+        "question_id": 2,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.22",
+      "languages": {
+        "en": {
+          "question": "In BG 2.22, the soul accepting a new body is compared to a person who:",
+          "options": [
+            {
+              "id": "A",
+              "text": "Crosses a river by boat"
+            },
+            {
+              "id": "B",
+              "text": "Puts on new garments after casting off worn-out ones"
+            },
+            {
+              "id": "C",
+              "text": "Wakes up from a dream"
+            },
+            {
+              "id": "D",
+              "text": "Moves from an old house into a new one"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.22 में आत्मा के नया शरीर धारण करने की तुलना ऐसे व्यक्ति से की गई है जो:",
+          "options": [
+            {
+              "id": "A",
+              "text": "नाव से नदी पार करता है"
+            },
+            {
+              "id": "B",
+              "text": "पुराने, जीर्ण वस्त्र त्यागकर नए वस्त्र पहनता है"
+            },
+            {
+              "id": "C",
+              "text": "स्वप्न से जागता है"
+            },
+            {
+              "id": "D",
+              "text": "पुराने घर से नए घर में जाता है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-003",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 4,
+        "question_id": 3,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.58",
+      "languages": {
+        "en": {
+          "question": "In BG 2.58, the person of steady wisdom withdraws the senses from their objects like:",
+          "options": [
+            {
+              "id": "A",
+              "text": "A snake shedding its skin"
+            },
+            {
+              "id": "B",
+              "text": "A bird folding its wings"
+            },
+            {
+              "id": "C",
+              "text": "A tortoise withdrawing its limbs"
+            },
+            {
+              "id": "D",
+              "text": "A lotus closing at night"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.58 में स्थिर बुद्धि वाला व्यक्ति इंद्रियों को उनके विषयों से किस प्रकार समेटता है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "जैसे साँप अपनी केंचुली छोड़ता है"
+            },
+            {
+              "id": "B",
+              "text": "जैसे पक्षी अपने पंख समेटता है"
+            },
+            {
+              "id": "C",
+              "text": "जैसे कछुआ अपने अंग समेटता है"
+            },
+            {
+              "id": "D",
+              "text": "जैसे कमल रात में बंद होता है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-004",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 5,
+        "question_id": 4,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.48",
+      "languages": {
+        "en": {
+          "question": "According to BG 2.48 (samatvaṁ yoga ucyate), yoga is defined as:",
+          "options": [
+            {
+              "id": "A",
+              "text": "Austerity and fasting"
+            },
+            {
+              "id": "B",
+              "text": "Study of the Vedas"
+            },
+            {
+              "id": "C",
+              "text": "Renunciation of all work"
+            },
+            {
+              "id": "D",
+              "text": "Equanimity in success and failure"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.48 (‘समत्वं योग उच्यते’) के अनुसार योग की परिभाषा क्या है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "तपस्या और उपवास"
+            },
+            {
+              "id": "B",
+              "text": "वेदों का अध्ययन"
+            },
+            {
+              "id": "C",
+              "text": "सभी कर्मों का त्याग"
+            },
+            {
+              "id": "D",
+              "text": "सफलता और असफलता में समभाव"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-005",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 6,
+        "question_id": 5,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.50",
+      "languages": {
+        "en": {
+          "question": "Which phrase from BG 2.50 means 'yoga is skill in action'?",
+          "options": [
+            {
+              "id": "A",
+              "text": "yogaḥ karmasu kauśalam"
+            },
+            {
+              "id": "B",
+              "text": "samatvaṁ yoga ucyate"
+            },
+            {
+              "id": "C",
+              "text": "mā phaleṣu kadācana"
+            },
+            {
+              "id": "D",
+              "text": "nistrai-guṇyo bhavārjuna"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.50 का कौन-सा पद ‘योग कर्म में कुशलता है’ का अर्थ देता है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "योगः कर्मसु कौशलम्"
+            },
+            {
+              "id": "B",
+              "text": "समत्वं योग उच्यते"
+            },
+            {
+              "id": "C",
+              "text": "मा फलेषु कदाचन"
+            },
+            {
+              "id": "D",
+              "text": "निस्त्रैगुण्यो भवार्जुन"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-006",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 7,
+        "question_id": 6,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.23",
+      "languages": {
+        "en": {
+          "question": "BG 2.23: 'Weapons cannot cut the soul, fire cannot burn it, water cannot wet it, and wind cannot ___ it.'",
+          "options": [
+            {
+              "id": "A",
+              "text": "Move"
+            },
+            {
+              "id": "B",
+              "text": "Dry"
+            },
+            {
+              "id": "C",
+              "text": "Touch"
+            },
+            {
+              "id": "D",
+              "text": "Carry away"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.23: ‘शस्त्र आत्मा को काट नहीं सकते, अग्नि उसे जला नहीं सकती, जल उसे भिगो नहीं सकता और वायु उसे ___ नहीं सकती।’",
+          "options": [
+            {
+              "id": "A",
+              "text": "हिला"
+            },
+            {
+              "id": "B",
+              "text": "सुखा"
+            },
+            {
+              "id": "C",
+              "text": "छू"
+            },
+            {
+              "id": "D",
+              "text": "उड़ा ले जा"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-007",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 8,
+        "question_id": 7,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.9",
+      "languages": {
+        "en": {
+          "question": "In BG 2.9, what does Arjuna say to Govinda before falling silent?",
+          "options": [
+            {
+              "id": "A",
+              "text": "'I surrender to You'"
+            },
+            {
+              "id": "B",
+              "text": "'Please instruct me'"
+            },
+            {
+              "id": "C",
+              "text": "'I shall not fight'"
+            },
+            {
+              "id": "D",
+              "text": "'Let us leave the battlefield'"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.9 में मौन होने से पहले अर्जुन गोविंद से क्या कहते हैं?",
+          "options": [
+            {
+              "id": "A",
+              "text": "‘मैं आपके प्रति समर्पण करता हूँ’"
+            },
+            {
+              "id": "B",
+              "text": "‘कृपया मुझे उपदेश दें’"
+            },
+            {
+              "id": "C",
+              "text": "‘मैं युद्ध नहीं करूँगा’"
+            },
+            {
+              "id": "D",
+              "text": "‘आइए, युद्धभूमि छोड़ दें’"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-008",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 9,
+        "question_id": 8,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.10",
+      "languages": {
+        "en": {
+          "question": "How did Hṛṣīkeśa begin speaking to the despondent Arjuna in BG 2.10?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Angrily"
+            },
+            {
+              "id": "B",
+              "text": "Weeping"
+            },
+            {
+              "id": "C",
+              "text": "In silence, by gesture"
+            },
+            {
+              "id": "D",
+              "text": "Smiling"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.10 में हृषीकेश ने विषादग्रस्त अर्जुन से किस प्रकार बोलना आरंभ किया?",
+          "options": [
+            {
+              "id": "A",
+              "text": "क्रोधपूर्वक"
+            },
+            {
+              "id": "B",
+              "text": "रोते हुए"
+            },
+            {
+              "id": "C",
+              "text": "मौन रहकर, संकेतों से"
+            },
+            {
+              "id": "D",
+              "text": "मुस्कराते हुए"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-009",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 10,
+        "question_id": 9,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.70",
+      "languages": {
+        "en": {
+          "question": "In BG 2.70, the person who remains undisturbed by desires is compared to:",
+          "options": [
+            {
+              "id": "A",
+              "text": "The ocean, which waters keep entering yet it remains unmoved"
+            },
+            {
+              "id": "B",
+              "text": "A mountain unmoved by wind"
+            },
+            {
+              "id": "C",
+              "text": "A lamp in a windless place"
+            },
+            {
+              "id": "D",
+              "text": "The sky, untouched by clouds"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.70 में इच्छाओं से अविचलित रहने वाले व्यक्ति की तुलना किससे की गई है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "समुद्र से, जिसमें जल निरंतर प्रवेश करता है, फिर भी वह अचल रहता है"
+            },
+            {
+              "id": "B",
+              "text": "वायु से न हिलने वाले पर्वत से"
+            },
+            {
+              "id": "C",
+              "text": "वायुरहित स्थान में रखे दीपक से"
+            },
+            {
+              "id": "D",
+              "text": "बादलों से अछूते आकाश से"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-010",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 11,
+        "question_id": 10,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.67",
+      "languages": {
+        "en": {
+          "question": "BG 2.67 compares a mind that follows a roaming sense to:",
+          "options": [
+            {
+              "id": "A",
+              "text": "A lamp blown out by the wind"
+            },
+            {
+              "id": "B",
+              "text": "A boat swept away by the wind on water"
+            },
+            {
+              "id": "C",
+              "text": "A tree uprooted by a flood"
+            },
+            {
+              "id": "D",
+              "text": "A chariot pulled by wild horses"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.67 में भटकती हुई इंद्रिय का अनुसरण करने वाले मन की तुलना किससे की गई है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "वायु से बुझ गए दीपक से"
+            },
+            {
+              "id": "B",
+              "text": "जल पर वायु द्वारा बहाकर ले जाई गई नाव से"
+            },
+            {
+              "id": "C",
+              "text": "बाढ़ से उखड़े पेड़ से"
+            },
+            {
+              "id": "D",
+              "text": "जंगली घोड़ों द्वारा खींचे जा रहे रथ से"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-011",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 12,
+        "question_id": 11,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.4",
+      "languages": {
+        "en": {
+          "question": "In BG 2.4, which two elders does Arjuna say he cannot attack with arrows?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Karṇa and Duryodhana"
+            },
+            {
+              "id": "B",
+              "text": "Kṛpa and Aśvatthāmā"
+            },
+            {
+              "id": "C",
+              "text": "Bhīṣma and Droṇa"
+            },
+            {
+              "id": "D",
+              "text": "Dhṛtarāṣṭra and Vidura"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.4 में अर्जुन किन दो पूज्य बड़ों पर बाण चलाने में अपनी असमर्थता व्यक्त करते हैं?",
+          "options": [
+            {
+              "id": "A",
+              "text": "कर्ण और दुर्योधन"
+            },
+            {
+              "id": "B",
+              "text": "कृप और अश्वत्थामा"
+            },
+            {
+              "id": "C",
+              "text": "भीष्म और द्रोण"
+            },
+            {
+              "id": "D",
+              "text": "धृतराष्ट्र और विदुर"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-012",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 13,
+        "question_id": 12,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.46",
+      "languages": {
+        "en": {
+          "question": "In BG 2.46, the purposes of the Vedas for one who knows Brahman are compared to:",
+          "options": [
+            {
+              "id": "A",
+              "text": "A river and the ocean"
+            },
+            {
+              "id": "B",
+              "text": "A seed and a tree"
+            },
+            {
+              "id": "C",
+              "text": "A lamp and the sun"
+            },
+            {
+              "id": "D",
+              "text": "A small well whose purposes are served by a great reservoir"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.46 में ब्रह्म को जानने वाले व्यक्ति के लिए वेदों की उपयोगिता की तुलना किससे की गई है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "नदी और समुद्र से"
+            },
+            {
+              "id": "B",
+              "text": "बीज और वृक्ष से"
+            },
+            {
+              "id": "C",
+              "text": "दीपक और सूर्य से"
+            },
+            {
+              "id": "D",
+              "text": "एक छोटे कुएँ से, जिसके सभी प्रयोजन एक बड़े जलाशय से पूरे हो जाते हैं"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-013",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 14,
+        "question_id": 13,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.72",
+      "languages": {
+        "en": {
+          "question": "What is the state described in BG 2.72, attaining which one is never again bewildered?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Brāhmī sthiti, the state of Brahman"
+            },
+            {
+              "id": "B",
+              "text": "Kaivalya"
+            },
+            {
+              "id": "C",
+              "text": "Siddhi"
+            },
+            {
+              "id": "D",
+              "text": "Svarga (heaven)"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.72 में वर्णित वह कौन-सी अवस्था है जिसे प्राप्त करने के बाद व्यक्ति फिर कभी मोहित नहीं होता?",
+          "options": [
+            {
+              "id": "A",
+              "text": "ब्राह्मी स्थिति, ब्रह्म की अवस्था"
+            },
+            {
+              "id": "B",
+              "text": "कैवल्य"
+            },
+            {
+              "id": "C",
+              "text": "सिद्धि"
+            },
+            {
+              "id": "D",
+              "text": "स्वर्ग"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-014",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 15,
+        "question_id": 14,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.31",
+      "languages": {
+        "en": {
+          "question": "According to BG 2.31, what is better for a kṣatriya than anything else?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Performing sacrifices"
+            },
+            {
+              "id": "B",
+              "text": "A righteous battle"
+            },
+            {
+              "id": "C",
+              "text": "Retiring to the forest"
+            },
+            {
+              "id": "D",
+              "text": "Ruling a kingdom"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.31 के अनुसार क्षत्रिय के लिए सबसे बढ़कर क्या है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "यज्ञ करना"
+            },
+            {
+              "id": "B",
+              "text": "धर्मसम्मत युद्ध"
+            },
+            {
+              "id": "C",
+              "text": "वन में निवृत्त हो जाना"
+            },
+            {
+              "id": "D",
+              "text": "राज्य पर शासन करना"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-015",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 16,
+        "question_id": 15,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.13",
+      "languages": {
+        "en": {
+          "question": "BG 2.13 says the embodied soul passes through which three stages in this body before passing into another body?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Waking, dreaming, deep sleep"
+            },
+            {
+              "id": "B",
+              "text": "Student, householder, renunciant"
+            },
+            {
+              "id": "C",
+              "text": "Childhood, youth, old age"
+            },
+            {
+              "id": "D",
+              "text": "Birth, growth, death"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.13 के अनुसार देहधारी आत्मा दूसरे शरीर में जाने से पहले इस शरीर में किन तीन अवस्थाओं से गुजरती है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "जाग्रत, स्वप्न, सुषुप्ति"
+            },
+            {
+              "id": "B",
+              "text": "विद्यार्थी, गृहस्थ, संन्यासी"
+            },
+            {
+              "id": "C",
+              "text": "बाल्यावस्था, युवावस्था, वृद्धावस्था"
+            },
+            {
+              "id": "D",
+              "text": "जन्म, वृद्धि, मृत्यु"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-016",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 17,
+        "question_id": 16,
+        "group": "Youth/Adult"
+      },
+      "type": "TF",
+      "sourceType": "True / False",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.10",
+      "languages": {
+        "en": {
+          "question": "Statement I: Chapter 2 of the Bhagavad-gītā has seventy-two verses.\nStatement II: In BG 2.10, Kṛṣṇa begins His teaching while smiling.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Both statements are true"
+            },
+            {
+              "id": "B",
+              "text": "Only Statement I is true"
+            },
+            {
+              "id": "C",
+              "text": "Only Statement II is true"
+            },
+            {
+              "id": "D",
+              "text": "Both statements are false"
+            }
+          ]
+        },
+        "hi": {
+          "question": "कथन I: भगवद्गीता के अध्याय 2 में बहत्तर श्लोक हैं।\nकथन II: गीता 2.10 में कृष्ण मुस्कराते हुए अपना उपदेश आरंभ करते हैं।",
+          "options": [
+            {
+              "id": "A",
+              "text": "दोनों कथन सत्य हैं"
+            },
+            {
+              "id": "B",
+              "text": "केवल कथन I सत्य है"
+            },
+            {
+              "id": "C",
+              "text": "केवल कथन II सत्य है"
+            },
+            {
+              "id": "D",
+              "text": "दोनों कथन असत्य हैं"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-017",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 18,
+        "question_id": 17,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.47–53",
+      "languages": {
+        "en": {
+          "question": "The study text presents Hanumān as the living embodiment of which group of verses?",
+          "options": [
+            {
+              "id": "A",
+              "text": "BG 2.11–30"
+            },
+            {
+              "id": "B",
+              "text": "BG 2.31–38"
+            },
+            {
+              "id": "C",
+              "text": "BG 2.62–63"
+            },
+            {
+              "id": "D",
+              "text": "BG 2.47–53"
+            }
+          ]
+        },
+        "hi": {
+          "question": "अध्ययन-पाठ में हनुमान को किस श्लोक-समूह का सजीव स्वरूप बताया गया है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "गीता 2.11–30"
+            },
+            {
+              "id": "B",
+              "text": "गीता 2.31–38"
+            },
+            {
+              "id": "C",
+              "text": "गीता 2.62–63"
+            },
+            {
+              "id": "D",
+              "text": "गीता 2.47–53"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-018",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 19,
+        "question_id": 18,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.62–63",
+      "languages": {
+        "en": {
+          "question": "Rāvaṇa's story is used in the study text to illustrate:",
+          "options": [
+            {
+              "id": "A",
+              "text": "The complete chain of downfall in BG 2.62–63"
+            },
+            {
+              "id": "B",
+              "text": "The sthita-prajña's equanimity"
+            },
+            {
+              "id": "C",
+              "text": "The analogy of changing garments"
+            },
+            {
+              "id": "D",
+              "text": "Svadharma of a kṣatriya"
+            }
+          ]
+        },
+        "hi": {
+          "question": "अध्ययन-पाठ में रावण की कथा किसे समझाने के लिए दी गई है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "गीता 2.62–63 में वर्णित पतन की पूरी शृंखला"
+            },
+            {
+              "id": "B",
+              "text": "स्थितप्रज्ञ का समभाव"
+            },
+            {
+              "id": "C",
+              "text": "वस्त्र बदलने का उदाहरण"
+            },
+            {
+              "id": "D",
+              "text": "क्षत्रिय का स्वधर्म"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-019",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 20,
+        "question_id": 19,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.55–61",
+      "languages": {
+        "en": {
+          "question": "In the story of Mahārāja Ambarīṣa, which sage became angry and created a demon to kill the king?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Nārada Muni"
+            },
+            {
+              "id": "B",
+              "text": "Durvāsā Muni"
+            },
+            {
+              "id": "C",
+              "text": "Vasiṣṭha"
+            },
+            {
+              "id": "D",
+              "text": "Viśvāmitra"
+            }
+          ]
+        },
+        "hi": {
+          "question": "महाराज अम्बरीष की कथा में किस ऋषि ने क्रोधित होकर राजा को मारने के लिए एक राक्षस उत्पन्न किया?",
+          "options": [
+            {
+              "id": "A",
+              "text": "नारद मुनि"
+            },
+            {
+              "id": "B",
+              "text": "दुर्वासा मुनि"
+            },
+            {
+              "id": "C",
+              "text": "वसिष्ठ"
+            },
+            {
+              "id": "D",
+              "text": "विश्वामित्र"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-020",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 21,
+        "question_id": 20,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.7",
+      "languages": {
+        "en": {
+          "question": "In BG 2.7, Arjuna says 'śiṣyas te 'haṁ śādhi māṁ tvāṁ prapannam'. What does this mean?",
+          "options": [
+            {
+              "id": "A",
+              "text": "I am confused; let me think"
+            },
+            {
+              "id": "B",
+              "text": "I am a kṣatriya; I will do my duty"
+            },
+            {
+              "id": "C",
+              "text": "I am Your disciple, surrendered unto You; please instruct me"
+            },
+            {
+              "id": "D",
+              "text": "I am Your friend; let us fight together"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.7 में अर्जुन कहते हैं, ‘शिष्यस्तेऽहं शाधि मां त्वां प्रपन्नम्’। इसका क्या अर्थ है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "मैं भ्रमित हूँ; मुझे सोचने दें"
+            },
+            {
+              "id": "B",
+              "text": "मैं क्षत्रिय हूँ; मैं अपना कर्तव्य करूँगा"
+            },
+            {
+              "id": "C",
+              "text": "मैं आपका शिष्य हूँ और आपकी शरण में हूँ; कृपया मुझे उपदेश दें"
+            },
+            {
+              "id": "D",
+              "text": "मैं आपका मित्र हूँ; आइए, साथ मिलकर युद्ध करें"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-021",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 22,
+        "question_id": 21,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ - Multiple Answers",
+      "responseMode": "multi_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.24–25",
+      "languages": {
+        "en": {
+          "question": "Which of the following does BG 2.24–25 say about the soul? (Select all that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "It is destroyed when the body is destroyed"
+            },
+            {
+              "id": "B",
+              "text": "It comes into being at the creation of the body"
+            },
+            {
+              "id": "C",
+              "text": "It is unmanifest (avyakta)"
+            },
+            {
+              "id": "D",
+              "text": "It is inconceivable (acintya)"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.24–25 में आत्मा के बारे में निम्नलिखित में से क्या कहा गया है? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "शरीर नष्ट होने पर वह भी नष्ट हो जाती है"
+            },
+            {
+              "id": "B",
+              "text": "शरीर की उत्पत्ति के समय उसकी उत्पत्ति होती है"
+            },
+            {
+              "id": "C",
+              "text": "वह अव्यक्त है"
+            },
+            {
+              "id": "D",
+              "text": "वह अचिन्त्य है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-022",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 23,
+        "question_id": 22,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ - Multiple Answers",
+      "responseMode": "multi_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.56",
+      "languages": {
+        "en": {
+          "question": "According to BG 2.56, the sage of steady mind is free from which of the following? (Select all that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "Attachment (rāga)"
+            },
+            {
+              "id": "B",
+              "text": "Fear (bhaya)"
+            },
+            {
+              "id": "C",
+              "text": "Anger (krodha)"
+            },
+            {
+              "id": "D",
+              "text": "Duty (karma)"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.56 के अनुसार स्थिर मन वाला मुनि निम्नलिखित में से किनसे मुक्त होता है? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "आसक्ति (राग)"
+            },
+            {
+              "id": "B",
+              "text": "भय"
+            },
+            {
+              "id": "C",
+              "text": "क्रोध"
+            },
+            {
+              "id": "D",
+              "text": "कर्तव्य (कर्म)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-023",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 24,
+        "question_id": 23,
+        "group": "Youth/Adult"
+      },
+      "type": "Match",
+      "sourceType": "Match the Following",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.22, 2.58, 2.67, 2.70",
+      "languages": {
+        "en": {
+          "question": "Match each analogy (Column I) with its verse (Column II).\nColumn I: P. Changing garments   Q. Tortoise withdrawing limbs   R. Ocean receiving waters   S. Wind sweeping away a boat\nColumn II: 1. BG 2.58   2. BG 2.70   3. BG 2.22   4. BG 2.67",
+          "options": [
+            {
+              "id": "A",
+              "text": "P-1, Q-3, R-4, S-2"
+            },
+            {
+              "id": "B",
+              "text": "P-4, Q-1, R-2, S-3"
+            },
+            {
+              "id": "C",
+              "text": "P-3, Q-1, R-2, S-4"
+            },
+            {
+              "id": "D",
+              "text": "P-3, Q-2, R-1, S-4"
+            }
+          ]
+        },
+        "hi": {
+          "question": "प्रत्येक उदाहरण (स्तंभ I) का उसके श्लोक (स्तंभ II) से मिलान करें।\nस्तंभ I: P. वस्त्र बदलना   Q. कछुए का अंग समेटना   R. समुद्र में जल का प्रवेश   S. वायु द्वारा नाव को बहा ले जाना\nस्तंभ II: 1. गीता 2.58   2. गीता 2.70   3. गीता 2.22   4. गीता 2.67",
+          "options": [
+            {
+              "id": "A",
+              "text": "P-1, Q-3, R-4, S-2"
+            },
+            {
+              "id": "B",
+              "text": "P-4, Q-1, R-2, S-3"
+            },
+            {
+              "id": "C",
+              "text": "P-3, Q-1, R-2, S-4"
+            },
+            {
+              "id": "D",
+              "text": "P-3, Q-2, R-1, S-4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-024",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 25,
+        "question_id": 24,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.40",
+      "languages": {
+        "en": {
+          "question": "In BG 2.40, even a little practice of this dharma protects one from 'the greatest fear'. According to the commentary, this fear is:",
+          "options": [
+            {
+              "id": "A",
+              "text": "Fear of the enemy's weapons"
+            },
+            {
+              "id": "B",
+              "text": "Fear of losing reputation"
+            },
+            {
+              "id": "C",
+              "text": "Fear of death in battle"
+            },
+            {
+              "id": "D",
+              "text": "Saṁsāra, the cycle of repeated birth and death"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.40 में इस धर्म का थोड़ा-सा अभ्यास भी व्यक्ति को ‘सबसे बड़े भय’ से बचाता है। टीका के अनुसार यह भय क्या है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "शत्रु के हथियारों का भय"
+            },
+            {
+              "id": "B",
+              "text": "प्रतिष्ठा खोने का भय"
+            },
+            {
+              "id": "C",
+              "text": "युद्ध में मृत्यु का भय"
+            },
+            {
+              "id": "D",
+              "text": "संसार — बार-बार जन्म और मृत्यु का चक्र"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-025",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 26,
+        "question_id": 25,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.49",
+      "languages": {
+        "en": {
+          "question": "In BG 2.49, those who are motivated by the fruits of action are called:",
+          "options": [
+            {
+              "id": "A",
+              "text": "Kṛpaṇāḥ (misers)"
+            },
+            {
+              "id": "B",
+              "text": "Munayaḥ (sages)"
+            },
+            {
+              "id": "C",
+              "text": "Paṇḍitāḥ (learned)"
+            },
+            {
+              "id": "D",
+              "text": "Dhīrāḥ (sober)"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.49 में कर्म के फल से प्रेरित होने वालों को क्या कहा गया है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "कृपणाः (कंजूस)"
+            },
+            {
+              "id": "B",
+              "text": "मुनयः (मुनि)"
+            },
+            {
+              "id": "C",
+              "text": "पण्डिताः (विद्वान)"
+            },
+            {
+              "id": "D",
+              "text": "धीराः (स्थिर बुद्धि वाले)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-026",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 27,
+        "question_id": 26,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ - Multiple Answers",
+      "responseMode": "multi_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.47",
+      "languages": {
+        "en": {
+          "question": "Which of the following are among the four instructions compressed into BG 2.47? (Select all that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "Never consider yourself the cause of the results"
+            },
+            {
+              "id": "B",
+              "text": "Give up all action to avoid reactions"
+            },
+            {
+              "id": "C",
+              "text": "Never be attached to not doing your duty"
+            },
+            {
+              "id": "D",
+              "text": "You have a right to perform your prescribed duty"
+            }
+          ]
+        },
+        "hi": {
+          "question": "निम्नलिखित में से कौन-से निर्देश गीता 2.47 में संक्षेप में दिए गए चार निर्देशों में शामिल हैं? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "स्वयं को कभी कर्मों के फल का कारण न मानें"
+            },
+            {
+              "id": "B",
+              "text": "कर्मफल से बचने के लिए सभी कर्म छोड़ दें"
+            },
+            {
+              "id": "C",
+              "text": "अपना कर्तव्य न करने के प्रति कभी आसक्त न हों"
+            },
+            {
+              "id": "D",
+              "text": "आपको अपना निर्धारित कर्तव्य करने का अधिकार है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-027",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 28,
+        "question_id": 27,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.45",
+      "languages": {
+        "en": {
+          "question": "In BG 2.45, what does Kṛṣṇa ask Arjuna to become?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Learned in the three Vedas"
+            },
+            {
+              "id": "B",
+              "text": "Transcendent to the three modes (nistrai-guṇya)"
+            },
+            {
+              "id": "C",
+              "text": "Situated in the mode of passion"
+            },
+            {
+              "id": "D",
+              "text": "A performer of Vedic rituals"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.45 में कृष्ण अर्जुन से क्या बनने को कहते हैं?",
+          "options": [
+            {
+              "id": "A",
+              "text": "तीन वेदों का ज्ञाता"
+            },
+            {
+              "id": "B",
+              "text": "तीनों गुणों से परे (निस्त्रैगुण्य)"
+            },
+            {
+              "id": "C",
+              "text": "रजोगुण में स्थित"
+            },
+            {
+              "id": "D",
+              "text": "वैदिक अनुष्ठान करने वाला"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-028",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 29,
+        "question_id": 28,
+        "group": "Youth/Adult"
+      },
+      "type": "Arrange",
+      "sourceType": "Arrange in Order",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.11–72",
+      "languages": {
+        "en": {
+          "question": "Arrange these sections of Chapter 2 in the order in which they appear.\n1. Duty according to svadharma\n2. The living expressions of a sthita-prajña\n3. The eternal self, untouched by birth and death\n4. Buddhi-yoga, action guided by spiritual intelligence",
+          "options": [
+            {
+              "id": "A",
+              "text": "3, 1, 2, 4"
+            },
+            {
+              "id": "B",
+              "text": "3, 4, 1, 2"
+            },
+            {
+              "id": "C",
+              "text": "1, 3, 4, 2"
+            },
+            {
+              "id": "D",
+              "text": "3, 1, 4, 2"
+            }
+          ]
+        },
+        "hi": {
+          "question": "अध्याय 2 के इन खंडों को उनके आने के क्रम में लगाएँ।\n1. स्वधर्म के अनुसार कर्तव्य\n2. स्थितप्रज्ञ के जीवन में प्रकट होने वाले लक्षण\n3. जन्म और मृत्यु से अछूती नित्य आत्मा\n4. बुद्धियोग — आध्यात्मिक बुद्धि द्वारा निर्देशित कर्म",
+          "options": [
+            {
+              "id": "A",
+              "text": "3, 1, 2, 4"
+            },
+            {
+              "id": "B",
+              "text": "3, 4, 1, 2"
+            },
+            {
+              "id": "C",
+              "text": "1, 3, 4, 2"
+            },
+            {
+              "id": "D",
+              "text": "3, 1, 4, 2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-029",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 30,
+        "question_id": 29,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.54",
+      "languages": {
+        "en": {
+          "question": "In BG 2.54, what does Arjuna ask about the person of steady wisdom (sthita-prajña)?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Which god he worships"
+            },
+            {
+              "id": "B",
+              "text": "Whether he fights or renounces"
+            },
+            {
+              "id": "C",
+              "text": "How he speaks, how he sits and how he walks"
+            },
+            {
+              "id": "D",
+              "text": "Which scriptures he studies"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.54 में अर्जुन स्थिर बुद्धि वाले व्यक्ति (स्थितप्रज्ञ) के बारे में क्या पूछते हैं?",
+          "options": [
+            {
+              "id": "A",
+              "text": "वह किस देवता की पूजा करता है"
+            },
+            {
+              "id": "B",
+              "text": "वह युद्ध करता है या संन्यास लेता है"
+            },
+            {
+              "id": "C",
+              "text": "वह कैसे बोलता है, कैसे बैठता है और कैसे चलता है"
+            },
+            {
+              "id": "D",
+              "text": "वह किन शास्त्रों का अध्ययन करता है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-030",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 31,
+        "question_id": 30,
+        "group": "Youth/Adult"
+      },
+      "type": "TF",
+      "sourceType": "True / False",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.11, 2.32",
+      "languages": {
+        "en": {
+          "question": "Statement I: In BG 2.11, Kṛṣṇa says the wise lament neither for the living nor for the dead.\nStatement II: In BG 2.32, Kṛṣṇa says a righteous battle that comes unsought opens the door to hell for kṣatriyas.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Both statements are true"
+            },
+            {
+              "id": "B",
+              "text": "Only Statement I is true"
+            },
+            {
+              "id": "C",
+              "text": "Only Statement II is true"
+            },
+            {
+              "id": "D",
+              "text": "Both statements are false"
+            }
+          ]
+        },
+        "hi": {
+          "question": "कथन I: गीता 2.11 में कृष्ण कहते हैं कि ज्ञानी न जीवितों के लिए शोक करते हैं, न मृतकों के लिए।\nकथन II: गीता 2.32 में कृष्ण कहते हैं कि बिना माँगे मिला धर्मसम्मत युद्ध क्षत्रियों के लिए नरक का द्वार खोलता है।",
+          "options": [
+            {
+              "id": "A",
+              "text": "दोनों कथन सत्य हैं"
+            },
+            {
+              "id": "B",
+              "text": "केवल कथन I सत्य है"
+            },
+            {
+              "id": "C",
+              "text": "केवल कथन II सत्य है"
+            },
+            {
+              "id": "D",
+              "text": "दोनों कथन असत्य हैं"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-031",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 32,
+        "question_id": 31,
+        "group": "Youth/Adult"
+      },
+      "type": "Arrange",
+      "sourceType": "Arrange in Order",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.62–63",
+      "languages": {
+        "en": {
+          "question": "Arrange these links of the chain of downfall (BG 2.62–63) in the correct order.\n1. Anger (krodha)\n2. Attachment (saṅga)\n3. Bewilderment of memory (smṛti-vibhrama)\n4. Lust / desire (kāma)",
+          "options": [
+            {
+              "id": "A",
+              "text": "4, 2, 1, 3"
+            },
+            {
+              "id": "B",
+              "text": "2, 4, 1, 3"
+            },
+            {
+              "id": "C",
+              "text": "2, 4, 3, 1"
+            },
+            {
+              "id": "D",
+              "text": "2, 1, 4, 3"
+            }
+          ]
+        },
+        "hi": {
+          "question": "पतन की शृंखला (गीता 2.62–63) की इन कड़ियों को सही क्रम में लगाएँ।\n1. क्रोध\n2. आसक्ति (सङ्ग)\n3. स्मृति का भ्रमित होना (स्मृति-विभ्रम)\n4. वासना/इच्छा (काम)",
+          "options": [
+            {
+              "id": "A",
+              "text": "4, 2, 1, 3"
+            },
+            {
+              "id": "B",
+              "text": "2, 4, 1, 3"
+            },
+            {
+              "id": "C",
+              "text": "2, 4, 3, 1"
+            },
+            {
+              "id": "D",
+              "text": "2, 1, 4, 3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-032",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 33,
+        "question_id": 32,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.7, 2.49",
+      "languages": {
+        "en": {
+          "question": "The word kṛpaṇa (miser) in BG 2.49 shares its root with which word Arjuna used about himself in BG 2.7?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Sammūḍha"
+            },
+            {
+              "id": "B",
+              "text": "Prapannam"
+            },
+            {
+              "id": "C",
+              "text": "Śiṣya"
+            },
+            {
+              "id": "D",
+              "text": "Kārpaṇya"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.49 का ‘कृपण’ (कंजूस) शब्द उसी मूल से बना है जिससे गीता 2.7 में अर्जुन द्वारा अपने लिए प्रयुक्त कौन-सा शब्द बना है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "सम्मूढ"
+            },
+            {
+              "id": "B",
+              "text": "प्रपन्नम्"
+            },
+            {
+              "id": "C",
+              "text": "शिष्य"
+            },
+            {
+              "id": "D",
+              "text": "कार्पण्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-033",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 34,
+        "question_id": 33,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ - Multiple Answers",
+      "responseMode": "multi_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.7",
+      "languages": {
+        "en": {
+          "question": "Which two phrases of BG 2.7 does the commentary call 'the seed of the entire Gītā'? (Select all that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "tvāṁ prapannam"
+            },
+            {
+              "id": "B",
+              "text": "kārpaṇya-doṣopahata-svabhāvaḥ"
+            },
+            {
+              "id": "C",
+              "text": "śiṣyas te 'ham"
+            },
+            {
+              "id": "D",
+              "text": "dharma-sammūḍha-cetāḥ"
+            }
+          ]
+        },
+        "hi": {
+          "question": "टीका गीता 2.7 के किन दो पदों को ‘पूरी गीता का बीज’ कहती है? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "त्वां प्रपन्नम्"
+            },
+            {
+              "id": "B",
+              "text": "कार्पण्यदोषोपहतस्वभावः"
+            },
+            {
+              "id": "C",
+              "text": "शिष्यस्तेऽहम्"
+            },
+            {
+              "id": "D",
+              "text": "धर्मसम्मूढचेताः"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-034",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 35,
+        "question_id": 34,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ - Multiple Answers",
+      "responseMode": "multi_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.45",
+      "languages": {
+        "en": {
+          "question": "Which of these qualities does Kṛṣṇa name in BG 2.45 for one who rises above the three modes? (Select all that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "Niryoga-kṣemaḥ (free from concern for gain and security)"
+            },
+            {
+              "id": "B",
+              "text": "Ātmavān (established in the self)"
+            },
+            {
+              "id": "C",
+              "text": "Kāmātmānaḥ (whose self is desire)"
+            },
+            {
+              "id": "D",
+              "text": "Nirdvandvaḥ (free from dualities)"
+            }
+          ]
+        },
+        "hi": {
+          "question": "तीनों गुणों से ऊपर उठने वाले व्यक्ति के लिए कृष्ण गीता 2.45 में इनमें से किन गुणों का उल्लेख करते हैं? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "निर्योगक्षेमः (प्राप्ति और सुरक्षा की चिंता से मुक्त)"
+            },
+            {
+              "id": "B",
+              "text": "आत्मवान् (आत्मा में स्थित)"
+            },
+            {
+              "id": "C",
+              "text": "कामात्मानः (जिनका स्वरूप ही इच्छा है)"
+            },
+            {
+              "id": "D",
+              "text": "निर्द्वन्द्वः (द्वन्द्वों से मुक्त)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-035",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 36,
+        "question_id": 35,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ - Multiple Answers",
+      "responseMode": "multi_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.66",
+      "languages": {
+        "en": {
+          "question": "According to BG 2.66, which of the following are absent for one who is not connected to the Supreme (ayukta)? (Select all that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "Sense objects"
+            },
+            {
+              "id": "B",
+              "text": "Peace (śānti)"
+            },
+            {
+              "id": "C",
+              "text": "Intelligence (buddhi)"
+            },
+            {
+              "id": "D",
+              "text": "Steady contemplation (bhāvanā)"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.66 के अनुसार, परमेश्वर से न जुड़े हुए व्यक्ति (अयुक्त) में निम्नलिखित में से किनका अभाव होता है? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "इंद्रिय-विषय"
+            },
+            {
+              "id": "B",
+              "text": "शांति"
+            },
+            {
+              "id": "C",
+              "text": "बुद्धि"
+            },
+            {
+              "id": "D",
+              "text": "स्थिर चिंतन (भावना)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-036",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 37,
+        "question_id": 36,
+        "group": "Youth/Adult"
+      },
+      "type": "TF",
+      "sourceType": "True / False",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.40, 2.67",
+      "languages": {
+        "en": {
+          "question": "Statement I: BG 2.40 says effort on this path can be lost if the practice is left incomplete.\nStatement II: According to the commentary on BG 2.67, a single uncontrolled sense that the mind follows is enough to carry away the intelligence.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Both statements are true"
+            },
+            {
+              "id": "B",
+              "text": "Only Statement I is true"
+            },
+            {
+              "id": "C",
+              "text": "Only Statement II is true"
+            },
+            {
+              "id": "D",
+              "text": "Both statements are false"
+            }
+          ]
+        },
+        "hi": {
+          "question": "कथन I: गीता 2.40 कहती है कि इस मार्ग पर साधना अधूरी छोड़ देने से प्रयास नष्ट हो सकता है।\nकथन II: गीता 2.67 की टीका के अनुसार, मन जिस एक अनियंत्रित इंद्रिय का अनुसरण करता है, वही बुद्धि को हर लेने के लिए पर्याप्त है।",
+          "options": [
+            {
+              "id": "A",
+              "text": "दोनों कथन सत्य हैं"
+            },
+            {
+              "id": "B",
+              "text": "केवल कथन I सत्य है"
+            },
+            {
+              "id": "C",
+              "text": "केवल कथन II सत्य है"
+            },
+            {
+              "id": "D",
+              "text": "दोनों कथन असत्य हैं"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-037",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 38,
+        "question_id": 37,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.59–60",
+      "languages": {
+        "en": {
+          "question": "To show that outward renunciation without absorption in the Supreme 'is always waiting to fail' (BG 2.59–60), the commentary gives the example of:",
+          "options": [
+            {
+              "id": "A",
+              "text": "Viśvāmitra and Menakā"
+            },
+            {
+              "id": "B",
+              "text": "Hanumān and Rāvaṇa"
+            },
+            {
+              "id": "C",
+              "text": "Ambarīṣa and Durvāsā"
+            },
+            {
+              "id": "D",
+              "text": "Rāvaṇa and Sītā"
+            }
+          ]
+        },
+        "hi": {
+          "question": "यह दर्शाने के लिए कि परमेश्वर में तल्लीन हुए बिना बाहरी त्याग ‘सदैव विफल होने की स्थिति में रहता है’ (गीता 2.59–60), टीका किसका उदाहरण देती है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "विश्वामित्र और मेनका"
+            },
+            {
+              "id": "B",
+              "text": "हनुमान और रावण"
+            },
+            {
+              "id": "C",
+              "text": "अम्बरीष और दुर्वासा"
+            },
+            {
+              "id": "D",
+              "text": "रावण और सीता"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-038",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 39,
+        "question_id": 38,
+        "group": "Youth/Adult"
+      },
+      "type": "Match",
+      "sourceType": "Match the Following",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.71–72",
+      "languages": {
+        "en": {
+          "question": "Match the Sanskrit terms of BG 2.71–72 (Column I) with their meanings (Column II).\nColumn I: P. Niḥspṛhaḥ   Q. Nirmamaḥ   R. Nirahaṅkāraḥ   S. Brāhmī sthiti\nColumn II: 1. Without false ego   2. The state of Brahman   3. Free from desires   4. Without a sense of proprietorship",
+          "options": [
+            {
+              "id": "A",
+              "text": "P-3, Q-1, R-4, S-2"
+            },
+            {
+              "id": "B",
+              "text": "P-3, Q-4, R-2, S-1"
+            },
+            {
+              "id": "C",
+              "text": "P-3, Q-4, R-1, S-2"
+            },
+            {
+              "id": "D",
+              "text": "P-4, Q-3, R-1, S-2"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.71–72 के संस्कृत पदों (स्तंभ I) का उनके अर्थों (स्तंभ II) से मिलान करें।\nस्तंभ I: P. निःस्पृहः   Q. निर्ममः   R. निरहंकारः   S. ब्राह्मी स्थिति\nस्तंभ II: 1. मिथ्या अहंकार से रहित   2. ब्रह्म की अवस्था   3. इच्छाओं से मुक्त   4. स्वामित्व की भावना से रहित",
+          "options": [
+            {
+              "id": "A",
+              "text": "P-3, Q-1, R-4, S-2"
+            },
+            {
+              "id": "B",
+              "text": "P-3, Q-4, R-2, S-1"
+            },
+            {
+              "id": "C",
+              "text": "P-3, Q-4, R-1, S-2"
+            },
+            {
+              "id": "D",
+              "text": "P-4, Q-3, R-1, S-2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-039",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 40,
+        "question_id": 39,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "Sec. 2.7.4",
+      "languages": {
+        "en": {
+          "question": "In the pañca-kośa (five sheaths) model, which stage do Rāmānuja, Madhva and Baladeva Vidyābhūṣaṇa hold to be not a sheath at all, but Brahman, the Supreme?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Annamaya"
+            },
+            {
+              "id": "B",
+              "text": "Ānandamaya"
+            },
+            {
+              "id": "C",
+              "text": "Vijñānamaya"
+            },
+            {
+              "id": "D",
+              "text": "Prāṇamaya"
+            }
+          ]
+        },
+        "hi": {
+          "question": "पंचकोश (पाँच आवरणों) की अवधारणा में रामानुज, मध्व और बलदेव विद्याभूषण किस अवस्था को कोई आवरण न मानकर ब्रह्म, अर्थात् परमेश्वर, मानते हैं?",
+          "options": [
+            {
+              "id": "A",
+              "text": "अन्नमय"
+            },
+            {
+              "id": "B",
+              "text": "आनन्दमय"
+            },
+            {
+              "id": "C",
+              "text": "विज्ञानमय"
+            },
+            {
+              "id": "D",
+              "text": "प्राणमय"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-040",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 41,
+        "question_id": 40,
+        "group": "Youth/Adult"
+      },
+      "type": "Match",
+      "sourceType": "Match the Following",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "Sec. 2.7.3",
+      "languages": {
+        "en": {
+          "question": "In the Kaṭha Upaniṣad chariot image, match each part of the chariot (Column I) with what it represents (Column II).\nColumn I: P. Chariot   Q. Charioteer   R. Reins   S. Horses\nColumn II: 1. Mind   2. Senses   3. Body   4. Intelligence",
+          "options": [
+            {
+              "id": "A",
+              "text": "P-4, Q-3, R-1, S-2"
+            },
+            {
+              "id": "B",
+              "text": "P-3, Q-4, R-1, S-2"
+            },
+            {
+              "id": "C",
+              "text": "P-3, Q-4, R-2, S-1"
+            },
+            {
+              "id": "D",
+              "text": "P-3, Q-1, R-4, S-2"
+            }
+          ]
+        },
+        "hi": {
+          "question": "कठोपनिषद् के रथ-रूपक में रथ के प्रत्येक भाग (स्तंभ I) का उसके प्रतीक (स्तंभ II) से मिलान करें।\nस्तंभ I: P. रथ   Q. सारथी   R. लगाम   S. घोड़े\nस्तंभ II: 1. मन   2. इंद्रियाँ   3. शरीर   4. बुद्धि",
+          "options": [
+            {
+              "id": "A",
+              "text": "P-4, Q-3, R-1, S-2"
+            },
+            {
+              "id": "B",
+              "text": "P-3, Q-4, R-1, S-2"
+            },
+            {
+              "id": "C",
+              "text": "P-3, Q-4, R-2, S-1"
+            },
+            {
+              "id": "D",
+              "text": "P-3, Q-1, R-4, S-2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-041",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 42,
+        "question_id": 41,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Complex / Verse-based",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.16",
+      "languages": {
+        "en": {
+          "question": "'nāsato vidyate bhāvo nābhāvo vidyate sataḥ' — which verse is this, and what does it teach?",
+          "options": [
+            {
+              "id": "A",
+              "text": "BG 2.20: the soul is never born"
+            },
+            {
+              "id": "B",
+              "text": "BG 2.12: we always existed"
+            },
+            {
+              "id": "C",
+              "text": "BG 2.16: the unreal has no endurance and the real never ceases to be"
+            },
+            {
+              "id": "D",
+              "text": "BG 2.27: death is certain for the born"
+            }
+          ]
+        },
+        "hi": {
+          "question": "‘नासतो विद्यते भावो नाभावो विद्यते सतः’ — यह कौन-सा श्लोक है और क्या सिखाता है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "गीता 2.20: आत्मा कभी जन्म नहीं लेती"
+            },
+            {
+              "id": "B",
+              "text": "गीता 2.12: हमारा अस्तित्व सदैव रहा है"
+            },
+            {
+              "id": "C",
+              "text": "गीता 2.16: असत् का स्थायी अस्तित्व नहीं है और सत् का अस्तित्व कभी समाप्त नहीं होता"
+            },
+            {
+              "id": "D",
+              "text": "गीता 2.27: जन्म लेने वाले की मृत्यु निश्चित है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-042",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 43,
+        "question_id": 42,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Complex / Verse-based",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.47",
+      "languages": {
+        "en": {
+          "question": "'karmaṇy evādhikāras te mā phaleṣu kadācana' is the opening of which verse?",
+          "options": [
+            {
+              "id": "A",
+              "text": "BG 2.48"
+            },
+            {
+              "id": "B",
+              "text": "BG 2.50"
+            },
+            {
+              "id": "C",
+              "text": "BG 2.38"
+            },
+            {
+              "id": "D",
+              "text": "BG 2.47"
+            }
+          ]
+        },
+        "hi": {
+          "question": "‘कर्मण्येवाधिकारस्ते मा फलेषु कदाचन’ किस श्लोक का आरंभ है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "गीता 2.48"
+            },
+            {
+              "id": "B",
+              "text": "गीता 2.50"
+            },
+            {
+              "id": "C",
+              "text": "गीता 2.38"
+            },
+            {
+              "id": "D",
+              "text": "गीता 2.47"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-043",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 44,
+        "question_id": 43,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Complex / Verse-based",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.69",
+      "languages": {
+        "en": {
+          "question": "'yā niśā sarva-bhūtānāṁ tasyāṁ jāgarti saṁyamī' (BG 2.69) means:",
+          "options": [
+            {
+              "id": "A",
+              "text": "What is night for all beings is the time of wakefulness for the self-controlled"
+            },
+            {
+              "id": "B",
+              "text": "The sage sleeps by day and meditates by night"
+            },
+            {
+              "id": "C",
+              "text": "All beings should wake before dawn"
+            },
+            {
+              "id": "D",
+              "text": "The self-controlled one never sleeps"
+            }
+          ]
+        },
+        "hi": {
+          "question": "‘या निशा सर्वभूतानां तस्यां जागर्ति संयमी’ (गीता 2.69) का अर्थ है:",
+          "options": [
+            {
+              "id": "A",
+              "text": "जो सभी प्राणियों के लिए रात्रि है, वह आत्म-संयमी व्यक्ति के जागने का समय है"
+            },
+            {
+              "id": "B",
+              "text": "मुनि दिन में सोता है और रात में ध्यान करता है"
+            },
+            {
+              "id": "C",
+              "text": "सभी प्राणियों को सूर्योदय से पहले जागना चाहिए"
+            },
+            {
+              "id": "D",
+              "text": "आत्म-संयमी व्यक्ति कभी नहीं सोता"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-044",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 45,
+        "question_id": 44,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Complex / Verse-based",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.27",
+      "languages": {
+        "en": {
+          "question": "'jātasya hi dhruvo mṛtyur dhruvaṁ janma mṛtasya ca' — what conclusion does Kṛṣṇa draw in this verse?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Therefore you should fight for heaven"
+            },
+            {
+              "id": "B",
+              "text": "Therefore you should not grieve over the unavoidable"
+            },
+            {
+              "id": "C",
+              "text": "Therefore the soul is unborn"
+            },
+            {
+              "id": "D",
+              "text": "Therefore you should seek liberation"
+            }
+          ]
+        },
+        "hi": {
+          "question": "‘जातस्य हि ध्रुवो मृत्युर्ध्रुवं जन्म मृतस्य च’ — इस श्लोक में कृष्ण क्या निष्कर्ष देते हैं?",
+          "options": [
+            {
+              "id": "A",
+              "text": "इसलिए तुम्हें स्वर्ग प्राप्त करने के लिए युद्ध करना चाहिए"
+            },
+            {
+              "id": "B",
+              "text": "इसलिए तुम्हें अपरिहार्य बात के लिए शोक नहीं करना चाहिए"
+            },
+            {
+              "id": "C",
+              "text": "इसलिए आत्मा अजन्मा है"
+            },
+            {
+              "id": "D",
+              "text": "इसलिए तुम्हें मुक्ति की खोज करनी चाहिए"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-045",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 46,
+        "question_id": 45,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ - Multiple Answers",
+      "responseMode": "multi_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Complex / Verse-based",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.62–63",
+      "languages": {
+        "en": {
+          "question": "In the chain of BG 2.62–63, which of the following come AFTER anger (krodha)? (Select all that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "Delusion (sammoha)"
+            },
+            {
+              "id": "B",
+              "text": "Loss of intelligence (buddhi-nāśa)"
+            },
+            {
+              "id": "C",
+              "text": "Lust / desire (kāma)"
+            },
+            {
+              "id": "D",
+              "text": "Bewilderment of memory (smṛti-vibhrama)"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.62–63 की शृंखला में निम्नलिखित में से कौन-से चरण क्रोध के बाद आते हैं? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "भ्रम (सम्मोह)"
+            },
+            {
+              "id": "B",
+              "text": "बुद्धि का नाश (बुद्धिनाश)"
+            },
+            {
+              "id": "C",
+              "text": "वासना/इच्छा (काम)"
+            },
+            {
+              "id": "D",
+              "text": "स्मृति का भ्रमित होना (स्मृति-विभ्रम)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-046",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 47,
+        "question_id": 46,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Complex / Verse-based",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.26",
+      "languages": {
+        "en": {
+          "question": "In which verse does Kṛṣṇa argue, 'Even if you consider the soul to be perpetually born and perpetually dying, still you should not grieve'?",
+          "options": [
+            {
+              "id": "A",
+              "text": "BG 2.30"
+            },
+            {
+              "id": "B",
+              "text": "BG 2.20"
+            },
+            {
+              "id": "C",
+              "text": "BG 2.26"
+            },
+            {
+              "id": "D",
+              "text": "BG 2.28"
+            }
+          ]
+        },
+        "hi": {
+          "question": "किस श्लोक में कृष्ण तर्क देते हैं, ‘यदि तुम आत्मा को निरंतर जन्म लेने वाली और निरंतर मरने वाली भी मानते हो, तब भी तुम्हें शोक नहीं करना चाहिए’?",
+          "options": [
+            {
+              "id": "A",
+              "text": "गीता 2.30"
+            },
+            {
+              "id": "B",
+              "text": "गीता 2.20"
+            },
+            {
+              "id": "C",
+              "text": "गीता 2.26"
+            },
+            {
+              "id": "D",
+              "text": "गीता 2.28"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-047",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 48,
+        "question_id": 47,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ - Multiple Answers",
+      "responseMode": "multi_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Complex / Verse-based",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.1–10",
+      "languages": {
+        "en": {
+          "question": "Which names of Kṛṣṇa appear in BG 2.1–2.10? (Select all that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "Madhusūdana"
+            },
+            {
+              "id": "B",
+              "text": "Govinda"
+            },
+            {
+              "id": "C",
+              "text": "Keśava"
+            },
+            {
+              "id": "D",
+              "text": "Hṛṣīkeśa"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.1–2.10 में कृष्ण के कौन-से नाम आते हैं? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "मधुसूदन"
+            },
+            {
+              "id": "B",
+              "text": "गोविंद"
+            },
+            {
+              "id": "C",
+              "text": "केशव"
+            },
+            {
+              "id": "D",
+              "text": "हृषीकेश"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-048",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 49,
+        "question_id": 48,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Complex / Verse-based",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.29",
+      "languages": {
+        "en": {
+          "question": "'āścarya-vat paśyati kaścid enam' (BG 2.29). According to this verse, what happens even after hearing about the soul?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Only the learned understand it"
+            },
+            {
+              "id": "B",
+              "text": "Everyone realises it at once"
+            },
+            {
+              "id": "C",
+              "text": "It becomes visible"
+            },
+            {
+              "id": "D",
+              "text": "No one truly understands it"
+            }
+          ]
+        },
+        "hi": {
+          "question": "‘आश्चर्यवत्पश्यति कश्चिदेनम्’ (गीता 2.29)। इस श्लोक के अनुसार, आत्मा के बारे में सुनने के बाद भी क्या होता है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "केवल विद्वान ही उसे समझते हैं"
+            },
+            {
+              "id": "B",
+              "text": "हर व्यक्ति उसे तुरंत जान लेता है"
+            },
+            {
+              "id": "C",
+              "text": "वह दिखाई देने लगती है"
+            },
+            {
+              "id": "D",
+              "text": "कोई भी उसे वास्तव में नहीं समझता"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-049",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 50,
+        "question_id": 49,
+        "group": "Youth/Adult"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ - Single Answer",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Complex / Verse-based",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.48",
+      "languages": {
+        "en": {
+          "question": "In BG 2.48 and 2.49, Kṛṣṇa addresses Arjuna as 'Dhanañjaya'. What does this name mean?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Conqueror of wealth"
+            },
+            {
+              "id": "B",
+              "text": "Chastiser of the enemy"
+            },
+            {
+              "id": "C",
+              "text": "Son of Kuntī"
+            },
+            {
+              "id": "D",
+              "text": "Mighty-armed one"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता 2.48 और 2.49 में कृष्ण अर्जुन को ‘धनंजय’ कहकर संबोधित करते हैं। इस नाम का क्या अर्थ है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "धन को जीतने वाला"
+            },
+            {
+              "id": "B",
+              "text": "शत्रु को दंड देने वाला"
+            },
+            {
+              "id": "C",
+              "text": "कुन्ती का पुत्र"
+            },
+            {
+              "id": "D",
+              "text": "शक्तिशाली भुजाओं वाला"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "YA-050",
+      "category": "Youth_Adult",
+      "source": {
+        "file": "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx",
+        "sheet": "Quiz",
+        "row": 51,
+        "question_id": 50,
+        "group": "Youth/Adult"
+      },
+      "type": "TF",
+      "sourceType": "True / False",
+      "responseMode": "single_select",
+      "lesson": "Chapter 2",
+      "difficulty": "Complex / Verse-based",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": "BG 2.70",
+      "languages": {
+        "en": {
+          "question": "Statement I: In BG 2.70, desires never enter the mind of the sage at all.\nStatement II: According to BG 2.70, the one who pursues the fulfilment of desires attains peace.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Both statements are true"
+            },
+            {
+              "id": "B",
+              "text": "Only Statement I is true"
+            },
+            {
+              "id": "C",
+              "text": "Only Statement II is true"
+            },
+            {
+              "id": "D",
+              "text": "Both statements are false"
+            }
+          ]
+        },
+        "hi": {
+          "question": "कथन I: गीता 2.70 में मुनि के मन में इच्छाएँ कभी प्रवेश ही नहीं करतीं।\nकथन II: गीता 2.70 के अनुसार, इच्छाओं की पूर्ति के पीछे दौड़ने वाला व्यक्ति शांति प्राप्त करता है।",
+          "options": [
+            {
+              "id": "A",
+              "text": "दोनों कथन सत्य हैं"
+            },
+            {
+              "id": "B",
+              "text": "केवल कथन I सत्य है"
+            },
+            {
+              "id": "C",
+              "text": "केवल कथन II सत्य है"
+            },
+            {
+              "id": "D",
+              "text": "दोनों कथन असत्य हैं"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

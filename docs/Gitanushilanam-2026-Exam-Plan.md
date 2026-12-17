@@ -1,6 +1,6 @@
 # Gitanushilanam 2026 exam and competition management plan
 
-**Updated 17 December 2026 IST · Planning only · Awaiting official papers and instructions**
+**Updated 18 December 2026 IST · Official participant exam implemented for local verification · Production deployment awaits organizer verification and approval**
 
 This is the handoff for the next work session. It incorporates the 15 December draft and the decisions through 17 December. The portal copy in `docs/Gitanushilanam-2026-Exam-Plan.md` is the maintained version. The original local location is `exports/Gitanushilanam-2026-Exam-Plan.md`.
 
@@ -8,9 +8,9 @@ This is the handoff for the next work session. It incorporates the 15 December d
 
 1. Read this plan and the new instructions. Use the confirmed decisions below. Ask only about missing rules that affect the supplied papers or conflicts with newer instructions.
 2. Check the current branches and local edits in both the portal (`gitanushilanam-portal`) and website (`gitanushilanam2026`). Both used `feature/school-quiz` when this plan was written. Production uses the portal Worker and the website's `website` branch.
-3. Inspect the new files in the portal's private `exam_questions/` folder or the supplied attachments. The two Sample Quiz documents already there are practice material. Keep real papers, keys, rosters, exports and credentials out of Git. Files in ignored folders do not transfer with a Git pull.
-4. Produce a paper inventory by competition, round, group, language and question type. Validate the structure and keys during import. Preserve the supplied wording. The English and Hindi setters own the wording and accuracy of their respective papers. Check media links during the Treasure Hunt phase. See [the open decisions](#9-open-decisions-for-the-organizer).
-5. Once official questions and instructions are supplied for implementation, start with the [Round 1 workflow](#10-implementation-and-verification-order). Reuse the existing database and practice components.
+3. Inspect the new files in the portal's `exam_questions/` folder or supplied attachments. The organizer explicitly asked to make this folder Git-trackable temporarily; do not reverse that decision without instruction. The prepared files are currently local changes, not a production publication. Rosters, exports and credentials remain private and ignored. The two Sample Quiz documents are practice material.
+4. Resume from the [current question-selection rules and prepared files](#4-question-banks-and-fair-paper-selection). The Junior, Senior and Youth/Adult banks and bilingual review sets are already prepared; do not restart from the old illustrative quotas or omit case studies. Preserve source wording and keys, and retain any wording-review notes. Check media links during the Treasure Hunt phase. See [the open decisions](#9-open-decisions-for-the-organizer) only when they affect the requested next step.
+5. The organizer has now authorized participant frontend/backend implementation and local verification, explicitly deferring Competition Management and production deployment. Continue from [the local verification guide](Official-Exam-Local-Verification.md), which records the actual files, commands, test accounts and remaining work.
 
 ### Confirmed scope
 
@@ -26,7 +26,11 @@ This is the handoff for the next work session. It incorporates the 15 December d
 
 Use one shared exam implementation for the Main Quiz and Treasure Hunt. Use the existing `gitanushilanam-quiz` database and a dedicated **Competition Management** page for all four competitions. Keep the existing Gitanushilanam 2026 theme. The proposed table names, binary format and UI details below are implementation guidance. The examples do not set the official paper length, quotas, dates or marking scheme.
 
-**Latest decisions, 17 December.** Load [management details on demand](#on-demand-dashboard), protect [one active attempt](#one-current-attempt-and-one-active-session), keep five-minute saves and allow [audited emergency actions](#emergency-controls) by Super Admins. Defer individual question difficulty ratings and large-scale load testing.
+**Latest decisions, 17 December.** Participant implementation is authorized for local verification. Use interactive matching/ordering tiles and the Sample Quiz timer behavior. Main Quiz opens **18 December at 12:00 noon IST** and closes at the **end of 20 December**; `src/exam-config.ts` exposes `OFFICIAL_EXAM_DEADLINE`, also overridable by the same-named Worker environment variable. Competition Management and production deployment are explicitly deferred until organizer verification. Retain five-minute saves, one active attempt and the previously agreed selection rules. Large-scale load testing remains deferred. Sub Junior is postponed. Treasure Hunt remains unavailable until its bank and media rules are supplied.
+
+**Question order update, 18 December.** The organizer confirmed mixing all question types throughout each new official attempt, replacing the earlier fixed type blocks. Keep the exact 8/4/4/2/2 counts and all eligibility, difficulty, lesson and case rules. Shuffle each case with its continuation as a unit. Saved attempts retain their existing order on refresh; only new attempts use the new ordering. Scores remain hidden until publication.
+
+**Reviewer accounts update, 18 December.** Before the wider Competition Management work, implement private reviewer accounts for Junior, Senior and Youth/Adult, with a postponed Sub Junior account. Use the same exam screen and completion controls as the Main Quiz: **no Try again button**. Another login after submission or expiry creates a fresh review attempt without Super Admin reset. An active attempt keeps its timer and original tab ownership. Super Admin can globally disable/re-enable reviews; disabling blocks new logins and further exam requests. Keep review records separate from official data and save private credentials in a Git-ignored, shareable local file. See [reviewer setup](Exam-Reviewer-Access.md). Production remains subject to local verification and explicit approval.
 
 ## 2. Separate HTML pages and Competition Management
 
@@ -34,7 +38,7 @@ Use one shared exam implementation for the Main Quiz and Treasure Hunt. Use the 
 
 | Page | Audience and entry point | Responsibilities |
 | --- | --- | --- |
-| `main-quiz.html` | Eligible participants from the Main Quiz shortcut, quiz guide or participant dashboard | Round 1 login, greeting, group, language, instructions, Start or Resume, timed paper and receipt. Keep practice separate. |
+| `main-quiz.html` | Eligible participants from the Main Quiz shortcut, quiz guide or participant dashboard | Round 1 login, greeting, group, language, instructions, Start or Resume, timed paper and submission confirmation. Keep practice separate. |
 | `admin-competitions.html` | Super Admin from a single **Competition Management** link in `admin.html` after login | On-demand administration for all four competitions, including evaluation, selection, reporting and emergency controls. |
 | `treasure-hunt-exam.html` | Eligible participants from the Treasure Hunt guide or dashboard | Proposed dedicated exam page using the shared exam components, with linked media and its own rules, session and results. |
 
@@ -87,7 +91,7 @@ Reuse the existing submission reference and review links. Identify the submissio
 
 Use the existing **Gitanushilanam 2026 Bhagavad Gita Quiz and Sample Quiz** as the visual reference for the official exams and Competition Management. Keep the open-book mark, cream background, warm gold accents, indigo headings and primary buttons, rounded panels and readable English and Hindi typography. Reuse the website palette from `css/styles.css` and the quiz layouts from `css/competition.css` and `css/sample-quiz.css`.
 
-Keep the participant greeting, instructions, question view, timers and submission receipt visually consistent. On phones, keep the timer and actions visible while questions and pictures scroll. On the management page, keep the familiar admin navigation, filters and tables, with the quiz palette applied only to this page. Use text labels alongside status colours. Review desktop and phone previews against the Sample Quiz before release.
+Keep the participant greeting, instructions, question view, timers and submission confirmation visually consistent. The completion screen shows “Submission received”, a pending-publication message and a centered Close button, without a receipt number. On phones, keep the timer and actions visible while questions and pictures scroll. On the management page, keep the familiar admin navigation, filters and tables, with the quiz palette applied only to this page. Use text labels alongside status colours. Review desktop and phone previews against the Sample Quiz before release.
 
 ## 3. What to reuse
 
@@ -110,18 +114,55 @@ Build the official Worker routes, grading, binary encoding, import and managemen
 
 Store questions by exam, category, version and language. The four groups are Sub Junior, Junior, Senior and Youth/Adult. A group may have its own bank or use a shared one if the organizer supplies identical material. Resolve the group from the authenticated registration. Never silently substitute another group's questions.
 
+### Received banks and current paper-selection rules — 17 December
+
+The organizer supplied `QuestionBank.xlsx` and the Chapter 2 Youth/Adult workbook. They are now clearly named `exam_questions/Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx` and `exam_questions/Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx`, with original contents preserved. See the [question-file inventory](../exam_questions/README.md) and [prepared-set notes](../exam_questions/question_sets/README.md).
+
+The organizer requested Hindi translations of these English banks. Preserve the English originals, stable question IDs, options and source keys. English/Hindi versions of a selected set must contain the same logical questions in the same order. Exclude answer explanations from prepared papers. The later selection instructions explicitly require case studies, superseding the earlier request to omit them. The complete category banks now contain 74 Junior, 84 Senior and 50 Youth/Adult questions per language. The 57 questions marked `Both` are eligible for both school groups.
+
+Prepare **20 questions per group** with the following exact counts. Junior, Senior and Youth/Adult all use these ratios. New official attempts mix the types throughout the paper; the original saved review sets retain their earlier block order.
+
+| Source type | Count |
+| --- | ---: |
+| MCQ-S / single answer | 8 |
+| TF / True-False | 4 |
+| MCQ-M / multiple answers | 4 |
+| Match | 2 |
+| Arrange | 2 |
+
+- **Eligibility:** Junior (Grades 6–8) takes `Group = Junior` or `Both`; Senior (Grades 9–12) takes `Senior` or `Both`. Youth/Adult uses its separate source bank. No Sub-junior set at present.
+- **Difficulty:** aim within each type for 30% Easy, 50% Medium and 20% Hard. The organizer explicitly accepted the closest available mix when a bucket is missing or too small. Keep the type quotas exact and record the actual mix. Do not relabel source questions to conceal shortages. The local preparation minimizes squared count deviations from these percentages among available integer counts. For Youth/Adult only, the additional source label `Complex / Verse-based` is grouped with Hard for selection, with its original label retained in organizer records.
+- **Junior/Senior lessons:** at most four questions from one lesson and at least six distinct lessons per set. Retain the source `Bridge` lesson as its own lesson.
+- **Junior/Senior case studies:** at least one. Prefer both an MCQ-S and an MCQ-M case study if the eligible bank supplies both. The present Junior bank has only MCQ-S cases and Senior only MCQ-M cases. A continuation must follow its opening case; never select a continuation alone.
+- **Youth/Adult scope:** the later instruction extends the type/difficulty ratios. This bank supplies only Chapter 2 labels and no marked case studies, so the six-lesson rule and case quota are not applied to it. A lesson mapping or additional case questions would be needed to extend those constraints.
+- **Randomization:** randomly select within the available type/difficulty buckets, without repeated question IDs, then mix all types across the paper. A case opening and its continuation move together, with the opening first. Local review sets record their seed and source hashes and preserve the earlier review layout. Official attempts freeze their draw, question order, language and choice/tile mapping at Start; refreshing must not draw again.
+- **Participant copies:** include question number, text and options only, with section instructions. Keep keys in a separate organizer file. Junior/Senior TF items have A/B only. Youth/Adult TF items are paired statements with four combined choices; preserve A–D, including valid C/D answers. Converting these into two-option items requires new question/key review.
+- **Question controls:** the source/review files preserve their original A–D matching/ordering items. The organizer has now chosen interactive tiles like Sample Quiz. `scripts/prepare_official_exams.py` derives bilingual tile content and private mappings/orders from the source keys, validates them and creates separate versioned import data. The original files stay unchanged.
+
+Bank constraints matter for future randomization: Junior has only one Hard single-answer question and no Easy/Hard multi-answer questions; Senior has no Easy multi-answer questions and only one Medium one. Neither school group has Easy ordering questions. Youth/Adult has exactly four TF items and two ordering items, so all of those must appear in every 20-question set. Do not promise independent random variation in buckets with no spare questions.
+
+The local preparation scripts under `exam_questions/preparation/` generate review documents only. The newly authorized official implementation uses separate `src/exam-*` modules and an additive migration. Do not load official banks into `demo-v2`. Production deployment is still awaiting organizer verification and approval.
+
+### Selection handoff for the next session
+
+- **Keep exact rules separate from the approximation:** the 20-question total, 8/4/4/2/2 type counts, category eligibility and distinct question IDs are exact. Question types are mixed, with dependent case questions kept together. Junior/Senior also retain the lesson and case-study constraints above. Only the difficulty percentages have the organizer-approved closest-available fallback. If an exact constraint cannot be met, report the shortage; do not silently duplicate questions, borrow another group's questions or change a type quota.
+- **Use the full banks for subsequent draws:** `exam_questions/prepared/` contains the complete bilingual Excel banks and paired `Gitanushilanam_2026_<category>_Bilingual_Questions.json` / `Gitanushilanam_2026_<category>_Answer_Keys.json` files (`Junior`, `Senior`, `Youth_Adult`). The JSON pairs share a bank version and source hashes. Preserve question IDs, option IDs, language mapping, source file/row and case-study dependencies. Question JSON contains no correct-answer fields; organizer keys hold answer letters and answer text.
+- **Treat the saved 20-question sets as review draws:** `exam_questions/question_sets/participants/` contains answer-free English/Hindi papers and bilingual Excel copies. `exam_questions/question_sets/organizer/` contains the separate keys and `selection_manifest.json`, which records the seed, bank versions, source hashes, selected IDs and actual difficulty/lesson counts. These samples do not replace the full banks or decide that all participants receive the same fixed set.
+- **Preserve reproducibility:** run `exam_questions/preparation/build_workbooks.py` after changing source preparation data, then `exam_questions/preparation/prepare_sets.py`. Both need Python with `openpyxl`; the existing environment is `.backups/export-venv/bin/python`. The set builder reuses its saved seed. Use `--new-draw` only when another review draw is requested; it replaces the current sample files and manifest.
+- **Keep preparation focused:** retain questions, options and correct answers, with case passages where needed; omit answer explanations. Use Vedabase for verse-reference checks when needed. Keep the existing `YA-048` wording flag in the [bank notes](../exam_questions/README.md#wording-to-review) until reviewed, without silently changing its key. Sub-junior stays postponed. No backend, database import or deployment work is authorized by a question-preparation request.
+
 ### Agreed order of difficulty
 
 | Level | Type | Response to retain |
 | --- | --- | --- |
-| 1, easiest | Single correct answer | Selected option ID or blank |
+| 1, easiest | Single correct answer, including True/False | Selected option ID or blank |
 | 2 | Multiple correct answers | Set of selected option IDs |
 | 3 | Match the following | One chosen right-hand ID per left-hand item, including empty positions |
 | 4, hardest | Arrange tiles in sequence | Ordered tile IDs for every slot, including empty positions |
 
-- Use the four question types above to balance difficulty. Defer individual item ratings. Import each setter's paper as supplied, without translation or editorial comparison. Link equivalent items using a common logical ID only where the setters supply or confirm the mapping. Preserve each paper's own options, tiles, key and version. Never infer equivalence from question position alone.
+- Use the question types above to balance difficulty, with a separate True/False quota in the current 20-question sets. Use supplied item ratings for the current draws. Preserve each setter's source; the Hindi translations explicitly requested on 17 December are linked to their English originals by stable question ID. For other independently supplied papers, link equivalent items only where the setters supply or confirm the mapping. Preserve each paper's own options, tiles, key and version. Never infer equivalence from question position alone.
 - Keep the original question and answer text. Use clear bilingual instructions. Identify multiple-answer items without revealing how many choices are correct. Allow dragging, tapping a tile then its destination, keyboard placement, swaps, removal and resetting the current arrangement. Never reveal the solution.
-- Support a fixed paper and random draws from a larger pool, such as 50 or 100 questions. Configure a common mix per group and round, optionally by chapter. A possible 20-question mix is 10 single, 5 multiple, 3 matching and 2 ordering. These are examples only. Block publication if any configured quota cannot be met without repetition.
+- Support fixed papers and random draws from larger pools. For the current Junior, Senior and Youth/Adult papers, use the confirmed **8 single + 4 True/False + 4 multiple + 2 matching + 2 ordering** distribution above; the earlier illustrative 10/5/3/2 mix is superseded. Block publication if an exact type quota cannot be met without repetition. Apply the approved availability fallback only to the difficulty mix.
 - At Start the Worker draws distinct questions from the eligible bank, shuffles permitted options and tiles, fixes the order and persists the assignment once. Deliver only the assigned content. Reconnection and retries reproduce the same language, questions and shuffles. No fresh draw on refresh or device change.
 - During import, check each supplied paper for missing or duplicate questions, absent or invalid keys, option references, tile counts, sequence and matching mappings, configured quotas and total possible marks. Flag ambiguous items for the setter. Keep the correct order, mappings and intentional blanks in the private key. Freeze the bank and grading key used by an attempt. Corrections require a new version and an auditable regrading decision for existing results.
 
@@ -186,10 +227,10 @@ Validate the version, lengths, question count, ordered IDs, types, options, numb
 - Reuse the registered email and phone login or email and 16-digit school Login ID. Keep shared-computer protections, failed-login limits, blank credential fields for the next student and inactivity logout outside an active examination. Check competition eligibility on the Worker on each request. School roster and institute registrations currently have Quiz access only. Confirm any Treasure Hunt exceptions.
 - Show each eligible event, participant greeting, category, language choice and instructions before Start. Instructions and Super Admin previews consume zero attempts. The Main Quiz permits **one official attempt** by default. Only an explicit Super Admin authorization can grant a replacement.
 - The Worker fixes the overall deadline on Start. Keep Next and Submit visible. Moving early costs only elapsed time. Advance automatically when the question timer expires. No backward navigation or review period. Accept early submission and auto-submit when the last question or total time expires, whichever comes first.
-- Keep the per-question limit configurable. The Sample Quiz uses 60 seconds per question and 15 minutes overall. The website advertised an 18–19 December 2026 window and a 10-minute Round 1 attempt. Confirm official timing before configuration. Do not copy the practice duration into the official exam.
+- Keep the per-question limit configurable. The Sample Quiz uses 60 seconds per question and 15 minutes overall. Reuse its timer behavior. Following organizer verification, the official quiz uses **20 minutes for 20 questions**, with **60 seconds per question**. This supersedes the earlier 10-minute setting. Login/instructions consume no exam time; the countdown begins at Start. The confirmed official window runs from 18 December 2026 noon through the end of 20 December IST; public guide wording must be reconciled before publication.
 - Save position and the current question deadline as well as the absolute deadline. Refresh or login on another device must never restart time or redraw a paper. Five-minute saves can leave up to five minutes of unsynced changes during normal operation. A failed save can lengthen that gap. If strict server enforcement of every question transition is required, review the request frequency before launch.
 - Track **Participated** and **Submitted** separately. Starting the official paper or verified offline attendance counts as participation. Only a confirmed submission counts as submitted. Preserve incomplete attempts separately from absence. Proposed scoring is one point for a fully correct response, zero otherwise, with no negative marking. Confirm any alternate rules for partial or unmatched items.
-- Grade on the Worker using the pinned key. Commit the final responses, result, status and receipt together. A repeated submission returns the same receipt. Preserve a history of authorized corrections. Show a receipt and pending status until publication. Keep solutions private even after publication.
+- Grade on the Worker using the pinned key. Commit the final responses, result, status and receipt together. A repeated submission returns the same internal receipt. Preserve a history of authorized corrections. Show a submission confirmation and pending status until publication; do not display the receipt number. Keep solutions private even after publication.
 
 ### One current attempt and one active session
 
@@ -216,7 +257,7 @@ Apply this schedule to **official online Quiz Round 1 and Treasure Hunt**. Leave
 | Every five minutes from Start until submission | Replace the attempt’s last recovery copy in the database with the current responses, question position, question deadline, fixed exam deadline, revision and server save time. Include written answers if used. Question images stay separate. |
 | On early submission or timeout | Send the latest full responses immediately. If a scheduled save is due at the same time, final submission takes priority. Stop periodic saves. |
 
-For a 10-minute Quiz, save progress at minute 5 and submit at minute 10. A 30-minute exam would save at minutes 5, 10, 15, 20 and 25, then submit at minute 30. There is **no extra near-end checkpoint**. This is the agreed trade-off on the Cloudflare Free plan. Transfers, approved exceptions and final grading may require separate writes.
+For the 20-minute Quiz, save progress at minutes 5, 10 and 15, then submit at minute 20 unless the participant finishes earlier. A 30-minute exam would save at minutes 5, 10, 15, 20 and 25, then submit at minute 30. There is **no extra near-end checkpoint**. This is the agreed trade-off on the Cloudflare Free plan. Transfers, approved exceptions and final grading may require separate writes.
 
 - Show the last confirmed save time. If a save fails, keep the local draft, show a connection warning and retry the latest changes when connectivity returns within the deadline. After login, restore only that participant’s attempt. Reconcile a newer same-tab draft with the latest confirmed revision. The original timer continues.
 - Check ownership, revision and server deadlines on every save. Reject stale or late updates. A delayed save must never overwrite a submitted result. Retry a lost submission receipt safely without scoring twice.
@@ -275,7 +316,7 @@ Keep the reference stable and unique across online, school and offline records. 
 2. Preview missing and duplicate references, uninvited participants, wrong rounds or groups, out-of-range scores, absent participants with scores and changes to existing records. Resolve discrepancies before acceptance. Re-importing the same file must never duplicate results.
 3. Store approved scores under Round 2 with import history. Retain Round 1 marks and qualification reasons. Reuse the cutoff preview and manual approval controls for final selection. Record the interview outcome in its own round.
 
-Before publication, show participants a submission receipt and a pending result. After publication, each signed-in participant sees only their own eligibility and any approved joining instructions. An offline participant without a portal account can receive the invitation through their coordinator.
+Before publication, show participants a submission confirmation and a pending result, without the internal receipt number. After publication, each signed-in participant sees only their own eligibility and any approved joining instructions. An offline participant without a portal account can receive the invitation through their coordinator.
 
 ## 9. Open decisions for the organizer
 
@@ -283,8 +324,8 @@ Check the official instructions first. Only request details still missing for th
 
 | Area | Still to confirm |
 | --- | --- |
-| Question papers | Source files, authoritative keys for each language, bank size, paper length, group coverage, any setter-supplied cross-language mapping, type and chapter quotas, fixed positions and permissible shuffling. |
-| Timing | Exact opening and closing times in IST, last allowed start, duration per group, per-question limits, what happens near window close, delivery allowance and recovery after disconnection. |
+| Question papers | Inventory, quotas, mixed type order, difficulty fallback and lesson/case rules are recorded above. Interactive tiles are confirmed; local delivery shuffles questions and choices/tiles and pins their maps. Final Hindi/key review, including the existing YA-048 wording flag, remains. Youth/Adult paired-statement TF items retain four options. |
+| Timing | Opening and closing are confirmed: 18 December noon through the end of 20 December IST. The quiz now allows 20 minutes total with 60 seconds per question. Verify the five-second delivery allowance, shortened duration near closing, and incomplete-attempt recovery policy before production. |
 | Scoring | Points, partial credit, treatment of blanks and deliberate unmatched items, negative marks if any, grading of any new response types and what results participants may see. |
 | Selection | Seats, tie rules, any group-specific exceptions, offline evidence and comparability of marks, vendor file layout and final selection authority. Cutoff values can wait for actual distributions. |
 | Treasure Hunt | Eligible groups, attempt policy, actual media URLs, playback and loading rules, response types, judging, ties and awards. |
@@ -307,3 +348,18 @@ Check the official instructions first. Only request details still missing for th
 - Website tests include `tests/sample-quiz.test.cjs`, `tests/quiz-tiles.test.cjs` and `tests/participant-login.test.cjs`.
 - Follow the portal's `AGENTS.md` when implementation begins. Check Cloudflare's current [D1 binary type mapping](https://developers.cloudflare.com/d1/worker-api/) and [transactional batches](https://developers.cloudflare.com/d1/worker-api/d1-database/#batch).
 - Check the [D1 usage rules](https://developers.cloudflare.com/d1/platform/pricing/) and [query metadata](https://developers.cloudflare.com/d1/worker-api/return-object/) when measuring costs. A single summary row can require scanning many rows. Include index updates and authentication activity in estimates.
+
+## 11. Normal test accounts and Competition Management — 18 December 2026
+
+The following decisions supersede the earlier separate reviewer-page approach.
+The current implementation checklist is [Exam-Implementation-Status.txt](Exam-Implementation-Status.txt).
+
+- **Normal login:** four synthetic registrations use the ordinary `main-quiz.html` email/phone login, with India +91 numbers. Junior, Senior and Youth/Adult can take the quiz; Sub Junior remains postponed. No separate reviewer page, Review ID/access code or review database binding remains.
+- **Submission allowances:** default one remaining submission per participant per exam. Super Admin may set an explicit remaining count, such as ten. Final submission deducts exactly once; saves and retries do not deduct. A subsequent permitted Start selects a fresh paper. The latest successful result counts; earlier successful/incomplete attempts stay in private history. Starting a new attempt does not erase the previous result.
+- **Recovery:** refreshing or another tab login does not redraw or restart an active exam. Expired incomplete attempts require explicit organizer reopening. Timer extension and session transfer preserve the existing paper. Zero allowance prevents new starts and successful submission, while retaining all data.
+- **Testing:** the four accounts initially receive ten submissions and are marked as tests. Exclude them from official attendance, selection and default exports. Allow Super Admin to include them when managing allowances. The private handout is `review_accounts/Reviewer_Access.txt`; local administrator access is separately recorded in `Organizer_Only.txt`.
+- **Management:** a dedicated Super Admin page now implements the core local workflow: on-demand summaries, participants, allowances/recovery, Shloka/Gita Reel submissions and video history, manual evaluations, results/distribution, cutoff draft/confirmation/publication, individual approvals, canonical score-file imports, exports, settings, shared interactive paper preview and audit history. Every mutation uses a server-checked preview, reason, confirmation and idempotent request ID.
+- **Video submissions retained:** Shloka and Gita Reel each retain their existing participant submission pages/API and current video link. Management includes submitted/missing/removed filters, viewing links and previous revisions. Store the revision evaluated and flag scores when a participant replaces or removes the video. Blank scores are pending; zero is a completed evaluation.
+- **Homepage:** after the management work, add a Main Quiz shortcut beside the Sample Quiz and submission shortcuts. It opens the normal Main Quiz login directly.
+- **Local status:** 22 focused backend tests and the local management browser workflow pass. Production-size/load testing is pending. The broader bank-edit/regrading, batch approval and vendor-specific/reporting items remain explicitly tracked in the status file.
+- **Deployment:** nothing from this exam work is deployed to production. Use the existing QUIZ_DB with additive migrations 0003–0006; create production test registrations only after authorization, resolving actual inserted IDs instead of copying local IDs. Never deploy the local dev harness or its token.

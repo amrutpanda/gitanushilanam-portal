@@ -1,0 +1,5035 @@
+{
+  "schemaVersion": 1,
+  "bankVersion": "prepared-b734b63605a5cd0a",
+  "category": "Senior",
+  "questionCount": 84,
+  "sourceHashes": {
+    "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx": "2ea56efc07ee49b51acc61e4b861a496bb9e73163a3250e791a8bbf6ec75f30c"
+  },
+  "questions": [
+    {
+      "id": "L1-B-MCQ-S-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 2,
+        "question_id": "L1-B-MCQ-S-E-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L1",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "According to the Bhagavad Gita, what is ātmā?",
+          "options": [
+            {
+              "id": "A",
+              "text": "The physical body that we can see and touch"
+            },
+            {
+              "id": "B",
+              "text": "The permanent, conscious self that never dies"
+            },
+            {
+              "id": "C",
+              "text": "The mind that thinks and feels"
+            },
+            {
+              "id": "D",
+              "text": "The breath that keeps us alive"
+            }
+          ]
+        },
+        "hi": {
+          "question": "भगवद्गीता के अनुसार आत्मा क्या है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "वह भौतिक शरीर जिसे हम देख और छू सकते हैं"
+            },
+            {
+              "id": "B",
+              "text": "वह नित्य, चेतन स्वरूप जो कभी नहीं मरता"
+            },
+            {
+              "id": "C",
+              "text": "वह मन जो सोचता और अनुभव करता है"
+            },
+            {
+              "id": "D",
+              "text": "वह श्वास जो हमें जीवित रखती है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L1-B-MCQ-S-E-002",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 3,
+        "question_id": "L1-B-MCQ-S-E-002",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L1",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Which of the following correctly describes the relationship between the ātmā and the body?",
+          "options": [
+            {
+              "id": "A",
+              "text": "The ātmā changes with the body as we grow older"
+            },
+            {
+              "id": "B",
+              "text": "The ātmā and body are the same thing"
+            },
+            {
+              "id": "C",
+              "text": "The body changes but the ātmā remains the same"
+            },
+            {
+              "id": "D",
+              "text": "The body is permanent and the ātmā is temporary"
+            }
+          ]
+        },
+        "hi": {
+          "question": "निम्नलिखित में से कौन-सा कथन आत्मा और शरीर के संबंध का सही वर्णन करता है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "हमारी आयु बढ़ने के साथ शरीर के साथ-साथ आत्मा भी बदलती है"
+            },
+            {
+              "id": "B",
+              "text": "आत्मा और शरीर एक ही हैं"
+            },
+            {
+              "id": "C",
+              "text": "शरीर बदलता है, लेकिन आत्मा वही रहती है"
+            },
+            {
+              "id": "D",
+              "text": "शरीर स्थायी है और आत्मा अस्थायी है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L1-B-TF-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 4,
+        "question_id": "L1-B-TF-E-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L1",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: The ātmā (self) is destroyed when the body dies.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: शरीर की मृत्यु होने पर आत्मा नष्ट हो जाती है।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L1-B-MCQ-S-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 5,
+        "question_id": "L1-B-MCQ-S-M-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L1",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The Gita says the ātmā pervades the entire body like something that makes it aware. What quality of the ātmā does this highlight?",
+          "options": [
+            {
+              "id": "A",
+              "text": "The ātmā is small and located in the heart"
+            },
+            {
+              "id": "B",
+              "text": "The ātmā is consciousness that illumines the entire body"
+            },
+            {
+              "id": "C",
+              "text": "The ātmā is the brain that controls the body"
+            },
+            {
+              "id": "D",
+              "text": "The ātmā grows bigger as the body grows"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता कहती है कि आत्मा पूरे शरीर में व्याप्त होकर उसे चेतना प्रदान करती है। इससे आत्मा का कौन-सा गुण स्पष्ट होता है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "आत्मा छोटी है और हृदय में स्थित है"
+            },
+            {
+              "id": "B",
+              "text": "आत्मा वह चेतना है जो पूरे शरीर को प्रकाशित करती है"
+            },
+            {
+              "id": "C",
+              "text": "आत्मा वह मस्तिष्क है जो शरीर को नियंत्रित करता है"
+            },
+            {
+              "id": "D",
+              "text": "शरीर के बढ़ने के साथ आत्मा भी बड़ी होती है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L1-B-MCQ-S-M-002",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 6,
+        "question_id": "L1-B-MCQ-S-M-002",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L1",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The Gita gives the analogy of a person changing clothes. What does this analogy illustrate?",
+          "options": [
+            {
+              "id": "A",
+              "text": "We should change our habits regularly"
+            },
+            {
+              "id": "B",
+              "text": "The ātmā wears different bodies just as a person changes clothes"
+            },
+            {
+              "id": "C",
+              "text": "Old clothes must be given up and new ones bought"
+            },
+            {
+              "id": "D",
+              "text": "Physical appearance is not important"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता में व्यक्ति के वस्त्र बदलने का उदाहरण दिया गया है। यह उदाहरण क्या समझाता है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "हमें अपनी आदतें नियमित रूप से बदलनी चाहिए"
+            },
+            {
+              "id": "B",
+              "text": "आत्मा अलग-अलग शरीर धारण करती है, जैसे व्यक्ति पुराने वस्त्र त्यागकर नए वस्त्र पहनता है"
+            },
+            {
+              "id": "C",
+              "text": "पुराने कपड़े छोड़कर नए कपड़े खरीदने चाहिए"
+            },
+            {
+              "id": "D",
+              "text": "बाहरी रूप महत्त्वपूर्ण नहीं है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L1-SR-MCQ-M-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 8,
+        "question_id": "L1-SR-MCQ-M-H-001",
+        "group": "Senior"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ-M",
+      "responseMode": "multi_select",
+      "lesson": "L1",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The Gita describes the ātmā using four analogies. Which of the following are among those four analogies? (Select ALL that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "A person passing through childhood, youth and old age in the same body"
+            },
+            {
+              "id": "B",
+              "text": "The body being pervaded by the ātmā like light fills a room"
+            },
+            {
+              "id": "C",
+              "text": "A river that flows into the ocean and loses its name"
+            },
+            {
+              "id": "D",
+              "text": "A person putting on new clothes after discarding old ones"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता में आत्मा को समझाने के लिए चार उदाहरण दिए गए हैं। निम्नलिखित में से कौन-से उन चार उदाहरणों में शामिल हैं? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "एक ही शरीर में व्यक्ति का बाल्यावस्था, युवावस्था और वृद्धावस्था से गुजरना"
+            },
+            {
+              "id": "B",
+              "text": "आत्मा का शरीर में व्याप्त होना, जैसे प्रकाश कमरे में फैलता है"
+            },
+            {
+              "id": "C",
+              "text": "समुद्र में मिलकर अपना नाम खो देने वाली नदी"
+            },
+            {
+              "id": "D",
+              "text": "पुराने वस्त्र त्यागकर नए वस्त्र पहनने वाला व्यक्ति"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L1-B-TF-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 9,
+        "question_id": "L1-B-TF-M-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L1",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: The fact that the ātmā is permanent means we do not need to care for the body at all.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: आत्मा के नित्य होने का अर्थ है कि हमें शरीर की बिल्कुल भी देखभाल करने की आवश्यकता नहीं है।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L1-B-Arrange-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 10,
+        "question_id": "L1-B-Arrange-H-001",
+        "group": "Both"
+      },
+      "type": "Arrange",
+      "sourceType": "Arrange",
+      "responseMode": "single_select",
+      "lesson": "L1",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Arrange the four analogies for the ātmā given in the Gita in the order they appear in the lesson:\n1. Changing clothes (old body → new body)\n2. Weapons, fire, water and wind cannot touch the ātmā\n3. Passing through childhood, youth and old age\n4. Consciousness pervading the entire body",
+          "options": [
+            {
+              "id": "A",
+              "text": "3 → 4 → 1 → 2"
+            },
+            {
+              "id": "B",
+              "text": "1 → 2 → 3 → 4"
+            },
+            {
+              "id": "C",
+              "text": "4 → 3 → 2 → 1"
+            },
+            {
+              "id": "D",
+              "text": "2 → 4 → 1 → 3"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता में आत्मा के लिए दिए गए चार उदाहरणों को पाठ में उनके आने के क्रम में लगाएँ:\n1. वस्त्र बदलना (पुराना शरीर → नया शरीर)\n2. शस्त्र, अग्नि, जल और वायु आत्मा को छू नहीं सकते\n3. बाल्यावस्था, युवावस्था और वृद्धावस्था से गुजरना\n4. पूरे शरीर में चेतना का व्याप्त होना",
+          "options": [
+            {
+              "id": "A",
+              "text": "3 → 4 → 1 → 2"
+            },
+            {
+              "id": "B",
+              "text": "1 → 2 → 3 → 4"
+            },
+            {
+              "id": "C",
+              "text": "4 → 3 → 2 → 1"
+            },
+            {
+              "id": "D",
+              "text": "2 → 4 → 1 → 3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L1-SR-MCQ-S-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 11,
+        "question_id": "L1-SR-MCQ-S-H-001",
+        "group": "Senior"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L1",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The Gita says the ātmā is nityaḥ, śāśvataḥ, purāṇaḥ — eternal, ancient and ever-existing. If someone argues 'consciousness is just a by-product of brain chemistry,' how does this teaching respond?",
+          "options": [
+            {
+              "id": "A",
+              "text": "The Gita agrees — brain is the source of consciousness"
+            },
+            {
+              "id": "B",
+              "text": "Consciousness (ātmā) is the basis of the body, not a product of it; the body is pervaded by it"
+            },
+            {
+              "id": "C",
+              "text": "The Gita says we cannot know whether ātmā is real"
+            },
+            {
+              "id": "D",
+              "text": "Physical science and spiritual knowledge are identical"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता आत्मा को नित्यः, शाश्वतः, पुराणः — नित्य, प्राचीन और सदैव विद्यमान — कहती है। यदि कोई तर्क दे कि ‘चेतना केवल मस्तिष्क की रासायनिक क्रियाओं का एक उप-उत्पाद है’, तो यह शिक्षा उसका क्या उत्तर देती है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "गीता इससे सहमत है — मस्तिष्क चेतना का स्रोत है"
+            },
+            {
+              "id": "B",
+              "text": "चेतना (आत्मा) शरीर का आधार है, उसका उत्पाद नहीं; शरीर उसी से व्याप्त है"
+            },
+            {
+              "id": "C",
+              "text": "गीता कहती है कि हम नहीं जान सकते कि आत्मा वास्तविक है या नहीं"
+            },
+            {
+              "id": "D",
+              "text": "भौतिक विज्ञान और आध्यात्मिक ज्ञान एक ही हैं"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L2-B-MCQ-S-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 12,
+        "question_id": "L2-B-MCQ-S-E-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "What does the word dhīra mean?",
+          "options": [
+            {
+              "id": "A",
+              "text": "A brave warrior who is never afraid"
+            },
+            {
+              "id": "B",
+              "text": "One who is not disturbed by bodily changes — heat, cold, happiness or distress"
+            },
+            {
+              "id": "C",
+              "text": "A person who avoids all difficult situations"
+            },
+            {
+              "id": "D",
+              "text": "A scholar who has memorised all scriptures"
+            }
+          ]
+        },
+        "hi": {
+          "question": "‘धीर’ शब्द का क्या अर्थ है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "एक वीर योद्धा जिसे कभी भय नहीं लगता"
+            },
+            {
+              "id": "B",
+              "text": "वह व्यक्ति जो शारीरिक परिवर्तनों — गर्मी, सर्दी, सुख या दुःख — से विचलित नहीं होता"
+            },
+            {
+              "id": "C",
+              "text": "वह व्यक्ति जो सभी कठिन परिस्थितियों से बचता है"
+            },
+            {
+              "id": "D",
+              "text": "वह विद्वान जिसने सभी शास्त्र कंठस्थ कर लिए हैं"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L2-B-TF-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 13,
+        "question_id": "L2-B-TF-E-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: Arjuna's breakdown at the battlefield was only physical — he had no emotional or mental symptoms.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: युद्धभूमि में अर्जुन का संकट केवल शारीरिक था — उसमें कोई भावनात्मक या मानसिक लक्षण नहीं थे।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L2-B-MCQ-S-E-002",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 14,
+        "question_id": "L2-B-MCQ-S-E-002",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "What is titikṣā?",
+          "options": [
+            {
+              "id": "A",
+              "text": "The desire to win in a battle"
+            },
+            {
+              "id": "B",
+              "text": "Patient endurance of difficulties without being disturbed"
+            },
+            {
+              "id": "C",
+              "text": "Total avoidance of all discomfort"
+            },
+            {
+              "id": "D",
+              "text": "Anger that motivates us to fight injustice"
+            }
+          ]
+        },
+        "hi": {
+          "question": "तितिक्षा क्या है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "युद्ध में जीतने की इच्छा"
+            },
+            {
+              "id": "B",
+              "text": "विचलित हुए बिना कठिनाइयों को धैर्यपूर्वक सहन करना"
+            },
+            {
+              "id": "C",
+              "text": "हर प्रकार की असुविधा से पूरी तरह बचना"
+            },
+            {
+              "id": "D",
+              "text": "वह क्रोध जो हमें अन्याय से लड़ने के लिए प्रेरित करता है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L2-B-MCQ-S-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 16,
+        "question_id": "L2-B-MCQ-S-M-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L2",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The Gita names six inner enemies. Which of the following is the CORRECT list?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Kāma, krodha, lobha, moha, mada, mātsarya"
+            },
+            {
+              "id": "B",
+              "text": "Kāma, krodha, himsa, moha, ahaṅkāra, dveṣa"
+            },
+            {
+              "id": "C",
+              "text": "Lobha, moha, mada, dambha, krodha, śoka"
+            },
+            {
+              "id": "D",
+              "text": "Kāma, krodha, śoka, moha, mātsarya, ahiṃsā"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता में छह आंतरिक शत्रुओं का उल्लेख है। निम्नलिखित में से सही सूची कौन-सी है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "काम, क्रोध, लोभ, मोह, मद, मात्सर्य"
+            },
+            {
+              "id": "B",
+              "text": "काम, क्रोध, हिंसा, मोह, अहंकार, द्वेष"
+            },
+            {
+              "id": "C",
+              "text": "लोभ, मोह, मद, दम्भ, क्रोध, शोक"
+            },
+            {
+              "id": "D",
+              "text": "काम, क्रोध, शोक, मोह, मात्सर्य, अहिंसा"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L2-SR-MCQ-S-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 17,
+        "question_id": "L2-SR-MCQ-S-M-001",
+        "group": "Senior"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L2",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Arjuna says 'na śaknomy avasthātuṃ' — 'I am unable to stand.' This is an example of what kind of failure?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Failure of physical strength alone"
+            },
+            {
+              "id": "B",
+              "text": "Failure of inner steadiness — a loss of dhīratā"
+            },
+            {
+              "id": "C",
+              "text": "Failure of strategic military planning"
+            },
+            {
+              "id": "D",
+              "text": "Failure because his weapons were too heavy"
+            }
+          ]
+        },
+        "hi": {
+          "question": "अर्जुन कहते हैं, ‘न शक्नोम्यवस्थातुं’ — ‘मैं खड़ा रहने में असमर्थ हूँ।’ यह किस प्रकार की असमर्थता का उदाहरण है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "केवल शारीरिक शक्ति की कमी"
+            },
+            {
+              "id": "B",
+              "text": "आंतरिक स्थिरता का टूटना — धीरता का अभाव"
+            },
+            {
+              "id": "C",
+              "text": "सैन्य रणनीति की विफलता"
+            },
+            {
+              "id": "D",
+              "text": "हथियार अत्यधिक भारी होने के कारण हुई असमर्थता"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L2-B-TF-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 18,
+        "question_id": "L2-B-TF-M-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L2",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: Compassion (karuṇā) is always a virtue. Arjuna's compassion for his relatives was therefore spiritually correct.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: करुणा हमेशा एक सद्गुण है। इसलिए अपने संबंधियों के प्रति अर्जुन की करुणा आध्यात्मिक दृष्टि से सही थी।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L2-SR-MCQ-M-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 19,
+        "question_id": "L2-SR-MCQ-M-H-001",
+        "group": "Senior"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ-M",
+      "responseMode": "multi_select",
+      "lesson": "L2",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Which of the following describe the concept of dharma-sammūḍha-cetāḥ that applies to Arjuna's situation? (Select ALL that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "His mind was confused about what his actual duty was"
+            },
+            {
+              "id": "B",
+              "text": "He knew his duty clearly but was too physically weak to perform it"
+            },
+            {
+              "id": "C",
+              "text": "He was overwhelmed by grief and could not think straight"
+            },
+            {
+              "id": "D",
+              "text": "He needed guidance from a teacher to clarify his duty"
+            }
+          ]
+        },
+        "hi": {
+          "question": "अर्जुन की स्थिति पर लागू होने वाली ‘धर्मसम्मूढचेताः’ की अवधारणा का वर्णन निम्नलिखित में से कौन-से कथन करते हैं? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "उनका मन इस बात को लेकर भ्रमित था कि उनका वास्तविक कर्तव्य क्या है"
+            },
+            {
+              "id": "B",
+              "text": "वे अपने कर्तव्य को स्पष्ट रूप से जानते थे, लेकिन उसे करने के लिए शारीरिक रूप से बहुत कमजोर थे"
+            },
+            {
+              "id": "C",
+              "text": "वे शोक से अभिभूत थे और स्पष्ट रूप से सोच नहीं पा रहे थे"
+            },
+            {
+              "id": "D",
+              "text": "अपना कर्तव्य स्पष्ट करने के लिए उन्हें गुरु के मार्गदर्शन की आवश्यकता थी"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L2-B-Match-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 20,
+        "question_id": "L2-B-Match-M-001",
+        "group": "Both"
+      },
+      "type": "Match",
+      "sourceType": "Match",
+      "responseMode": "single_select",
+      "lesson": "L2",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Match each inner enemy (column A) with its correct meaning (column B):\n1. Kāma   2. Lobha   3. Moha   4. Mātsarya",
+          "options": [
+            {
+              "id": "A",
+              "text": "1-Desire, 2-Greed, 3-Delusion, 4-Envy"
+            },
+            {
+              "id": "B",
+              "text": "1-Anger, 2-Pride, 3-Greed, 4-Desire"
+            },
+            {
+              "id": "C",
+              "text": "1-Delusion, 2-Envy, 3-Desire, 4-Greed"
+            },
+            {
+              "id": "D",
+              "text": "1-Envy, 2-Desire, 3-Anger, 4-Delusion"
+            }
+          ]
+        },
+        "hi": {
+          "question": "प्रत्येक आंतरिक शत्रु (स्तंभ A) का उसके सही अर्थ (स्तंभ B) से मिलान करें:\n1. काम   2. लोभ   3. मोह   4. मात्सर्य",
+          "options": [
+            {
+              "id": "A",
+              "text": "1-इच्छा, 2-लालच, 3-भ्रम, 4-ईर्ष्या"
+            },
+            {
+              "id": "B",
+              "text": "1-क्रोध, 2-अभिमान, 3-लालच, 4-इच्छा"
+            },
+            {
+              "id": "C",
+              "text": "1-भ्रम, 2-ईर्ष्या, 3-इच्छा, 4-लालच"
+            },
+            {
+              "id": "D",
+              "text": "1-ईर्ष्या, 2-इच्छा, 3-क्रोध, 4-भ्रम"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L3-B-MCQ-S-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 21,
+        "question_id": "L3-B-MCQ-S-E-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L3",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "What does the word śiṣya mean?",
+          "options": [
+            {
+              "id": "A",
+              "text": "A student who pays fees to learn"
+            },
+            {
+              "id": "B",
+              "text": "A disciple who surrenders to the teacher with humility"
+            },
+            {
+              "id": "C",
+              "text": "Any young person attending a school"
+            },
+            {
+              "id": "D",
+              "text": "A person who tests the teacher's knowledge"
+            }
+          ]
+        },
+        "hi": {
+          "question": "‘शिष्य’ शब्द का क्या अर्थ है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "ऐसा विद्यार्थी जो सीखने के लिए शुल्क देता है"
+            },
+            {
+              "id": "B",
+              "text": "ऐसा शिष्य जो विनम्रता से गुरु के प्रति समर्पण करता है"
+            },
+            {
+              "id": "C",
+              "text": "विद्यालय जाने वाला कोई भी युवा व्यक्ति"
+            },
+            {
+              "id": "D",
+              "text": "वह व्यक्ति जो गुरु के ज्ञान की परीक्षा लेता है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L3-B-TF-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 22,
+        "question_id": "L3-B-TF-E-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L3",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: Arjuna became a śiṣya (disciple) of Krishna by surrendering his ego and asking for guidance.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: अर्जुन अपने अहंकार का समर्पण करके और मार्गदर्शन माँगकर कृष्ण के शिष्य बने।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L3-B-MCQ-S-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 23,
+        "question_id": "L3-B-MCQ-S-M-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L3",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The story of Nachiketa illustrates true discipleship. What made Nachiketa's surrender special?",
+          "options": [
+            {
+              "id": "A",
+              "text": "He was the most intelligent student in his school"
+            },
+            {
+              "id": "B",
+              "text": "He persisted with the right question even when Yama tried to distract him with wealth and pleasures"
+            },
+            {
+              "id": "C",
+              "text": "He had memorised all the Vedas before meeting Yama"
+            },
+            {
+              "id": "D",
+              "text": "He was the king's son and had great power"
+            }
+          ]
+        },
+        "hi": {
+          "question": "नचिकेता की कथा सच्चे शिष्यत्व को दर्शाती है। नचिकेता का समर्पण विशेष क्यों था?",
+          "options": [
+            {
+              "id": "A",
+              "text": "वे अपने विद्यालय के सबसे बुद्धिमान विद्यार्थी थे"
+            },
+            {
+              "id": "B",
+              "text": "यमराज ने धन और भोगों से उनका ध्यान भटकाने का प्रयास किया, फिर भी वे सही प्रश्न पर अडिग रहे"
+            },
+            {
+              "id": "C",
+              "text": "यमराज से मिलने से पहले उन्होंने सभी वेद कंठस्थ कर लिए थे"
+            },
+            {
+              "id": "D",
+              "text": "वे राजा के पुत्र थे और बहुत शक्तिशाली थे"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L3-SR-MCQ-M-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 25,
+        "question_id": "L3-SR-MCQ-M-M-001",
+        "group": "Senior"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ-M",
+      "responseMode": "multi_select",
+      "lesson": "L3",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Which of the following correctly describe the qualities of a true śiṣya? (Select ALL that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "Approaches the teacher with humility (pranipāta)"
+            },
+            {
+              "id": "B",
+              "text": "Asks sincere questions (paripraśna)"
+            },
+            {
+              "id": "C",
+              "text": "Challenges the teacher to prove his credentials first"
+            },
+            {
+              "id": "D",
+              "text": "Serves the teacher (sevā) without expecting reward"
+            }
+          ]
+        },
+        "hi": {
+          "question": "निम्नलिखित में से कौन-से कथन एक सच्चे शिष्य के गुणों का सही वर्णन करते हैं? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "विनम्रता (प्रणिपात) के साथ गुरु के पास जाता है"
+            },
+            {
+              "id": "B",
+              "text": "निष्ठापूर्वक प्रश्न (परिप्रश्न) करता है"
+            },
+            {
+              "id": "C",
+              "text": "पहले गुरु को अपनी योग्यता सिद्ध करने की चुनौती देता है"
+            },
+            {
+              "id": "D",
+              "text": "प्रतिफल की अपेक्षा किए बिना गुरु की सेवा करता है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L3-B-MCQ-S-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 26,
+        "question_id": "L3-B-MCQ-S-H-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L3",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "What does prapanna mean, and what is its significance in this lesson?",
+          "options": [
+            {
+              "id": "A",
+              "text": "A warrior who has surrendered his weapons on the battlefield"
+            },
+            {
+              "id": "B",
+              "text": "One who has fully surrendered to the Lord or teacher, seeking protection and guidance"
+            },
+            {
+              "id": "C",
+              "text": "A scholar who has completed all scriptural study"
+            },
+            {
+              "id": "D",
+              "text": "A devotee who performs only external rituals"
+            }
+          ]
+        },
+        "hi": {
+          "question": "‘प्रपन्न’ का क्या अर्थ है और इस पाठ में इसका क्या महत्त्व है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "ऐसा योद्धा जिसने युद्धभूमि में अपने हथियार डाल दिए हों"
+            },
+            {
+              "id": "B",
+              "text": "वह व्यक्ति जिसने संरक्षण और मार्गदर्शन पाने के लिए भगवान या गुरु के प्रति पूर्ण समर्पण कर दिया हो"
+            },
+            {
+              "id": "C",
+              "text": "ऐसा विद्वान जिसने सभी शास्त्रों का अध्ययन पूरा कर लिया हो"
+            },
+            {
+              "id": "D",
+              "text": "ऐसा भक्त जो केवल बाहरी अनुष्ठान करता हो"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L3-B-TF-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 27,
+        "question_id": "L3-B-TF-H-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L3",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: According to the lesson, the story of Abhay Charan and Srila Prabhupada shows that a disciple should blindly do whatever the teacher says without understanding the purpose.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: पाठ के अनुसार, अभय चरण और श्रील प्रभुपाद की कथा दर्शाती है कि शिष्य को उद्देश्य समझे बिना गुरु की हर बात आँख मूँदकर मान लेनी चाहिए।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L3-SR-Arrange-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 28,
+        "question_id": "L3-SR-Arrange-H-001",
+        "group": "Senior"
+      },
+      "type": "Arrange",
+      "sourceType": "Arrange",
+      "responseMode": "single_select",
+      "lesson": "L3",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Arrange the following stages of Arjuna becoming a disciple in the correct order:\n1. Arjuna requests Krishna to instruct him as his disciple\n2. Arjuna puts down his bow and sits in sorrow\n3. Arjuna describes his confusion about fighting relatives\n4. Krishna begins the teaching of the Gita",
+          "options": [
+            {
+              "id": "A",
+              "text": "2 → 3 → 1 → 4"
+            },
+            {
+              "id": "B",
+              "text": "1 → 2 → 3 → 4"
+            },
+            {
+              "id": "C",
+              "text": "3 → 1 → 4 → 2"
+            },
+            {
+              "id": "D",
+              "text": "2 → 1 → 3 → 4"
+            }
+          ]
+        },
+        "hi": {
+          "question": "अर्जुन के शिष्य बनने की निम्नलिखित अवस्थाओं को सही क्रम में लगाएँ:\n1. अर्जुन कृष्ण से अपने शिष्य के रूप में उपदेश देने का अनुरोध करते हैं\n2. अर्जुन अपना धनुष रखकर शोक में बैठ जाते हैं\n3. अर्जुन संबंधियों से युद्ध करने को लेकर अपना भ्रम बताते हैं\n4. कृष्ण गीता का उपदेश देना आरंभ करते हैं",
+          "options": [
+            {
+              "id": "A",
+              "text": "2 → 3 → 1 → 4"
+            },
+            {
+              "id": "B",
+              "text": "1 → 2 → 3 → 4"
+            },
+            {
+              "id": "C",
+              "text": "3 → 1 → 4 → 2"
+            },
+            {
+              "id": "D",
+              "text": "2 → 1 → 3 → 4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "LB-B-MCQ-S-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 29,
+        "question_id": "LB-B-MCQ-S-E-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "Bridge",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "What does svadharma mean?",
+          "options": [
+            {
+              "id": "A",
+              "text": "One's own prescribed duties according to one's nature and position"
+            },
+            {
+              "id": "B",
+              "text": "A personal promise made to God"
+            },
+            {
+              "id": "C",
+              "text": "The duty of all human beings which is exactly the same"
+            },
+            {
+              "id": "D",
+              "text": "A special religious ceremony"
+            }
+          ]
+        },
+        "hi": {
+          "question": "स्वधर्म का क्या अर्थ है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "अपने स्वभाव और स्थिति के अनुसार निर्धारित कर्तव्य"
+            },
+            {
+              "id": "B",
+              "text": "भगवान से किया गया एक व्यक्तिगत वचन"
+            },
+            {
+              "id": "C",
+              "text": "सभी मनुष्यों का ऐसा कर्तव्य जो बिल्कुल एक जैसा हो"
+            },
+            {
+              "id": "D",
+              "text": "एक विशेष धार्मिक अनुष्ठान"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "LB-B-TF-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 30,
+        "question_id": "LB-B-TF-E-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "Bridge",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: Knowledge that the ātmā is eternal means we can abandon our duties, since only the soul matters.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: आत्मा के नित्य होने का ज्ञान हमें अपने कर्तव्य छोड़ देने की अनुमति देता है, क्योंकि केवल आत्मा ही महत्त्वपूर्ण है।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "LB-SR-MCQ-S-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 31,
+        "question_id": "LB-SR-MCQ-S-H-001",
+        "group": "Senior"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "Bridge",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Krishna tells Arjuna that abandoning his duty as a warrior would bring him infamy worse than death. What principle does this illustrate about svadharma?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Svadharma is optional — we can choose any duty we prefer"
+            },
+            {
+              "id": "B",
+              "text": "Svadharma must be performed even when difficult; abandoning it causes internal and social harm"
+            },
+            {
+              "id": "C",
+              "text": "Svadharma only applies to religious rituals, not professional duties"
+            },
+            {
+              "id": "D",
+              "text": "Svadharma is about earning a livelihood, not about character"
+            }
+          ]
+        },
+        "hi": {
+          "question": "कृष्ण अर्जुन से कहते हैं कि योद्धा के रूप में अपना कर्तव्य त्यागने से उन्हें मृत्यु से भी बुरी अपकीर्ति मिलेगी। यह स्वधर्म के किस सिद्धांत को दर्शाता है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "स्वधर्म वैकल्पिक है — हम अपनी पसंद का कोई भी कर्तव्य चुन सकते हैं"
+            },
+            {
+              "id": "B",
+              "text": "कठिन होने पर भी स्वधर्म का पालन करना चाहिए; उसे छोड़ने से आंतरिक और सामाजिक हानि होती है"
+            },
+            {
+              "id": "C",
+              "text": "स्वधर्म केवल धार्मिक अनुष्ठानों पर लागू होता है, व्यावसायिक कर्तव्यों पर नहीं"
+            },
+            {
+              "id": "D",
+              "text": "स्वधर्म जीविका कमाने से संबंधित है, चरित्र से नहीं"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L4-B-MCQ-S-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 32,
+        "question_id": "L4-B-MCQ-S-E-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L4",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The Gita teaches that in spiritual practice, no effort is ever lost and there is no adverse reaction for incomplete effort. What is the Sanskrit word for adverse reaction or sin from NOT doing something?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Karma"
+            },
+            {
+              "id": "B",
+              "text": "Pratyavāya"
+            },
+            {
+              "id": "C",
+              "text": "Svadharma"
+            },
+            {
+              "id": "D",
+              "text": "Dharma"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता सिखाती है कि आध्यात्मिक साधना में कोई प्रयास कभी नष्ट नहीं होता और अधूरे प्रयास का कोई प्रतिकूल परिणाम नहीं होता। किसी कार्य को न करने से होने वाले प्रतिकूल परिणाम या पाप के लिए संस्कृत शब्द क्या है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "कर्म"
+            },
+            {
+              "id": "B",
+              "text": "प्रत्यवाय"
+            },
+            {
+              "id": "C",
+              "text": "स्वधर्म"
+            },
+            {
+              "id": "D",
+              "text": "धर्म"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L4-B-TF-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 33,
+        "question_id": "L4-B-TF-E-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L4",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: If you start a spiritual practice and cannot complete it, all your effort is wasted.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: यदि आप आध्यात्मिक साधना आरंभ करके उसे पूरा नहीं कर पाते, तो आपका सारा प्रयास व्यर्थ हो जाता है।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L4-B-MCQ-S-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 35,
+        "question_id": "L4-B-MCQ-S-M-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L4",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The phrase 'sv-alpam api' means 'even a little.' How does this apply to spiritual practice?",
+          "options": [
+            {
+              "id": "A",
+              "text": "One should do only a little practice since more is dangerous"
+            },
+            {
+              "id": "B",
+              "text": "Even a small amount of genuine spiritual practice carries a great protective power across lifetimes"
+            },
+            {
+              "id": "C",
+              "text": "It is better to do many small practices than one consistent practice"
+            },
+            {
+              "id": "D",
+              "text": "Only great saints benefit from spiritual practice"
+            }
+          ]
+        },
+        "hi": {
+          "question": "‘स्वल्पमपि’ का अर्थ है ‘थोड़ा-सा भी’। यह आध्यात्मिक साधना पर कैसे लागू होता है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "केवल थोड़ी साधना करनी चाहिए, क्योंकि अधिक साधना खतरनाक है"
+            },
+            {
+              "id": "B",
+              "text": "थोड़ी-सी भी सच्ची आध्यात्मिक साधना जन्म-जन्मांतर तक बड़ी रक्षा-शक्ति रखती है"
+            },
+            {
+              "id": "C",
+              "text": "एक नियमित साधना करने से बेहतर है अनेक छोटी-छोटी साधनाएँ करना"
+            },
+            {
+              "id": "D",
+              "text": "केवल महान संतों को ही आध्यात्मिक साधना से लाभ होता है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L4-SR-MCQ-M-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 36,
+        "question_id": "L4-SR-MCQ-M-H-001",
+        "group": "Senior"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ-M",
+      "responseMode": "multi_select",
+      "lesson": "L4",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The story of Srila Prabhupada distributing Back to Godhead magazines illustrates which principles? (Select ALL that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "Persistence in spiritual service despite obstacles"
+            },
+            {
+              "id": "B",
+              "text": "Using every available resource in service of the mission"
+            },
+            {
+              "id": "C",
+              "text": "Giving up when circumstances are unfavorable"
+            },
+            {
+              "id": "D",
+              "text": "That even a small beginning can lead to global impact"
+            }
+          ]
+        },
+        "hi": {
+          "question": "श्रील प्रभुपाद द्वारा ‘बैक टू गॉडहेड’ पत्रिकाएँ वितरित करने की कथा किन सिद्धांतों को दर्शाती है? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "बाधाओं के बावजूद आध्यात्मिक सेवा में दृढ़ बने रहना"
+            },
+            {
+              "id": "B",
+              "text": "उद्देश्य की सेवा में हर उपलब्ध संसाधन का उपयोग करना"
+            },
+            {
+              "id": "C",
+              "text": "परिस्थितियाँ प्रतिकूल होने पर हार मान लेना"
+            },
+            {
+              "id": "D",
+              "text": "एक छोटी शुरुआत भी विश्वव्यापी प्रभाव उत्पन्न कर सकती है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L4-B-TF-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 37,
+        "question_id": "L4-B-TF-M-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L4",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: The Gita promises material success (wealth, fame) to those who practice spirituality sincerely.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: गीता निष्ठापूर्वक आध्यात्मिक साधना करने वालों को भौतिक सफलता (धन, प्रसिद्धि) का वचन देती है।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L5-B-MCQ-S-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 38,
+        "question_id": "L5-B-MCQ-S-E-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L5",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "What is the meaning of vyavasāyātmikā buddhi?",
+          "options": [
+            {
+              "id": "A",
+              "text": "An intelligence that argues and debates everything"
+            },
+            {
+              "id": "B",
+              "text": "A resolute, one-pointed intelligence focused on a single goal"
+            },
+            {
+              "id": "C",
+              "text": "An intelligence that considers many options before deciding"
+            },
+            {
+              "id": "D",
+              "text": "A sharp memory that retains all information"
+            }
+          ]
+        },
+        "hi": {
+          "question": "व्यवसायात्मिका बुद्धि का क्या अर्थ है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "ऐसी बुद्धि जो हर बात पर तर्क और वाद-विवाद करती है"
+            },
+            {
+              "id": "B",
+              "text": "एक लक्ष्य पर केंद्रित दृढ़ और एकाग्र बुद्धि"
+            },
+            {
+              "id": "C",
+              "text": "ऐसी बुद्धि जो निर्णय लेने से पहले अनेक विकल्पों पर विचार करती है"
+            },
+            {
+              "id": "D",
+              "text": "ऐसी तीव्र स्मरणशक्ति जो सारी जानकारी याद रखती है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L5-B-TF-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 39,
+        "question_id": "L5-B-TF-E-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L5",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: Having many desires and goals at once (bahu-śākhā) is praised in the Gita as the mark of an intelligent person.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: गीता में एक साथ अनेक इच्छाएँ और लक्ष्य रखना (बहुशाखा) बुद्धिमान व्यक्ति का लक्षण बताकर सराहा गया है।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L5-SR-MCQ-S-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 41,
+        "question_id": "L5-SR-MCQ-S-M-001",
+        "group": "Senior"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L5",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The Gita describes people with bahu-śākhā buddhi as spending all their energy on rituals for specific rewards. What is the deeper problem the Gita points out?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Rituals are forbidden in the Gita"
+            },
+            {
+              "id": "B",
+              "text": "Their intelligence is captured by the idea that rituals and wealth are the highest goal, leaving no room for liberation"
+            },
+            {
+              "id": "C",
+              "text": "They are physically weak and cannot fight"
+            },
+            {
+              "id": "D",
+              "text": "They are too poor to perform rituals"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता के अनुसार बहुशाखा बुद्धि वाले लोग विशेष फल प्राप्त करने के लिए अनुष्ठानों में अपनी सारी ऊर्जा लगा देते हैं। गीता उनकी कौन-सी गहरी समस्या बताती है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "गीता में अनुष्ठानों पर प्रतिबंध है"
+            },
+            {
+              "id": "B",
+              "text": "उनकी बुद्धि इस धारणा में बँध जाती है कि अनुष्ठान और धन ही सर्वोच्च लक्ष्य हैं, जिससे मुक्ति के लिए कोई स्थान नहीं बचता"
+            },
+            {
+              "id": "C",
+              "text": "वे शारीरिक रूप से कमजोर हैं और युद्ध नहीं कर सकते"
+            },
+            {
+              "id": "D",
+              "text": "वे इतने गरीब हैं कि अनुष्ठान नहीं कर सकते"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L5-B-Match-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 42,
+        "question_id": "L5-B-Match-M-001",
+        "group": "Both"
+      },
+      "type": "Match",
+      "sourceType": "Match",
+      "responseMode": "single_select",
+      "lesson": "L5",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Match the concept (column A) with its description (column B):\n1. Vyavasāyātmikā buddhi   2. Bahu-śākhā   3. Magnifying glass analogy   4. Sv-alpam api",
+          "options": [
+            {
+              "id": "A",
+              "text": "1-Single-pointed resolve, 2-Many-branched mind, 3-Focus multiplies power, 4-Even a little protects"
+            },
+            {
+              "id": "B",
+              "text": "1-Many options, 2-Clear focus, 3-Large effort needed, 4-Half-measures work"
+            },
+            {
+              "id": "C",
+              "text": "1-Focus multiplies power, 2-Single-pointed, 3-Even a little, 4-Many-branched"
+            },
+            {
+              "id": "D",
+              "text": "1-Even a little, 2-Single-pointed, 3-Many-branched, 4-Focus"
+            }
+          ]
+        },
+        "hi": {
+          "question": "अवधारणा (स्तंभ A) का उसके वर्णन (स्तंभ B) से मिलान करें:\n1. व्यवसायात्मिका बुद्धि   2. बहुशाखा   3. आवर्धक काँच का उदाहरण   4. स्वल्पमपि",
+          "options": [
+            {
+              "id": "A",
+              "text": "1-एक लक्ष्य पर दृढ़ संकल्प, 2-अनेक दिशाओं में बँटा मन, 3-एकाग्रता से शक्ति कई गुना बढ़ती है, 4-थोड़ा-सा भी रक्षा करता है"
+            },
+            {
+              "id": "B",
+              "text": "1-अनेक विकल्प, 2-स्पष्ट एकाग्रता, 3-बड़े प्रयास की आवश्यकता, 4-अधूरे उपाय काम करते हैं"
+            },
+            {
+              "id": "C",
+              "text": "1-एकाग्रता से शक्ति कई गुना बढ़ती है, 2-एकाग्रता, 3-थोड़ा-सा भी, 4-अनेक शाखाओं वाला"
+            },
+            {
+              "id": "D",
+              "text": "1-थोड़ा-सा भी, 2-एकाग्रता, 3-अनेक शाखाओं वाला, 4-ध्यान केंद्रित करना"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L5-SR-MCQ-M-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 43,
+        "question_id": "L5-SR-MCQ-M-H-001",
+        "group": "Senior"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ-M",
+      "responseMode": "multi_select",
+      "lesson": "L5",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Which of the following are characteristics of bahu-śākhā buddhi (many-branched intelligence)? (Select ALL that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "Endless desires with no single resolved goal"
+            },
+            {
+              "id": "B",
+              "text": "Mind that jumps from one plan to another"
+            },
+            {
+              "id": "C",
+              "text": "Firm commitment to one spiritual practice"
+            },
+            {
+              "id": "D",
+              "text": "Actions driven by desire for specific material results"
+            }
+          ]
+        },
+        "hi": {
+          "question": "निम्नलिखित में से कौन-से बहुशाखा बुद्धि (अनेक दिशाओं में बँटी बुद्धि) के लक्षण हैं? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "एक निश्चित लक्ष्य के बिना अनगिनत इच्छाएँ"
+            },
+            {
+              "id": "B",
+              "text": "एक योजना से दूसरी योजना पर छलाँग लगाता मन"
+            },
+            {
+              "id": "C",
+              "text": "एक आध्यात्मिक साधना के प्रति दृढ़ प्रतिबद्धता"
+            },
+            {
+              "id": "D",
+              "text": "विशेष भौतिक परिणाम पाने की इच्छा से प्रेरित कर्म"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L6-B-MCQ-S-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 44,
+        "question_id": "L6-B-MCQ-S-E-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L6",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "What does niṣkāma karma mean?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Actions performed with a desire for personal reward"
+            },
+            {
+              "id": "B",
+              "text": "Actions performed as duty without craving for the results"
+            },
+            {
+              "id": "C",
+              "text": "Actions that are forbidden by scripture"
+            },
+            {
+              "id": "D",
+              "text": "Actions that are very difficult to perform"
+            }
+          ]
+        },
+        "hi": {
+          "question": "निष्काम कर्म का क्या अर्थ है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "व्यक्तिगत पुरस्कार की इच्छा से किए गए कर्म"
+            },
+            {
+              "id": "B",
+              "text": "फल की लालसा के बिना कर्तव्य के रूप में किए गए कर्म"
+            },
+            {
+              "id": "C",
+              "text": "शास्त्रों द्वारा निषिद्ध कर्म"
+            },
+            {
+              "id": "D",
+              "text": "ऐसे कर्म जिन्हें करना बहुत कठिन हो"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L6-B-TF-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 45,
+        "question_id": "L6-B-TF-E-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L6",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: The Gita says we have the right to the results of our actions, so we should always work with an eye on what we will gain.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: गीता कहती है कि हमें अपने कर्मों के फल पर अधिकार है, इसलिए हमें हमेशा इस पर ध्यान देकर काम करना चाहिए कि हमें क्या मिलेगा।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L6-B-MCQ-S-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 46,
+        "question_id": "L6-B-MCQ-S-M-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L6",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "What is 'samatvam' in the context of yoga?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Physical balance in difficult yoga postures"
+            },
+            {
+              "id": "B",
+              "text": "Equanimity of mind — remaining steady in both success and failure"
+            },
+            {
+              "id": "C",
+              "text": "Being equal to all people regardless of their status"
+            },
+            {
+              "id": "D",
+              "text": "Sharing one's wealth equally with others"
+            }
+          ]
+        },
+        "hi": {
+          "question": "योग के संदर्भ में ‘समत्व’ क्या है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "कठिन योगासनों में शारीरिक संतुलन"
+            },
+            {
+              "id": "B",
+              "text": "मन की समता — सफलता और असफलता दोनों में स्थिर रहना"
+            },
+            {
+              "id": "C",
+              "text": "सभी लोगों की स्थिति की परवाह किए बिना उनके समान होना"
+            },
+            {
+              "id": "D",
+              "text": "अपना धन दूसरों में समान रूप से बाँटना"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L6-B-MCQ-S-M-002",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 47,
+        "question_id": "L6-B-MCQ-S-M-002",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L6",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The Gita says one who has adhikāra (right) only in action, not in results. What is the practical effect of this teaching?",
+          "options": [
+            {
+              "id": "A",
+              "text": "We should not work hard since results are not in our control"
+            },
+            {
+              "id": "B",
+              "text": "We should perform our best effort as an offering, freeing ourselves from anxiety about outcomes"
+            },
+            {
+              "id": "C",
+              "text": "We should let others do the work and enjoy the results"
+            },
+            {
+              "id": "D",
+              "text": "Only results matter; the method is unimportant"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता कहती है कि व्यक्ति का अधिकार केवल कर्म पर है, फल पर नहीं। इस शिक्षा का व्यावहारिक प्रभाव क्या है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "हमें कठिन परिश्रम नहीं करना चाहिए, क्योंकि परिणाम हमारे नियंत्रण में नहीं हैं"
+            },
+            {
+              "id": "B",
+              "text": "हमें अपना सर्वोत्तम प्रयास अर्पण के भाव से करना चाहिए और परिणामों की चिंता से मुक्त होना चाहिए"
+            },
+            {
+              "id": "C",
+              "text": "हमें दूसरों से काम करवाकर उसके फल का आनंद लेना चाहिए"
+            },
+            {
+              "id": "D",
+              "text": "केवल परिणाम महत्त्वपूर्ण हैं; तरीका महत्त्वहीन है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L6-SR-MCQ-S-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 48,
+        "question_id": "L6-SR-MCQ-S-H-001",
+        "group": "Senior"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L6",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The Gita calls niṣkāma karma 'yoga-kauśalam' — skill in action. What does this phrase mean?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Physical dexterity in performing complex rituals"
+            },
+            {
+              "id": "B",
+              "text": "The art of performing action in such a way that it frees the mind from bondage rather than binding it"
+            },
+            {
+              "id": "C",
+              "text": "Expertise in multiple professional skills"
+            },
+            {
+              "id": "D",
+              "text": "The ability to multitask efficiently"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता निष्काम कर्म को ‘योग-कौशलम्’ — कर्म में कुशलता — कहती है। इस पद का क्या अर्थ है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "जटिल अनुष्ठान करने में शारीरिक निपुणता"
+            },
+            {
+              "id": "B",
+              "text": "इस प्रकार कर्म करने की कला कि वह मन को बाँधने के बजाय बंधन से मुक्त करे"
+            },
+            {
+              "id": "C",
+              "text": "अनेक व्यावसायिक कौशलों में विशेषज्ञता"
+            },
+            {
+              "id": "D",
+              "text": "एक साथ कई काम कुशलतापूर्वक करने की क्षमता"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L6-B-TF-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 50,
+        "question_id": "L6-B-TF-M-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L6",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: Samatvam (equanimity) means we should not care about anything and become emotionally numb.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: समत्व (समभाव) का अर्थ है कि हमें किसी बात की परवाह नहीं करनी चाहिए और भावनात्मक रूप से सुन्न हो जाना चाहिए।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L6-B-Arrange-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 51,
+        "question_id": "L6-B-Arrange-H-001",
+        "group": "Both"
+      },
+      "type": "Arrange",
+      "sourceType": "Arrange",
+      "responseMode": "single_select",
+      "lesson": "L6",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Arrange the correct sequence of karma yoga practice described in the lesson:\n1. Offer the results to Krishna without attachment\n2. Perform the action with full effort and skill\n3. Understand that you have the right only to action, not to results\n4. Remain equanimous (sama) whether the result is good or bad",
+          "options": [
+            {
+              "id": "A",
+              "text": "3 → 2 → 1 → 4"
+            },
+            {
+              "id": "B",
+              "text": "2 → 3 → 4 → 1"
+            },
+            {
+              "id": "C",
+              "text": "1 → 2 → 3 → 4"
+            },
+            {
+              "id": "D",
+              "text": "4 → 1 → 2 → 3"
+            }
+          ]
+        },
+        "hi": {
+          "question": "पाठ में बताए गए कर्मयोग के अभ्यास को सही क्रम में लगाएँ:\n1. आसक्ति के बिना फल कृष्ण को अर्पित करें\n2. पूरी लगन और कुशलता से कर्म करें\n3. समझें कि आपका अधिकार केवल कर्म पर है, फल पर नहीं\n4. परिणाम अच्छा हो या बुरा, समभाव बनाए रखें",
+          "options": [
+            {
+              "id": "A",
+              "text": "3 → 2 → 1 → 4"
+            },
+            {
+              "id": "B",
+              "text": "2 → 3 → 4 → 1"
+            },
+            {
+              "id": "C",
+              "text": "1 → 2 → 3 → 4"
+            },
+            {
+              "id": "D",
+              "text": "4 → 1 → 2 → 3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L7-B-MCQ-S-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 52,
+        "question_id": "L7-B-MCQ-S-E-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L7",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The Gita uses the tortoise analogy to explain sense control. What does the tortoise teach us?",
+          "options": [
+            {
+              "id": "A",
+              "text": "We should be slow and steady in all our work"
+            },
+            {
+              "id": "B",
+              "text": "Just as a tortoise withdraws its limbs into its shell, a wise person can withdraw the senses from sense objects"
+            },
+            {
+              "id": "C",
+              "text": "We should hide from our enemies like a tortoise"
+            },
+            {
+              "id": "D",
+              "text": "Hard work always protects us like a tortoise shell"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता इंद्रिय-संयम समझाने के लिए कछुए का उदाहरण देती है। कछुआ हमें क्या सिखाता है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "हमें अपने सभी काम धीरे और निरंतर करने चाहिए"
+            },
+            {
+              "id": "B",
+              "text": "जैसे कछुआ अपने अंगों को कवच में समेट लेता है, वैसे ही विवेकी व्यक्ति इंद्रियों को उनके विषयों से हटा सकता है"
+            },
+            {
+              "id": "C",
+              "text": "हमें कछुए की तरह अपने शत्रुओं से छिप जाना चाहिए"
+            },
+            {
+              "id": "D",
+              "text": "कछुए के कवच की तरह कठिन परिश्रम हमेशा हमारी रक्षा करता है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L7-B-TF-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 53,
+        "question_id": "L7-B-TF-E-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L7",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: The Gita says we must permanently avoid all sense objects in order to achieve self-control.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: गीता कहती है कि आत्म-संयम प्राप्त करने के लिए हमें सभी इंद्रिय-विषयों से हमेशा के लिए दूर रहना चाहिए।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L7-B-MCQ-S-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 54,
+        "question_id": "L7-B-MCQ-S-M-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L7",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "What is the meaning of mat-paraḥ in the context of sense control?",
+          "options": [
+            {
+              "id": "A",
+              "text": "One who is attached to material pleasures"
+            },
+            {
+              "id": "B",
+              "text": "One who is fully devoted to and dependent on Krishna — 'with Me as the supreme goal'"
+            },
+            {
+              "id": "C",
+              "text": "One who is superior to all others"
+            },
+            {
+              "id": "D",
+              "text": "One who has renounced family life"
+            }
+          ]
+        },
+        "hi": {
+          "question": "इंद्रिय-संयम के संदर्भ में ‘मत्परः’ का क्या अर्थ है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "वह व्यक्ति जो भौतिक सुखों के प्रति आसक्त है"
+            },
+            {
+              "id": "B",
+              "text": "वह व्यक्ति जो पूरी तरह कृष्ण के प्रति समर्पित और उन पर आश्रित है — ‘मुझे ही सर्वोच्च लक्ष्य मानकर’"
+            },
+            {
+              "id": "C",
+              "text": "वह व्यक्ति जो सबसे श्रेष्ठ है"
+            },
+            {
+              "id": "D",
+              "text": "वह व्यक्ति जिसने पारिवारिक जीवन त्याग दिया है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L7-SR-MCQ-M-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 56,
+        "question_id": "L7-SR-MCQ-M-H-001",
+        "group": "Senior"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ-M",
+      "responseMode": "multi_select",
+      "lesson": "L7",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The Gita says the senses are more powerful than the objects, and the mind is more powerful than the senses. Which of the following follow from this teaching? (Select ALL that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "Controlling the mind is ultimately more important than avoiding sense objects"
+            },
+            {
+              "id": "B",
+              "text": "One who controls the mind automatically gains sense control"
+            },
+            {
+              "id": "C",
+              "text": "Physical avoidance of objects alone is sufficient for liberation"
+            },
+            {
+              "id": "D",
+              "text": "The intellect (buddhi) must guide the mind to overcome sense pull"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता कहती है कि इंद्रियाँ विषयों से अधिक शक्तिशाली हैं और मन इंद्रियों से अधिक शक्तिशाली है। इस शिक्षा से निम्नलिखित में से कौन-से निष्कर्ष निकलते हैं? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "अंततः इंद्रिय-विषयों से बचने की तुलना में मन को नियंत्रित करना अधिक महत्त्वपूर्ण है"
+            },
+            {
+              "id": "B",
+              "text": "मन को नियंत्रित करने वाला व्यक्ति स्वतः इंद्रिय-संयम प्राप्त कर लेता है"
+            },
+            {
+              "id": "C",
+              "text": "मुक्ति के लिए केवल विषयों से शारीरिक दूरी बनाना पर्याप्त है"
+            },
+            {
+              "id": "D",
+              "text": "इंद्रियों के आकर्षण पर विजय पाने के लिए बुद्धि को मन का मार्गदर्शन करना चाहिए"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L7-B-TF-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 57,
+        "question_id": "L7-B-TF-H-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L7",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: According to the Gita, a person who forcibly restrains the senses but whose mind still dwells on sense objects is practicing real sense control.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: गीता के अनुसार, जो व्यक्ति बलपूर्वक इंद्रियों को रोकता है, लेकिन जिसका मन अब भी इंद्रिय-विषयों का चिंतन करता है, वह वास्तविक इंद्रिय-संयम का अभ्यास कर रहा है।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L7-B-Match-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 58,
+        "question_id": "L7-B-Match-H-001",
+        "group": "Both"
+      },
+      "type": "Match",
+      "sourceType": "Match",
+      "responseMode": "single_select",
+      "lesson": "L7",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Match each analogy/term (column A) with what it represents (column B):\n1. Tortoise withdrawing limbs   2. Mat-paraḥ   3. King Bharata and deer   4. Indriya",
+          "options": [
+            {
+              "id": "A",
+              "text": "1-Withdrawing senses from objects, 2-Fully devoted to Krishna, 3-Danger of small attachments, 4-The senses/sense organs"
+            },
+            {
+              "id": "B",
+              "text": "1-Physical strength, 2-Renouncing family, 3-Love of nature, 4-The mind"
+            },
+            {
+              "id": "C",
+              "text": "1-Devotion to God, 2-Sense withdrawal, 3-Strength of warrior, 4-The intellect"
+            },
+            {
+              "id": "D",
+              "text": "1-Hiding from enemies, 2-King's duty, 3-Animal rights, 4-The body"
+            }
+          ]
+        },
+        "hi": {
+          "question": "प्रत्येक उदाहरण या पद (स्तंभ A) का उसके अर्थ (स्तंभ B) से मिलान करें:\n1. कछुए का अपने अंग समेटना   2. मत्परः   3. राजा भरत और हिरण   4. इंद्रिय",
+          "options": [
+            {
+              "id": "A",
+              "text": "1-इंद्रियों को विषयों से हटाना, 2-कृष्ण के प्रति पूर्ण समर्पण, 3-छोटी आसक्तियों का खतरा, 4-इंद्रियाँ/ज्ञानेंद्रियाँ"
+            },
+            {
+              "id": "B",
+              "text": "1-शारीरिक शक्ति, 2-परिवार का त्याग, 3-प्रकृति से प्रेम, 4-मन"
+            },
+            {
+              "id": "C",
+              "text": "1-भगवान की भक्ति, 2-इंद्रियों को समेटना, 3-योद्धा की शक्ति, 4-बुद्धि"
+            },
+            {
+              "id": "D",
+              "text": "1-शत्रुओं से छिपना, 2-राजा का कर्तव्य, 3-पशुओं के अधिकार, 4-शरीर"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L8-B-MCQ-S-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 59,
+        "question_id": "L8-B-MCQ-S-E-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L8",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "What is the 'first domino' in the chain of spiritual downfall described in the Gita?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Anger (krodha)"
+            },
+            {
+              "id": "B",
+              "text": "Thinking repeatedly about sense objects (dhyāyataḥ viṣayān)"
+            },
+            {
+              "id": "C",
+              "text": "Loss of memory (smṛti-vibhrama)"
+            },
+            {
+              "id": "D",
+              "text": "Confusion of intellect (sammoha)"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता में वर्णित आध्यात्मिक पतन की शृंखला की पहली कड़ी क्या है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "क्रोध"
+            },
+            {
+              "id": "B",
+              "text": "इंद्रिय-विषयों का बार-बार चिंतन करना (ध्यायतः विषयान्)"
+            },
+            {
+              "id": "C",
+              "text": "स्मृति का भ्रमित होना (स्मृति-विभ्रम)"
+            },
+            {
+              "id": "D",
+              "text": "बुद्धि का भ्रमित होना (सम्मोह)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L8-B-TF-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 60,
+        "question_id": "L8-B-TF-E-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L8",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: The chain of downfall described in the Gita begins with an external event — something bad happening to us.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: गीता में वर्णित पतन की शृंखला किसी बाहरी घटना — हमारे साथ कुछ बुरा होने — से शुरू होती है।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L8-B-Arrange-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 61,
+        "question_id": "L8-B-Arrange-M-001",
+        "group": "Both"
+      },
+      "type": "Arrange",
+      "sourceType": "Arrange",
+      "responseMode": "single_select",
+      "lesson": "L8",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Arrange the eight steps of the chain of downfall in the CORRECT order:\n1. Krodha (anger)   2. Saṅga (attachment)   3. Smṛti-vibhrama (memory confusion)   4. Kāma (desire)   5. Dhyāyataḥ viṣayān (thinking of objects)   6. Sammoha (delusion)   7. Buddhi-nāśa (destruction of intelligence)   8. Praṇaśyati (complete ruin)",
+          "options": [
+            {
+              "id": "A",
+              "text": "5 → 2 → 4 → 1 → 6 → 3 → 7 → 8"
+            },
+            {
+              "id": "B",
+              "text": "1 → 2 → 3 → 4 → 5 → 6 → 7 → 8"
+            },
+            {
+              "id": "C",
+              "text": "5 → 4 → 2 → 1 → 6 → 3 → 7 → 8"
+            },
+            {
+              "id": "D",
+              "text": "2 → 5 → 4 → 1 → 7 → 6 → 3 → 8"
+            }
+          ]
+        },
+        "hi": {
+          "question": "पतन की शृंखला के आठ चरणों को सही क्रम में लगाएँ:\n1. क्रोध   2. सङ्ग (आसक्ति)   3. स्मृति-विभ्रम (स्मृति का भ्रमित होना)   4. काम (इच्छा)   5. ध्यायतः विषयान् (विषयों का चिंतन)   6. सम्मोह (भ्रम)   7. बुद्धिनाश (विवेक का नाश)   8. प्रणश्यति (पूर्ण विनाश)",
+          "options": [
+            {
+              "id": "A",
+              "text": "5 → 2 → 4 → 1 → 6 → 3 → 7 → 8"
+            },
+            {
+              "id": "B",
+              "text": "1 → 2 → 3 → 4 → 5 → 6 → 7 → 8"
+            },
+            {
+              "id": "C",
+              "text": "5 → 4 → 2 → 1 → 6 → 3 → 7 → 8"
+            },
+            {
+              "id": "D",
+              "text": "2 → 5 → 4 → 1 → 7 → 6 → 3 → 8"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L8-B-MCQ-S-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 62,
+        "question_id": "L8-B-MCQ-S-M-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L8",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "In the chain of downfall, what happens between kāma (desire) and sammoha (delusion)?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Memory (smṛti) is restored"
+            },
+            {
+              "id": "B",
+              "text": "Krodha (anger) arises when desire is frustrated"
+            },
+            {
+              "id": "C",
+              "text": "Buddhi (intelligence) becomes stronger"
+            },
+            {
+              "id": "D",
+              "text": "One takes shelter of a teacher"
+            }
+          ]
+        },
+        "hi": {
+          "question": "पतन की शृंखला में काम (इच्छा) और सम्मोह (भ्रम) के बीच क्या होता है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "स्मृति पुनः प्राप्त हो जाती है"
+            },
+            {
+              "id": "B",
+              "text": "इच्छा पूरी न होने पर क्रोध उत्पन्न होता है"
+            },
+            {
+              "id": "C",
+              "text": "बुद्धि अधिक शक्तिशाली हो जाती है"
+            },
+            {
+              "id": "D",
+              "text": "व्यक्ति गुरु की शरण लेता है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L8-SR-MCQ-M-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 64,
+        "question_id": "L8-SR-MCQ-M-H-001",
+        "group": "Senior"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ-M",
+      "responseMode": "multi_select",
+      "lesson": "L8",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Which of the following correctly explain why smṛti-vibhrama (memory confusion) is so dangerous in the chain of downfall? (Select ALL that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "When memory of one's values and teachings is lost, the intellect loses its guide"
+            },
+            {
+              "id": "B",
+              "text": "Without memory of the goal, all previous spiritual practice becomes ineffective in that moment"
+            },
+            {
+              "id": "C",
+              "text": "Memory confusion means forgetting people's names, which is a minor problem"
+            },
+            {
+              "id": "D",
+              "text": "The loss of values-memory directly causes buddhi-nāśa (destruction of discernment)"
+            }
+          ]
+        },
+        "hi": {
+          "question": "निम्नलिखित में से कौन-से कथन सही ढंग से समझाते हैं कि पतन की शृंखला में स्मृति-विभ्रम इतना खतरनाक क्यों है? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "अपने मूल्यों और शिक्षाओं की स्मृति खो जाने पर बुद्धि अपना मार्गदर्शक खो देती है"
+            },
+            {
+              "id": "B",
+              "text": "लक्ष्य की स्मृति के बिना पहले की सारी आध्यात्मिक साधना उस क्षण निष्प्रभावी हो जाती है"
+            },
+            {
+              "id": "C",
+              "text": "स्मृति-विभ्रम का अर्थ लोगों के नाम भूलना है, जो एक छोटी समस्या है"
+            },
+            {
+              "id": "D",
+              "text": "मूल्यों की स्मृति खोने से सीधे बुद्धिनाश (विवेक का नाश) होता है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L8-B-Match-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 65,
+        "question_id": "L8-B-Match-M-001",
+        "group": "Both"
+      },
+      "type": "Match",
+      "sourceType": "Match",
+      "responseMode": "single_select",
+      "lesson": "L8",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Match each Sanskrit term in the chain of downfall (column A) to its English meaning (column B):\n1. Saṅga   2. Krodha   3. Sammoha   4. Buddhi-nāśa",
+          "options": [
+            {
+              "id": "A",
+              "text": "1-Attachment, 2-Anger, 3-Delusion, 4-Destruction of intelligence"
+            },
+            {
+              "id": "B",
+              "text": "1-Desire, 2-Attachment, 3-Anger, 4-Delusion"
+            },
+            {
+              "id": "C",
+              "text": "1-Delusion, 2-Desire, 3-Anger, 4-Memory confusion"
+            },
+            {
+              "id": "D",
+              "text": "1-Anger, 2-Delusion, 3-Attachment, 4-Ruin"
+            }
+          ]
+        },
+        "hi": {
+          "question": "पतन की शृंखला के प्रत्येक संस्कृत पद (स्तंभ A) का उसके अर्थ (स्तंभ B) से मिलान करें:\n1. सङ्ग   2. क्रोध   3. सम्मोह   4. बुद्धिनाश",
+          "options": [
+            {
+              "id": "A",
+              "text": "1-आसक्ति, 2-क्रोध, 3-भ्रम, 4-बुद्धि का नाश"
+            },
+            {
+              "id": "B",
+              "text": "1-इच्छा, 2-आसक्ति, 3-क्रोध, 4-भ्रम"
+            },
+            {
+              "id": "C",
+              "text": "1-भ्रम, 2-इच्छा, 3-क्रोध, 4-स्मृति का भ्रमित होना"
+            },
+            {
+              "id": "D",
+              "text": "1-क्रोध, 2-भ्रम, 3-आसक्ति, 4-विनाश"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L8-B-TF-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 66,
+        "question_id": "L8-B-TF-H-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L8",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: According to the chain of downfall, anger (krodha) can arise even from unfulfilled good desires, not only from selfish ones.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: पतन की शृंखला के अनुसार, क्रोध केवल स्वार्थपूर्ण इच्छाओं से ही नहीं, बल्कि पूरी न हुई अच्छी इच्छाओं से भी उत्पन्न हो सकता है।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L9-B-MCQ-S-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 67,
+        "question_id": "L9-B-MCQ-S-E-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L9",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "What does sthita-prajña mean?",
+          "options": [
+            {
+              "id": "A",
+              "text": "One who is physically strong and undefeatable"
+            },
+            {
+              "id": "B",
+              "text": "One whose wisdom is steady — undisturbed by sorrow, free from craving for pleasure"
+            },
+            {
+              "id": "C",
+              "text": "One who has memorised all the scriptures"
+            },
+            {
+              "id": "D",
+              "text": "One who performs all Vedic rituals correctly"
+            }
+          ]
+        },
+        "hi": {
+          "question": "स्थितप्रज्ञ का क्या अर्थ है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "वह व्यक्ति जो शारीरिक रूप से शक्तिशाली और अजेय है"
+            },
+            {
+              "id": "B",
+              "text": "वह व्यक्ति जिसकी बुद्धि स्थिर है — जो दुःख से विचलित नहीं होता और सुख की लालसा से मुक्त है"
+            },
+            {
+              "id": "C",
+              "text": "वह व्यक्ति जिसने सभी शास्त्र कंठस्थ कर लिए हैं"
+            },
+            {
+              "id": "D",
+              "text": "वह व्यक्ति जो सभी वैदिक अनुष्ठान सही ढंग से करता है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L9-B-TF-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 68,
+        "question_id": "L9-B-TF-E-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L9",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: A sthita-prajña (person of steady wisdom) has no emotions — they feel nothing at all.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: स्थितप्रज्ञ (स्थिर बुद्धि वाला व्यक्ति) में कोई भावनाएँ नहीं होतीं — वह कुछ भी महसूस नहीं करता।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L9-B-MCQ-S-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 69,
+        "question_id": "L9-B-MCQ-S-M-001",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L9",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The ocean analogy describes the sthita-prajña. What does the ocean represent?",
+          "options": [
+            {
+              "id": "A",
+              "text": "One who, like an ocean, overwhelms others with their knowledge"
+            },
+            {
+              "id": "B",
+              "text": "The mind of the wise person — rivers (sense objects) flow in but do not disturb it; it remains full and undisturbed"
+            },
+            {
+              "id": "C",
+              "text": "The vast scriptures that the wise person has studied"
+            },
+            {
+              "id": "D",
+              "text": "The world's sorrows that keep increasing like waves"
+            }
+          ]
+        },
+        "hi": {
+          "question": "समुद्र का उदाहरण स्थितप्रज्ञ का वर्णन करता है। समुद्र किसका प्रतीक है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "ऐसा व्यक्ति जो समुद्र की तरह अपने ज्ञान से दूसरों पर हावी हो जाता है"
+            },
+            {
+              "id": "B",
+              "text": "ज्ञानी व्यक्ति का मन — नदियाँ (इंद्रिय-विषय) उसमें प्रवेश करती हैं, पर उसे विचलित नहीं करतीं; वह पूर्ण और शांत रहता है"
+            },
+            {
+              "id": "C",
+              "text": "वे विशाल शास्त्र जिनका ज्ञानी व्यक्ति ने अध्ययन किया है"
+            },
+            {
+              "id": "D",
+              "text": "संसार के दुःख, जो लहरों की तरह बढ़ते रहते हैं"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L9-B-MCQ-S-M-002",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 70,
+        "question_id": "L9-B-MCQ-S-M-002",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L9",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "What is prasāda in the context of Lesson 9?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Food offerings made in a temple"
+            },
+            {
+              "id": "B",
+              "text": "The clarity and peace of mind that comes when rāga (craving) and dveṣa (aversion) are absent"
+            },
+            {
+              "id": "C",
+              "text": "A formal ceremony of initiation"
+            },
+            {
+              "id": "D",
+              "text": "The reward given to a devoted student"
+            }
+          ]
+        },
+        "hi": {
+          "question": "पाठ 9 के संदर्भ में ‘प्रसाद’ क्या है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "मंदिर में अर्पित किया गया भोजन"
+            },
+            {
+              "id": "B",
+              "text": "राग (लालसा) और द्वेष के अभाव में आने वाली मन की निर्मलता और शांति"
+            },
+            {
+              "id": "C",
+              "text": "दीक्षा का एक औपचारिक अनुष्ठान"
+            },
+            {
+              "id": "D",
+              "text": "समर्पित विद्यार्थी को दिया गया पुरस्कार"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L9-SR-MCQ-S-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 72,
+        "question_id": "L9-SR-MCQ-S-H-001",
+        "group": "Senior"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L9",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The Gita describes three freedoms of the sthita-prajña: nirmama (without 'mine'), nirahaṅkāra (without ego), and freedom from kāma. How do these three work together?",
+          "options": [
+            {
+              "id": "A",
+              "text": "They are independent qualities with no connection to each other"
+            },
+            {
+              "id": "B",
+              "text": "Freedom from kāma removes desire; nirmama removes possessiveness; nirahaṅkāra removes the ego-identity — together they eliminate the root of bondage"
+            },
+            {
+              "id": "C",
+              "text": "They are all names for the same quality and mean the same thing"
+            },
+            {
+              "id": "D",
+              "text": "They apply only to monks, not to householders"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता स्थितप्रज्ञ की तीन मुक्तियों का वर्णन करती है: निर्मम (‘मेरा’ भाव से रहित), निरहंकार (अहंकार से रहित) और काम से मुक्ति। ये तीनों मिलकर कैसे कार्य करती हैं?",
+          "options": [
+            {
+              "id": "A",
+              "text": "ये स्वतंत्र गुण हैं और इनका एक-दूसरे से कोई संबंध नहीं है"
+            },
+            {
+              "id": "B",
+              "text": "काम से मुक्ति इच्छा को हटाती है; निर्मम भाव स्वामित्व की भावना हटाता है; निरहंकार भाव अहंकार-आधारित पहचान हटाता है — मिलकर ये बंधन की जड़ समाप्त करते हैं"
+            },
+            {
+              "id": "C",
+              "text": "ये सभी एक ही गुण के नाम हैं और इनका अर्थ एक ही है"
+            },
+            {
+              "id": "D",
+              "text": "ये केवल संन्यासियों पर लागू होती हैं, गृहस्थों पर नहीं"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L9-B-TF-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 73,
+        "question_id": "L9-B-TF-M-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L9",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: Rāga and dveṣa (craving and aversion) are described as obstacles that prevent the mind from achieving prasāda (clarity).",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: राग और द्वेष को ऐसे अवरोध बताया गया है जो मन को प्रसाद (निर्मलता) प्राप्त करने से रोकते हैं।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L9-SR-MCQ-M-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 74,
+        "question_id": "L9-SR-MCQ-M-H-001",
+        "group": "Senior"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ-M",
+      "responseMode": "multi_select",
+      "lesson": "L9",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The story of Yudhiṣṭhira at the enchanted lake illustrates sthita-prajña qualities. Which of the following are shown? (Select ALL that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "He remained calm even when his brothers fell one by one"
+            },
+            {
+              "id": "B",
+              "text": "He answered the yakṣa's questions with steady wisdom"
+            },
+            {
+              "id": "C",
+              "text": "He demanded revenge rather than seeking understanding"
+            },
+            {
+              "id": "D",
+              "text": "He used wisdom over emotion to get his brothers restored"
+            }
+          ]
+        },
+        "hi": {
+          "question": "रहस्यमय सरोवर पर युधिष्ठिर की कथा स्थितप्रज्ञ के गुणों को दर्शाती है। इनमें से कौन-से गुण दिखाई देते हैं? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "अपने भाइयों के एक-एक करके गिरने पर भी वे शांत रहे"
+            },
+            {
+              "id": "B",
+              "text": "उन्होंने स्थिर बुद्धि से यक्ष के प्रश्नों के उत्तर दिए"
+            },
+            {
+              "id": "C",
+              "text": "उन्होंने स्थिति को समझने के बजाय प्रतिशोध की माँग की"
+            },
+            {
+              "id": "D",
+              "text": "उन्होंने भावनाओं के बजाय विवेक का उपयोग करके अपने भाइयों को पुनर्जीवित कराया"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L9-B-Match-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 75,
+        "question_id": "L9-B-Match-H-001",
+        "group": "Both"
+      },
+      "type": "Match",
+      "sourceType": "Match",
+      "responseMode": "single_select",
+      "lesson": "L9",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Match the sthita-prajña quality (column A) to its description (column B):\n1. Nirmama   2. Prasāda   3. Rāga-dveṣa-free   4. Ocean analogy",
+          "options": [
+            {
+              "id": "A",
+              "text": "1-Without sense of 'mine', 2-Mental clarity/serenity, 3-Free from craving and aversion, 4-Mind undisturbed by sense-object inflow"
+            },
+            {
+              "id": "B",
+              "text": "1-Without ego, 2-Attachment to God, 3-Free from anger, 4-Deep meditation"
+            },
+            {
+              "id": "C",
+              "text": "1-Without craving, 2-Without ego, 3-Mental clarity, 4-Steady intellect"
+            },
+            {
+              "id": "D",
+              "text": "1-Free from aversion, 2-Without sense of mine, 3-Deep peace, 4-Ocean of scripture"
+            }
+          ]
+        },
+        "hi": {
+          "question": "स्थितप्रज्ञ के गुण (स्तंभ A) का उसके वर्णन (स्तंभ B) से मिलान करें:\n1. निर्मम   2. प्रसाद   3. राग-द्वेष से मुक्त   4. समुद्र का उदाहरण",
+          "options": [
+            {
+              "id": "A",
+              "text": "1-‘मेरा’ भाव से रहित, 2-मन की निर्मलता/शांति, 3-लालसा और द्वेष से मुक्त, 4-इंद्रिय-विषयों के आने पर भी अविचलित मन"
+            },
+            {
+              "id": "B",
+              "text": "1-अहंकार से रहित, 2-भगवान के प्रति आसक्ति, 3-क्रोध से मुक्त, 4-गहरा ध्यान"
+            },
+            {
+              "id": "C",
+              "text": "1-लालसा से रहित, 2-अहंकार से रहित, 3-मन की निर्मलता, 4-स्थिर बुद्धि"
+            },
+            {
+              "id": "D",
+              "text": "1-द्वेष से मुक्त, 2-‘मेरा’ भाव से रहित, 3-गहरी शांति, 4-शास्त्रों का समुद्र"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L9-B-Arrange-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 76,
+        "question_id": "L9-B-Arrange-H-001",
+        "group": "Both"
+      },
+      "type": "Arrange",
+      "sourceType": "Arrange",
+      "responseMode": "single_select",
+      "lesson": "L9",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Arrange the following from the most external level of practice to the deepest level of wisdom according to the Gita's teaching in this lesson:\n1. Brāhmī sthiti — the state of one established in Brahman\n2. Withdrawing senses like a tortoise\n3. Prasāda — mental serenity arising from freedom from rāga-dveṣa\n4. Sthita-prajña — steady wisdom in all circumstances",
+          "options": [
+            {
+              "id": "A",
+              "text": "2 → 3 → 4 → 1"
+            },
+            {
+              "id": "B",
+              "text": "1 → 2 → 3 → 4"
+            },
+            {
+              "id": "C",
+              "text": "4 → 3 → 2 → 1"
+            },
+            {
+              "id": "D",
+              "text": "3 → 2 → 1 → 4"
+            }
+          ]
+        },
+        "hi": {
+          "question": "इस पाठ में गीता की शिक्षा के अनुसार, निम्नलिखित को साधना के सबसे बाहरी स्तर से ज्ञान के सबसे गहरे स्तर तक क्रम में लगाएँ:\n1. ब्राह्मी स्थिति — ब्रह्म में स्थित व्यक्ति की अवस्था\n2. कछुए की तरह इंद्रियों को समेटना\n3. प्रसाद — राग-द्वेष से मुक्ति से उत्पन्न मन की शांति\n4. स्थितप्रज्ञ — सभी परिस्थितियों में स्थिर बुद्धि",
+          "options": [
+            {
+              "id": "A",
+              "text": "2 → 3 → 4 → 1"
+            },
+            {
+              "id": "B",
+              "text": "1 → 2 → 3 → 4"
+            },
+            {
+              "id": "C",
+              "text": "4 → 3 → 2 → 1"
+            },
+            {
+              "id": "D",
+              "text": "3 → 2 → 1 → 4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "CS2-SR-MCQ-M-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 79,
+        "question_id": "CS2-SR-MCQ-M-H-001",
+        "group": "Senior"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ-M",
+      "responseMode": "multi_select",
+      "lesson": "L9",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": true,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "CASE STUDY 2:\nMeera is a Grade 11 student who is a top performer. She gets a 72% on a major test and is devastated — she cries for days, withdraws from friends, and says 'I am a failure.' Her friend Priya, who got 68%, calmly analyses her mistakes, makes a plan, and moves on. Both study the same hours.\n\nAccording to the Gita's description of the sthita-prajña, which of the following statements are TRUE about Priya's response? (Select ALL that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "Priya demonstrates sthita-prajña qualities — she is not overwhelmed by distress"
+            },
+            {
+              "id": "B",
+              "text": "Priya's equanimity (samatvam) allows her to use her intellect constructively after failure"
+            },
+            {
+              "id": "C",
+              "text": "Priya's response is cold and shows she doesn't care about results"
+            },
+            {
+              "id": "D",
+              "text": "Priya exemplifies the ocean analogy — she receives the experience without being disturbed"
+            }
+          ]
+        },
+        "hi": {
+          "question": "केस स्टडी 2:\nमीरा कक्षा 11 की एक उत्कृष्ट विद्यार्थी है। एक महत्त्वपूर्ण परीक्षा में उसे 72% अंक मिलते हैं और वह बहुत टूट जाती है — कई दिनों तक रोती है, मित्रों से दूर हो जाती है और कहती है, ‘मैं असफल हूँ।’ उसकी मित्र प्रिया को 68% अंक मिलते हैं, लेकिन वह शांत मन से अपनी गलतियों का विश्लेषण करती है, योजना बनाती है और आगे बढ़ती है। दोनों उतने ही घंटे पढ़ती हैं।\n\nगीता में स्थितप्रज्ञ के वर्णन के अनुसार, प्रिया की प्रतिक्रिया के बारे में निम्नलिखित में से कौन-से कथन सत्य हैं? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "प्रिया स्थितप्रज्ञ के गुण दिखाती है — वह दुःख से अभिभूत नहीं होती"
+            },
+            {
+              "id": "B",
+              "text": "प्रिया का समत्व उसे असफलता के बाद अपनी बुद्धि का रचनात्मक उपयोग करने में सक्षम बनाता है"
+            },
+            {
+              "id": "C",
+              "text": "प्रिया की प्रतिक्रिया भावनाहीन है और दर्शाती है कि उसे परिणामों की परवाह नहीं है"
+            },
+            {
+              "id": "D",
+              "text": "प्रिया समुद्र के उदाहरण को चरितार्थ करती है — वह अनुभव को ग्रहण करती है, लेकिन विचलित नहीं होती"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "CS2-SR-MCQ-M-H-002",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 80,
+        "question_id": "CS2-SR-MCQ-M-H-002",
+        "group": "Senior"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ-M",
+      "responseMode": "multi_select",
+      "lesson": "L9",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": true,
+      "caseStudyParentId": "CS2-SR-MCQ-M-H-001",
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "CASE STUDY 2 (continued):\nMeera's counsellor tells her: 'You are not your score. Work hard, offer the result to God, and remain equal in success and failure.'\n\nWhich Gita teachings does this counsel reflect? (Select ALL that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "Niṣkāma karma — do your duty without attachment to the fruit"
+            },
+            {
+              "id": "B",
+              "text": "Samatvam — remain equal in success and failure"
+            },
+            {
+              "id": "C",
+              "text": "Nirmama — do not identify your worth with what you possess or achieve"
+            },
+            {
+              "id": "D",
+              "text": "Pratyavāya — incomplete effort brings adverse results"
+            }
+          ]
+        },
+        "hi": {
+          "question": "केस स्टडी 2 (आगे):\nमीरा की परामर्शदाता उससे कहती हैं: ‘तुम्हारी पहचान तुम्हारे अंक नहीं हैं। कठिन परिश्रम करो, फल भगवान को अर्पित करो और सफलता तथा असफलता में समभाव रखो।’\n\nयह सलाह गीता की किन शिक्षाओं को दर्शाती है? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "निष्काम कर्म — फल के प्रति आसक्ति के बिना अपना कर्तव्य करो"
+            },
+            {
+              "id": "B",
+              "text": "समत्व — सफलता और असफलता में समान रहो"
+            },
+            {
+              "id": "C",
+              "text": "निर्मम — अपने मूल्य को अपनी संपत्ति या उपलब्धियों से न जोड़ो"
+            },
+            {
+              "id": "D",
+              "text": "प्रत्यवाय — अधूरा प्रयास प्रतिकूल परिणाम लाता है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L2-SR-MCQ-S-H-999",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 81,
+        "question_id": "L2-SR-MCQ-S-H-999",
+        "group": "Senior"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L2",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Arjuna's crisis is called 'viṣāda' — despondency. The Gita's first chapter is sometimes called 'Viṣāda Yoga.' Why is Arjuna's breakdown considered potentially the beginning of wisdom?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Because crying on a battlefield is a sign of spiritual intelligence"
+            },
+            {
+              "id": "B",
+              "text": "Because complete despondency can break a person's false pride and open them to receiving genuine wisdom"
+            },
+            {
+              "id": "C",
+              "text": "Because Krishna wanted Arjuna to feel sad so he would fight harder"
+            },
+            {
+              "id": "D",
+              "text": "Because despondency is a virtue praised throughout the Gita"
+            }
+          ]
+        },
+        "hi": {
+          "question": "अर्जुन के संकट को ‘विषाद’ — गहरी निराशा — कहा जाता है। गीता के प्रथम अध्याय को कभी-कभी ‘विषाद योग’ कहा जाता है। अर्जुन के टूट जाने को ज्ञान की संभावित शुरुआत क्यों माना जाता है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "क्योंकि युद्धभूमि में रोना आध्यात्मिक बुद्धि का लक्षण है"
+            },
+            {
+              "id": "B",
+              "text": "क्योंकि गहरी निराशा व्यक्ति के झूठे अभिमान को तोड़ सकती है और उसे सच्चा ज्ञान ग्रहण करने के लिए तैयार कर सकती है"
+            },
+            {
+              "id": "C",
+              "text": "क्योंकि कृष्ण चाहते थे कि अर्जुन दुःखी हों, ताकि वे अधिक जोर से लड़ें"
+            },
+            {
+              "id": "D",
+              "text": "क्योंकि निराशा एक ऐसा गुण है जिसकी पूरी गीता में प्रशंसा की गई है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L4-B-Match-M-999",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 82,
+        "question_id": "L4-B-Match-M-999",
+        "group": "Both"
+      },
+      "type": "Match",
+      "sourceType": "Match",
+      "responseMode": "single_select",
+      "lesson": "L4",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Match the story/analogy (column A) with the lesson it illustrates (column B):\n1. Eye of the Bird (Arjuna's training)   2. Prabhupada's magazine   3. Story of Valmiki (Ratnakara)   4. Sv-alpam api",
+          "options": [
+            {
+              "id": "A",
+              "text": "1-One-pointed focus leads to mastery, 2-Small sincere effort grows into something large, 3-Surrender to teacher transforms completely, 4-Even a little spiritual effort protects"
+            },
+            {
+              "id": "B",
+              "text": "1-Natural talent wins, 2-Publishing is spiritual, 3-Criminals can't change, 4-Half-effort is useless"
+            },
+            {
+              "id": "C",
+              "text": "1-Teachers must be strict, 2-Prabhupada was poor, 3-Forests are good for practice, 4-God gives wealth"
+            },
+            {
+              "id": "D",
+              "text": "1-Small effort fails, 2-Large projects need teams, 3-History matters, 4-Surrender to Valmiki"
+            }
+          ]
+        },
+        "hi": {
+          "question": "कथा या उदाहरण (स्तंभ A) का उसकी शिक्षा (स्तंभ B) से मिलान करें:\n1. पक्षी की आँख (अर्जुन का प्रशिक्षण)   2. प्रभुपाद की पत्रिका   3. वाल्मीकि (रत्नाकर) की कथा   4. स्वल्पमपि",
+          "options": [
+            {
+              "id": "A",
+              "text": "1-एकाग्रता से निपुणता प्राप्त होती है, 2-छोटा निष्ठापूर्ण प्रयास बड़ा रूप लेता है, 3-गुरु के प्रति समर्पण पूर्ण परिवर्तन लाता है, 4-थोड़ा-सा आध्यात्मिक प्रयास भी रक्षा करता है"
+            },
+            {
+              "id": "B",
+              "text": "1-स्वाभाविक प्रतिभा जीतती है, 2-प्रकाशन आध्यात्मिक है, 3-अपराधी बदल नहीं सकते, 4-अधूरा प्रयास व्यर्थ है"
+            },
+            {
+              "id": "C",
+              "text": "1-शिक्षकों को कठोर होना चाहिए, 2-प्रभुपाद गरीब थे, 3-वन साधना के लिए अच्छे हैं, 4-भगवान धन देते हैं"
+            },
+            {
+              "id": "D",
+              "text": "1-छोटा प्रयास विफल होता है, 2-बड़ी परियोजनाओं के लिए दल चाहिए, 3-इतिहास महत्त्वपूर्ण है, 4-वाल्मीकि के प्रति समर्पण"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L5-SR-TF-H-999",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 83,
+        "question_id": "L5-SR-TF-H-999",
+        "group": "Senior"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L5",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: The Gita praises intellectual versatility — having mastery in many fields — as a sign of developed buddhi.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: गीता बौद्धिक बहुमुखी प्रतिभा — अनेक क्षेत्रों में निपुणता — को विकसित बुद्धि का लक्षण बताकर उसकी प्रशंसा करती है।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L7-SR-MCQ-S-M-999",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 84,
+        "question_id": "L7-SR-MCQ-S-M-999",
+        "group": "Senior"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L7",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The Gita says the senses are superior to sense objects, the mind is superior to senses, the intellect is superior to mind, and the ātmā is superior to intellect. What is the practical implication of this hierarchy?",
+          "options": [
+            {
+              "id": "A",
+              "text": "We should trust our senses more than our intellect"
+            },
+            {
+              "id": "B",
+              "text": "To control behavior, we must work at the level of intellect and ātmā, not just avoid sense objects"
+            },
+            {
+              "id": "C",
+              "text": "The ātmā is controlled by sense objects"
+            },
+            {
+              "id": "D",
+              "text": "Mind control is the highest achievement; ātmā is irrelevant"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता कहती है कि इंद्रियाँ विषयों से श्रेष्ठ हैं, मन इंद्रियों से श्रेष्ठ है, बुद्धि मन से श्रेष्ठ है और आत्मा बुद्धि से श्रेष्ठ है। इस क्रम का व्यावहारिक अर्थ क्या है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "हमें बुद्धि से अधिक अपनी इंद्रियों पर भरोसा करना चाहिए"
+            },
+            {
+              "id": "B",
+              "text": "व्यवहार को नियंत्रित करने के लिए हमें बुद्धि और आत्मा के स्तर पर कार्य करना चाहिए, केवल इंद्रिय-विषयों से बचना पर्याप्त नहीं है"
+            },
+            {
+              "id": "C",
+              "text": "आत्मा इंद्रिय-विषयों के नियंत्रण में है"
+            },
+            {
+              "id": "D",
+              "text": "मन का नियंत्रण ही सर्वोच्च उपलब्धि है; आत्मा का कोई महत्त्व नहीं है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L9-B-MCQ-S-E-998",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 85,
+        "question_id": "L9-B-MCQ-S-E-998",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L9",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "What is dveṣa?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Deep love and affection for God"
+            },
+            {
+              "id": "B",
+              "text": "Aversion — the strong repulsion we feel toward things we dislike"
+            },
+            {
+              "id": "C",
+              "text": "The practice of daily meditation"
+            },
+            {
+              "id": "D",
+              "text": "A type of devotional prayer"
+            }
+          ]
+        },
+        "hi": {
+          "question": "द्वेष क्या है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "भगवान के प्रति गहरा प्रेम और स्नेह"
+            },
+            {
+              "id": "B",
+              "text": "अरुचि — नापसंद चीजों के प्रति अनुभव होने वाली तीव्र विरक्ति या विरोध"
+            },
+            {
+              "id": "C",
+              "text": "प्रतिदिन ध्यान करने का अभ्यास"
+            },
+            {
+              "id": "D",
+              "text": "एक प्रकार की भक्तिपूर्ण प्रार्थना"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L3-SR-MCQ-S-H-999",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 86,
+        "question_id": "L3-SR-MCQ-S-H-999",
+        "group": "Senior"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L3",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The Gita describes three steps for approaching the teacher: praṇipāta, paripraśna and sevā. Which of these is most emphasized in Arjuna's surrender to Krishna, and why?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Sevā, because Arjuna drove Krishna's chariot throughout the war"
+            },
+            {
+              "id": "B",
+              "text": "Praṇipāta, because Arjuna's act of formally surrendering ('I am your disciple, please instruct me') was the defining turning point that opened the teaching"
+            },
+            {
+              "id": "C",
+              "text": "Paripraśna, because Arjuna asked the most questions"
+            },
+            {
+              "id": "D",
+              "text": "All three are equally present and none stands out"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता गुरु के पास जाने के तीन चरण बताती है: प्रणिपात, परिप्रश्न और सेवा। कृष्ण के प्रति अर्जुन के समर्पण में इनमें से किस पर सबसे अधिक बल है और क्यों?",
+          "options": [
+            {
+              "id": "A",
+              "text": "सेवा, क्योंकि पूरे युद्ध में अर्जुन ने कृष्ण का रथ चलाया"
+            },
+            {
+              "id": "B",
+              "text": "प्रणिपात, क्योंकि उनका औपचारिक समर्पण (‘मैं आपका शिष्य हूँ, कृपया मुझे उपदेश दें’) वह निर्णायक मोड़ था जिससे उपदेश आरंभ हुआ"
+            },
+            {
+              "id": "C",
+              "text": "परिप्रश्न, क्योंकि अर्जुन ने सबसे अधिक प्रश्न पूछे"
+            },
+            {
+              "id": "D",
+              "text": "तीनों समान रूप से उपस्थित हैं और कोई भी प्रमुख नहीं है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L1-SR-TF-H-999",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 87,
+        "question_id": "L1-SR-TF-H-999",
+        "group": "Senior"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L1",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: The teaching that 'the ātmā was never born and never dies' implies that grief over the loss of loved ones is completely irrational and should be immediately suppressed.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: ‘आत्मा न कभी जन्म लेती है और न कभी मरती है’ — इस शिक्षा का अर्थ है कि प्रियजनों को खोने का शोक पूरी तरह तर्कहीन है और उसे तुरंत दबा देना चाहिए।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L2-B-MCQ-S-E-998",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 89,
+        "question_id": "L2-B-MCQ-S-E-998",
+        "group": "Both"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L2",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "What does the word 'krodha' mean?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Deep devotion to God"
+            },
+            {
+              "id": "B",
+              "text": "Anger — one of the six inner enemies"
+            },
+            {
+              "id": "C",
+              "text": "The duty of a warrior"
+            },
+            {
+              "id": "D",
+              "text": "Concentration of the mind"
+            }
+          ]
+        },
+        "hi": {
+          "question": "‘क्रोध’ शब्द का क्या अर्थ है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "भगवान के प्रति गहरी भक्ति"
+            },
+            {
+              "id": "B",
+              "text": "गुस्सा — छह आंतरिक शत्रुओं में से एक"
+            },
+            {
+              "id": "C",
+              "text": "योद्धा का कर्तव्य"
+            },
+            {
+              "id": "D",
+              "text": "मन की एकाग्रता"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L8-SR-MCQ-S-M-999",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 90,
+        "question_id": "L8-SR-MCQ-S-M-999",
+        "group": "Senior"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L8",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Duryodhana in the Maya Palace represents a real-world pattern. What modern situation best parallels his experience?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Being confused by a foreign language in another country"
+            },
+            {
+              "id": "B",
+              "text": "Being so blinded by pride and ego that we misjudge reality and make decisions that lead to our own humiliation"
+            },
+            {
+              "id": "C",
+              "text": "Playing a video game with complex graphics"
+            },
+            {
+              "id": "D",
+              "text": "Visiting a shopping mall with many floors"
+            }
+          ]
+        },
+        "hi": {
+          "question": "मयसभा में दुर्योधन का अनुभव वास्तविक जीवन की एक प्रवृत्ति को दर्शाता है। कौन-सी आधुनिक स्थिति उनके अनुभव से सबसे अधिक मेल खाती है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "दूसरे देश में विदेशी भाषा से भ्रमित होना"
+            },
+            {
+              "id": "B",
+              "text": "अभिमान और अहंकार में इतना अंधा हो जाना कि हम वास्तविकता को गलत समझें और ऐसे निर्णय लें जो हमारे ही अपमान का कारण बनें"
+            },
+            {
+              "id": "C",
+              "text": "जटिल चित्रों वाला वीडियो गेम खेलना"
+            },
+            {
+              "id": "D",
+              "text": "कई मंजिलों वाले खरीदारी केंद्र में जाना"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "LB-SR-MCQ-M-H-999",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 91,
+        "question_id": "LB-SR-MCQ-M-H-999",
+        "group": "Senior"
+      },
+      "type": "MCQ-M",
+      "sourceType": "MCQ-M",
+      "responseMode": "multi_select",
+      "lesson": "Bridge",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Which of the following correctly explain the relationship between ātmā-knowledge and svadharma? (Select ALL that apply)",
+          "options": [
+            {
+              "id": "A",
+              "text": "Understanding the ātmā is eternal reduces fear-based motivation and enables duty performed with real freedom"
+            },
+            {
+              "id": "B",
+              "text": "Soul knowledge reveals that all duties are equally valid — there is no distinction between svadharma and paradharma"
+            },
+            {
+              "id": "C",
+              "text": "Knowing the ātmā is permanent, one can perform duty even in the face of loss, since the essential self is never lost"
+            },
+            {
+              "id": "D",
+              "text": "Soul knowledge inspires taking responsibility for one's duties with less ego and less fear of consequences"
+            }
+          ]
+        },
+        "hi": {
+          "question": "निम्नलिखित में से कौन-से कथन आत्मज्ञान और स्वधर्म के संबंध को सही ढंग से समझाते हैं? (सभी सही विकल्प चुनें)",
+          "options": [
+            {
+              "id": "A",
+              "text": "आत्मा के नित्य होने की समझ भय-आधारित प्रेरणा को कम करती है और वास्तविक स्वतंत्रता के साथ कर्तव्य करने में सहायक होती है"
+            },
+            {
+              "id": "B",
+              "text": "आत्मज्ञान बताता है कि सभी कर्तव्य समान रूप से उचित हैं — स्वधर्म और परधर्म में कोई अंतर नहीं है"
+            },
+            {
+              "id": "C",
+              "text": "आत्मा के नित्य होने को जानकर व्यक्ति हानि का सामना करते हुए भी कर्तव्य कर सकता है, क्योंकि उसका मूल स्वरूप कभी नष्ट नहीं होता"
+            },
+            {
+              "id": "D",
+              "text": "आत्मज्ञान कम अहंकार और परिणामों के कम भय के साथ अपने कर्तव्यों की जिम्मेदारी लेने के लिए प्रेरित करता है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L9-SR-TF-H-999",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 92,
+        "question_id": "L9-SR-TF-H-999",
+        "group": "Senior"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L9",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: The Gita's description of brāhmī sthiti (the state of one established in Brahman) suggests it is only achievable at the moment of death, not during ordinary life.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: गीता में ब्राह्मी स्थिति (ब्रह्म में स्थित व्यक्ति की अवस्था) के वर्णन से पता चलता है कि यह केवल मृत्यु के क्षण में प्राप्त हो सकती है, सामान्य जीवन में नहीं।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L1-B-Match-E-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 93,
+        "question_id": "L1-B-Match-E-001",
+        "group": "Both"
+      },
+      "type": "Match",
+      "sourceType": "Match",
+      "responseMode": "single_select",
+      "lesson": "L1",
+      "difficulty": "Easy",
+      "selectionDifficulty": "Easy",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Match each body analogy for ātmā (column A) with what it teaches (column B):\n1. Childhood → Youth → Old age   2. Consciousness pervading the body   3. Changing clothes   4. Weapons cannot harm it",
+          "options": [
+            {
+              "id": "A",
+              "text": "1-Ātmā unchanged through life stages, 2-Ātmā as self-luminous awareness, 3-Ātmā moves to new bodies, 4-Ātmā is indestructible"
+            },
+            {
+              "id": "B",
+              "text": "1-Body is permanent, 2-Mind is the self, 3-We should shop for new things, 4-Violence is wrong"
+            },
+            {
+              "id": "C",
+              "text": "1-We age quickly, 2-Light is the ātmā, 3-Fashion matters, 4-Warriors are great"
+            },
+            {
+              "id": "D",
+              "text": "1-Ātmā is temporary, 2-Ātmā is small, 3-Ātmā needs clothes, 4-Ātmā is afraid"
+            }
+          ]
+        },
+        "hi": {
+          "question": "आत्मा को समझाने वाले प्रत्येक शारीरिक उदाहरण (स्तंभ A) का उसकी शिक्षा (स्तंभ B) से मिलान करें:\n1. बाल्यावस्था → युवावस्था → वृद्धावस्था   2. शरीर में व्याप्त चेतना   3. वस्त्र बदलना   4. शस्त्र उसे हानि नहीं पहुँचा सकते",
+          "options": [
+            {
+              "id": "A",
+              "text": "1-जीवन की अवस्थाओं में आत्मा अपरिवर्तित रहती है, 2-आत्मा स्वयंप्रकाश चेतना है, 3-आत्मा नए शरीर धारण करती है, 4-आत्मा अविनाशी है"
+            },
+            {
+              "id": "B",
+              "text": "1-शरीर स्थायी है, 2-मन ही आत्मा है, 3-हमें नई चीजें खरीदनी चाहिए, 4-हिंसा गलत है"
+            },
+            {
+              "id": "C",
+              "text": "1-हम जल्दी बूढ़े होते हैं, 2-प्रकाश ही आत्मा है, 3-पहनावे का चलन महत्त्वपूर्ण है, 4-योद्धा महान हैं"
+            },
+            {
+              "id": "D",
+              "text": "1-आत्मा अस्थायी है, 2-आत्मा छोटी है, 3-आत्मा को कपड़ों की आवश्यकता है, 4-आत्मा भयभीत है"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L2-B-Arrange-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 94,
+        "question_id": "L2-B-Arrange-M-001",
+        "group": "Both"
+      },
+      "type": "Arrange",
+      "sourceType": "Arrange",
+      "responseMode": "single_select",
+      "lesson": "L2",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "Arrange the six inner enemies (ṣaḍ-ripu) in the order they are typically listed in the lesson:\n1. Lobha (greed)   2. Kāma (desire)   3. Mātsarya (envy)   4. Krodha (anger)   5. Mada (pride)   6. Moha (delusion)",
+          "options": [
+            {
+              "id": "A",
+              "text": "2 → 4 → 1 → 6 → 5 → 3"
+            },
+            {
+              "id": "B",
+              "text": "1 → 2 → 3 → 4 → 5 → 6"
+            },
+            {
+              "id": "C",
+              "text": "4 → 2 → 6 → 1 → 3 → 5"
+            },
+            {
+              "id": "D",
+              "text": "2 → 1 → 4 → 6 → 5 → 3"
+            }
+          ]
+        },
+        "hi": {
+          "question": "छह आंतरिक शत्रुओं (षड्रिपु) को पाठ में सामान्यतः दिए गए क्रम में लगाएँ:\n1. लोभ (लालच)   2. काम (इच्छा)   3. मात्सर्य (ईर्ष्या)   4. क्रोध (गुस्सा)   5. मद (अभिमान)   6. मोह (भ्रम)",
+          "options": [
+            {
+              "id": "A",
+              "text": "2 → 4 → 1 → 6 → 5 → 3"
+            },
+            {
+              "id": "B",
+              "text": "1 → 2 → 3 → 4 → 5 → 6"
+            },
+            {
+              "id": "C",
+              "text": "4 → 2 → 6 → 1 → 3 → 5"
+            },
+            {
+              "id": "D",
+              "text": "2 → 1 → 4 → 6 → 5 → 3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L3-B-TF-M-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 95,
+        "question_id": "L3-B-TF-M-001",
+        "group": "Both"
+      },
+      "type": "TF",
+      "sourceType": "TF",
+      "responseMode": "single_select",
+      "lesson": "L3",
+      "difficulty": "Medium",
+      "selectionDifficulty": "Medium",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "True or False: The Gita teaches that one can reach the highest truth simply by being intelligent, without any need for a teacher.",
+          "options": [
+            {
+              "id": "A",
+              "text": "True"
+            },
+            {
+              "id": "B",
+              "text": "False"
+            }
+          ]
+        },
+        "hi": {
+          "question": "सत्य या असत्य: गीता सिखाती है कि व्यक्ति केवल बुद्धिमान होकर, बिना किसी गुरु की आवश्यकता के, परम सत्य को प्राप्त कर सकता है।",
+          "options": [
+            {
+              "id": "A",
+              "text": "सत्य"
+            },
+            {
+              "id": "B",
+              "text": "असत्य"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L4-SR-MCQ-S-H-001",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 96,
+        "question_id": "L4-SR-MCQ-S-H-001",
+        "group": "Senior"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L4",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The Gita says in spiritual practice there is no loss of effort and no adverse reaction (pratyavāya). How does this compare to ordinary worldly activities?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Worldly activities also have no adverse reactions for incompletion"
+            },
+            {
+              "id": "B",
+              "text": "Unlike worldly activities where incomplete work can be wasted or harmful, spiritual practice uniquely accumulates across lifetimes"
+            },
+            {
+              "id": "C",
+              "text": "Spiritual practice and worldly work are identical in their results"
+            },
+            {
+              "id": "D",
+              "text": "Worldly work has no adverse effects but spiritual work does"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता कहती है कि आध्यात्मिक साधना में प्रयास की हानि या प्रतिकूल परिणाम (प्रत्यवाय) नहीं होता। सामान्य सांसारिक कार्यों से इसकी क्या तुलना है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "सांसारिक कार्य अधूरे रहने पर भी कोई प्रतिकूल परिणाम नहीं होता"
+            },
+            {
+              "id": "B",
+              "text": "सांसारिक कार्य अधूरे रहने पर व्यर्थ या हानिकारक हो सकते हैं, जबकि आध्यात्मिक साधना का संचय जन्म-जन्मांतर तक बना रहता है"
+            },
+            {
+              "id": "C",
+              "text": "आध्यात्मिक साधना और सांसारिक कार्यों के परिणाम एक जैसे होते हैं"
+            },
+            {
+              "id": "D",
+              "text": "सांसारिक कार्यों के कोई प्रतिकूल प्रभाव नहीं होते, लेकिन आध्यात्मिक कार्यों के होते हैं"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "L6-SR-MCQ-S-H-002",
+      "category": "Senior",
+      "source": {
+        "file": "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx",
+        "sheet": "QuestionBank",
+        "row": 98,
+        "question_id": "L6-SR-MCQ-S-H-002",
+        "group": "Senior"
+      },
+      "type": "MCQ-S",
+      "sourceType": "MCQ-S",
+      "responseMode": "single_select",
+      "lesson": "L6",
+      "difficulty": "Hard",
+      "selectionDifficulty": "Hard",
+      "caseStudy": false,
+      "caseStudyParentId": null,
+      "verseReference": null,
+      "languages": {
+        "en": {
+          "question": "The Gita teaches 'mā phaleṣu kadācana' — never to the fruits. Some argue this makes people lazy. What is the Gita's actual position?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Yes, one should not work hard since results are not in our control anyway"
+            },
+            {
+              "id": "B",
+              "text": "The Gita calls us to full effort (not laziness) — but effort as offering, not as craving; the antidote to laziness is also addressed: 'mā te saṅgo 'stv akarmaṇi'"
+            },
+            {
+              "id": "C",
+              "text": "The Gita allows laziness if one is spiritually advanced"
+            },
+            {
+              "id": "D",
+              "text": "Only renunciants should give up results; householders must always work for results"
+            }
+          ]
+        },
+        "hi": {
+          "question": "गीता सिखाती है ‘मा फलेषु कदाचन’ — फल पर कभी अधिकार नहीं। कुछ लोग तर्क देते हैं कि इससे लोग आलसी बनते हैं। गीता का वास्तविक दृष्टिकोण क्या है?",
+          "options": [
+            {
+              "id": "A",
+              "text": "हाँ, कठिन परिश्रम नहीं करना चाहिए, क्योंकि परिणाम वैसे भी हमारे नियंत्रण में नहीं हैं"
+            },
+            {
+              "id": "B",
+              "text": "गीता हमें पूरा प्रयास करने के लिए कहती है (आलस्य के लिए नहीं) — लेकिन प्रयास अर्पण के रूप में हो, लालसा के रूप में नहीं; आलस्य का उपाय भी बताया गया है: ‘मा ते सङ्गोऽस्त्वकर्मणि’"
+            },
+            {
+              "id": "C",
+              "text": "गीता आध्यात्मिक रूप से उन्नत व्यक्ति को आलस्य की अनुमति देती है"
+            },
+            {
+              "id": "D",
+              "text": "केवल संन्यासियों को फल का त्याग करना चाहिए; गृहस्थों को हमेशा फल के लिए काम करना चाहिए"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

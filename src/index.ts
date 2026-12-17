@@ -10,6 +10,8 @@ import { handleSchoolRegistrations } from "./admin-school-registrations";
 import { handleMentorRoutes } from "./mentor-routes";
 import { handleCompetitionSubmissions } from "./competition-submissions";
 import { handleQuiz } from "./quiz-routes";
+import { handleCompetitionAdmin } from "./competition-admin";
+import { handleOfficialExams } from "./exam-routes";
 import { expireQuizAttempts } from "./quiz-session";
 import { handleEmailCampaigns } from "./admin-email-campaigns";
 import { handleEmailCampaignQueue, recoverEmailCampaigns, type EmailCampaignMessage } from "./email-campaign-worker";
@@ -492,6 +494,8 @@ export default {
             return handleInstituteRegistration(request, env);
         }
 
+        if (url.pathname.startsWith("/admin/api/competitions/")) return handleCompetitionAdmin(request,env,requireSuperAdminSession);
+        if (url.pathname.startsWith("/api/exams/")) return handleOfficialExams(request, env);
         if (url.pathname.startsWith("/api/quiz/")) return handleQuiz(request, env);
 
         if (url.pathname === "/api/participant-submissions" || url.pathname.startsWith("/api/participant-submissions/") ||

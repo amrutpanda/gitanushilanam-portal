@@ -1,0 +1,1077 @@
+{
+  "schemaVersion": 1,
+  "bankVersion": "prepared-0e2f8d8afdcf3633",
+  "category": "Junior",
+  "questionCount": 74,
+  "sourceHashes": {
+    "Gitanushilanam_2026_Junior_Senior_Source_EN.xlsx": "2ea56efc07ee49b51acc61e4b861a496bb9e73163a3250e791a8bbf6ec75f30c"
+  },
+  "answers": [
+    {
+      "questionId": "L1-B-MCQ-S-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "The permanent, conscious self that never dies"
+        ],
+        "hi": [
+          "वह नित्य, चेतन स्वरूप जो कभी नहीं मरता"
+        ]
+      }
+    },
+    {
+      "questionId": "L1-B-MCQ-S-E-002",
+      "correctOptionIds": [
+        "C"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "The body changes but the ātmā remains the same"
+        ],
+        "hi": [
+          "शरीर बदलता है, लेकिन आत्मा वही रहती है"
+        ]
+      }
+    },
+    {
+      "questionId": "L1-B-TF-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "False"
+        ],
+        "hi": [
+          "असत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L1-B-MCQ-S-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "The ātmā is consciousness that illumines the entire body"
+        ],
+        "hi": [
+          "आत्मा वह चेतना है जो पूरे शरीर को प्रकाशित करती है"
+        ]
+      }
+    },
+    {
+      "questionId": "L1-B-MCQ-S-M-002",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "The ātmā wears different bodies just as a person changes clothes"
+        ],
+        "hi": [
+          "आत्मा अलग-अलग शरीर धारण करती है, जैसे व्यक्ति पुराने वस्त्र त्यागकर नए वस्त्र पहनता है"
+        ]
+      }
+    },
+    {
+      "questionId": "L1-JR-MCQ-M-M-001",
+      "correctOptionIds": [
+        "A",
+        "B",
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "The ātmā is eternal — it is never born and never dies",
+          "The ātmā is conscious and illumines the body",
+          "The ātmā remains the same throughout all stages of life"
+        ],
+        "hi": [
+          "आत्मा नित्य है — वह न कभी जन्म लेती है और न कभी मरती है",
+          "आत्मा चेतन है और शरीर को प्रकाशित करती है",
+          "जीवन की सभी अवस्थाओं में आत्मा वही रहती है"
+        ]
+      }
+    },
+    {
+      "questionId": "L1-B-TF-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "False"
+        ],
+        "hi": [
+          "असत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L1-B-Arrange-H-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "3 → 4 → 1 → 2"
+        ],
+        "hi": [
+          "3 → 4 → 1 → 2"
+        ]
+      }
+    },
+    {
+      "questionId": "L2-B-MCQ-S-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "One who is not disturbed by bodily changes — heat, cold, happiness or distress"
+        ],
+        "hi": [
+          "वह व्यक्ति जो शारीरिक परिवर्तनों — गर्मी, सर्दी, सुख या दुःख — से विचलित नहीं होता"
+        ]
+      }
+    },
+    {
+      "questionId": "L2-B-TF-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "False"
+        ],
+        "hi": [
+          "असत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L2-B-MCQ-S-E-002",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Patient endurance of difficulties without being disturbed"
+        ],
+        "hi": [
+          "विचलित हुए बिना कठिनाइयों को धैर्यपूर्वक सहन करना"
+        ]
+      }
+    },
+    {
+      "questionId": "L2-JR-MCQ-M-M-001",
+      "correctOptionIds": [
+        "A",
+        "B",
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "His limbs trembled and gave way",
+          "His mouth dried up",
+          "His bow (Gāṇḍīva) slipped from his hand"
+        ],
+        "hi": [
+          "उनके अंग काँप रहे थे और शिथिल पड़ रहे थे",
+          "उनका मुँह सूख रहा था",
+          "उनका धनुष (गाण्डीव) हाथ से फिसल रहा था"
+        ]
+      }
+    },
+    {
+      "questionId": "L2-B-MCQ-S-M-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Kāma, krodha, lobha, moha, mada, mātsarya"
+        ],
+        "hi": [
+          "काम, क्रोध, लोभ, मोह, मद, मात्सर्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L2-B-TF-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "False"
+        ],
+        "hi": [
+          "असत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L2-B-Match-M-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "1-Desire, 2-Greed, 3-Delusion, 4-Envy"
+        ],
+        "hi": [
+          "1-इच्छा, 2-लालच, 3-भ्रम, 4-ईर्ष्या"
+        ]
+      }
+    },
+    {
+      "questionId": "L3-B-MCQ-S-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "A disciple who surrenders to the teacher with humility"
+        ],
+        "hi": [
+          "ऐसा शिष्य जो विनम्रता से गुरु के प्रति समर्पण करता है"
+        ]
+      }
+    },
+    {
+      "questionId": "L3-B-TF-E-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "True"
+        ],
+        "hi": [
+          "सत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L3-B-MCQ-S-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "He persisted with the right question even when Yama tried to distract him with wealth and pleasures"
+        ],
+        "hi": [
+          "यमराज ने धन और भोगों से उनका ध्यान भटकाने का प्रयास किया, फिर भी वे सही प्रश्न पर अडिग रहे"
+        ]
+      }
+    },
+    {
+      "questionId": "L3-JR-MCQ-S-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "He met the sage Narada, surrendered and chanted the name of Rama until he was transformed"
+        ],
+        "hi": [
+          "वे ऋषि नारद से मिले, समर्पण किया और राम-नाम का जप करते रहे, जिससे उनका जीवन बदल गया"
+        ]
+      }
+    },
+    {
+      "questionId": "L3-B-MCQ-S-H-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "One who has fully surrendered to the Lord or teacher, seeking protection and guidance"
+        ],
+        "hi": [
+          "वह व्यक्ति जिसने संरक्षण और मार्गदर्शन पाने के लिए भगवान या गुरु के प्रति पूर्ण समर्पण कर दिया हो"
+        ]
+      }
+    },
+    {
+      "questionId": "L3-B-TF-H-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "False"
+        ],
+        "hi": [
+          "असत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "LB-B-MCQ-S-E-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "One's own prescribed duties according to one's nature and position"
+        ],
+        "hi": [
+          "अपने स्वभाव और स्थिति के अनुसार निर्धारित कर्तव्य"
+        ]
+      }
+    },
+    {
+      "questionId": "LB-B-TF-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "False"
+        ],
+        "hi": [
+          "असत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L4-B-MCQ-S-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Pratyavāya"
+        ],
+        "hi": [
+          "प्रत्यवाय"
+        ]
+      }
+    },
+    {
+      "questionId": "L4-B-TF-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "False"
+        ],
+        "hi": [
+          "असत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L4-JR-MCQ-S-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "To succeed, concentrate entirely on the goal — see only the target, not distractions"
+        ],
+        "hi": [
+          "सफल होने के लिए पूरा ध्यान लक्ष्य पर केंद्रित करें — केवल लक्ष्य देखें, ध्यान भटकाने वाली चीजें नहीं"
+        ]
+      }
+    },
+    {
+      "questionId": "L4-B-MCQ-S-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Even a small amount of genuine spiritual practice carries a great protective power across lifetimes"
+        ],
+        "hi": [
+          "थोड़ी-सी भी सच्ची आध्यात्मिक साधना जन्म-जन्मांतर तक बड़ी रक्षा-शक्ति रखती है"
+        ]
+      }
+    },
+    {
+      "questionId": "L4-B-TF-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "False"
+        ],
+        "hi": [
+          "असत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L5-B-MCQ-S-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "A resolute, one-pointed intelligence focused on a single goal"
+        ],
+        "hi": [
+          "एक लक्ष्य पर केंद्रित दृढ़ और एकाग्र बुद्धि"
+        ]
+      }
+    },
+    {
+      "questionId": "L5-B-TF-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "False"
+        ],
+        "hi": [
+          "असत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L5-JR-MCQ-S-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "How a focused mind concentrates energy to achieve what a scattered mind cannot"
+        ],
+        "hi": [
+          "एकाग्र मन ऊर्जा को केंद्रित करके वह प्राप्त करता है, जो बिखरा हुआ मन नहीं कर सकता"
+        ]
+      }
+    },
+    {
+      "questionId": "L5-B-Match-M-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "1-Single-pointed resolve, 2-Many-branched mind, 3-Focus multiplies power, 4-Even a little protects"
+        ],
+        "hi": [
+          "1-एक लक्ष्य पर दृढ़ संकल्प, 2-अनेक दिशाओं में बँटा मन, 3-एकाग्रता से शक्ति कई गुना बढ़ती है, 4-थोड़ा-सा भी रक्षा करता है"
+        ]
+      }
+    },
+    {
+      "questionId": "L6-B-MCQ-S-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Actions performed as duty without craving for the results"
+        ],
+        "hi": [
+          "फल की लालसा के बिना कर्तव्य के रूप में किए गए कर्म"
+        ]
+      }
+    },
+    {
+      "questionId": "L6-B-TF-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "False"
+        ],
+        "hi": [
+          "असत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L6-B-MCQ-S-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Equanimity of mind — remaining steady in both success and failure"
+        ],
+        "hi": [
+          "मन की समता — सफलता और असफलता दोनों में स्थिर रहना"
+        ]
+      }
+    },
+    {
+      "questionId": "L6-B-MCQ-S-M-002",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "We should perform our best effort as an offering, freeing ourselves from anxiety about outcomes"
+        ],
+        "hi": [
+          "हमें अपना सर्वोत्तम प्रयास अर्पण के भाव से करना चाहिए और परिणामों की चिंता से मुक्त होना चाहिए"
+        ]
+      }
+    },
+    {
+      "questionId": "L6-JR-MCQ-M-M-001",
+      "correctOptionIds": [
+        "A",
+        "B",
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Performing duty without attachment to results",
+          "Offering the fruits of one's actions to God",
+          "Remaining equal (sama) in success and failure"
+        ],
+        "hi": [
+          "फल के प्रति आसक्ति के बिना कर्तव्य करना",
+          "अपने कर्मों का फल भगवान को अर्पित करना",
+          "सफलता और असफलता में समभाव रखना"
+        ]
+      }
+    },
+    {
+      "questionId": "L6-B-TF-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "False"
+        ],
+        "hi": [
+          "असत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L6-B-Arrange-H-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "3 → 2 → 1 → 4"
+        ],
+        "hi": [
+          "3 → 2 → 1 → 4"
+        ]
+      }
+    },
+    {
+      "questionId": "L7-B-MCQ-S-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Just as a tortoise withdraws its limbs into its shell, a wise person can withdraw the senses from sense objects"
+        ],
+        "hi": [
+          "जैसे कछुआ अपने अंगों को कवच में समेट लेता है, वैसे ही विवेकी व्यक्ति इंद्रियों को उनके विषयों से हटा सकता है"
+        ]
+      }
+    },
+    {
+      "questionId": "L7-B-TF-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "False"
+        ],
+        "hi": [
+          "असत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L7-B-MCQ-S-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "One who is fully devoted to and dependent on Krishna — 'with Me as the supreme goal'"
+        ],
+        "hi": [
+          "वह व्यक्ति जो पूरी तरह कृष्ण के प्रति समर्पित और उन पर आश्रित है — ‘मुझे ही सर्वोच्च लक्ष्य मानकर’"
+        ]
+      }
+    },
+    {
+      "questionId": "L7-JR-MCQ-S-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Even a great renunciant can fall from practice by developing attachment to something material"
+        ],
+        "hi": [
+          "भौतिक वस्तु के प्रति आसक्ति विकसित होने पर एक महान त्यागी भी अपनी साधना से गिर सकता है"
+        ]
+      }
+    },
+    {
+      "questionId": "L7-B-TF-H-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "False"
+        ],
+        "hi": [
+          "असत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L7-B-Match-H-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "1-Withdrawing senses from objects, 2-Fully devoted to Krishna, 3-Danger of small attachments, 4-The senses/sense organs"
+        ],
+        "hi": [
+          "1-इंद्रियों को विषयों से हटाना, 2-कृष्ण के प्रति पूर्ण समर्पण, 3-छोटी आसक्तियों का खतरा, 4-इंद्रियाँ/ज्ञानेंद्रियाँ"
+        ]
+      }
+    },
+    {
+      "questionId": "L8-B-MCQ-S-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Thinking repeatedly about sense objects (dhyāyataḥ viṣayān)"
+        ],
+        "hi": [
+          "इंद्रिय-विषयों का बार-बार चिंतन करना (ध्यायतः विषयान्)"
+        ]
+      }
+    },
+    {
+      "questionId": "L8-B-TF-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "False"
+        ],
+        "hi": [
+          "असत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L8-B-Arrange-M-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "5 → 2 → 4 → 1 → 6 → 3 → 7 → 8"
+        ],
+        "hi": [
+          "5 → 2 → 4 → 1 → 6 → 3 → 7 → 8"
+        ]
+      }
+    },
+    {
+      "questionId": "L8-B-MCQ-S-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Krodha (anger) arises when desire is frustrated"
+        ],
+        "hi": [
+          "इच्छा पूरी न होने पर क्रोध उत्पन्न होता है"
+        ]
+      }
+    },
+    {
+      "questionId": "L8-JR-MCQ-S-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Pride and greed blind us just as Duryodhana was deceived by what appeared real — leading to humiliation"
+        ],
+        "hi": [
+          "अभिमान और लोभ हमें अंधा कर देते हैं, जैसे वास्तविक प्रतीत होने वाली चीजों से दुर्योधन भ्रमित हुए और अपमानित हुए"
+        ]
+      }
+    },
+    {
+      "questionId": "L8-B-Match-M-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "1-Attachment, 2-Anger, 3-Delusion, 4-Destruction of intelligence"
+        ],
+        "hi": [
+          "1-आसक्ति, 2-क्रोध, 3-भ्रम, 4-बुद्धि का नाश"
+        ]
+      }
+    },
+    {
+      "questionId": "L8-B-TF-H-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "True"
+        ],
+        "hi": [
+          "सत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L9-B-MCQ-S-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "One whose wisdom is steady — undisturbed by sorrow, free from craving for pleasure"
+        ],
+        "hi": [
+          "वह व्यक्ति जिसकी बुद्धि स्थिर है — जो दुःख से विचलित नहीं होता और सुख की लालसा से मुक्त है"
+        ]
+      }
+    },
+    {
+      "questionId": "L9-B-TF-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "False"
+        ],
+        "hi": [
+          "असत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L9-B-MCQ-S-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "The mind of the wise person — rivers (sense objects) flow in but do not disturb it; it remains full and undisturbed"
+        ],
+        "hi": [
+          "ज्ञानी व्यक्ति का मन — नदियाँ (इंद्रिय-विषय) उसमें प्रवेश करती हैं, पर उसे विचलित नहीं करतीं; वह पूर्ण और शांत रहता है"
+        ]
+      }
+    },
+    {
+      "questionId": "L9-B-MCQ-S-M-002",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "The clarity and peace of mind that comes when rāga (craving) and dveṣa (aversion) are absent"
+        ],
+        "hi": [
+          "राग (लालसा) और द्वेष के अभाव में आने वाली मन की निर्मलता और शांति"
+        ]
+      }
+    },
+    {
+      "questionId": "L9-JR-MCQ-M-M-001",
+      "correctOptionIds": [
+        "A",
+        "B",
+        "C"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Undisturbed in sorrow, not excited by happiness",
+          "Free from attachment, fear and anger",
+          "Controls the senses with the mind engaged in Me (Krishna)"
+        ],
+        "hi": [
+          "दुःख में अविचलित और सुख में उत्तेजित नहीं होता",
+          "आसक्ति, भय और क्रोध से मुक्त होता है",
+          "मन को मुझमें (कृष्ण में) लगाकर इंद्रियों को नियंत्रित करता है"
+        ]
+      }
+    },
+    {
+      "questionId": "L9-B-TF-M-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "True"
+        ],
+        "hi": [
+          "सत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L9-B-Match-H-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "1-Without sense of 'mine', 2-Mental clarity/serenity, 3-Free from craving and aversion, 4-Mind undisturbed by sense-object inflow"
+        ],
+        "hi": [
+          "1-‘मेरा’ भाव से रहित, 2-मन की निर्मलता/शांति, 3-लालसा और द्वेष से मुक्त, 4-इंद्रिय-विषयों के आने पर भी अविचलित मन"
+        ]
+      }
+    },
+    {
+      "questionId": "L9-B-Arrange-H-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "2 → 3 → 4 → 1"
+        ],
+        "hi": [
+          "2 → 3 → 4 → 1"
+        ]
+      }
+    },
+    {
+      "questionId": "CS1-JR-MCQ-S-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Dhyāyataḥ viṣayān — Rohan kept thinking about and dwelling on the game"
+        ],
+        "hi": [
+          "ध्यायतः विषयान् — रोहन बार-बार खेल के बारे में सोचता रहा और उसी में मन लगाए रहा"
+        ]
+      }
+    },
+    {
+      "questionId": "CS1-JR-MCQ-S-M-002",
+      "correctOptionIds": [
+        "C"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Krodha — anger arising from frustrated desire"
+        ],
+        "hi": [
+          "क्रोध — इच्छा पूरी न होने से उत्पन्न गुस्सा"
+        ]
+      }
+    },
+    {
+      "questionId": "L4-B-Match-M-999",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "1-One-pointed focus leads to mastery, 2-Small sincere effort grows into something large, 3-Surrender to teacher transforms completely, 4-Even a little spiritual effort protects"
+        ],
+        "hi": [
+          "1-एकाग्रता से निपुणता प्राप्त होती है, 2-छोटा निष्ठापूर्ण प्रयास बड़ा रूप लेता है, 3-गुरु के प्रति समर्पण पूर्ण परिवर्तन लाता है, 4-थोड़ा-सा आध्यात्मिक प्रयास भी रक्षा करता है"
+        ]
+      }
+    },
+    {
+      "questionId": "L9-B-MCQ-S-E-998",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Aversion — the strong repulsion we feel toward things we dislike"
+        ],
+        "hi": [
+          "अरुचि — नापसंद चीजों के प्रति अनुभव होने वाली तीव्र विरक्ति या विरोध"
+        ]
+      }
+    },
+    {
+      "questionId": "L6-JR-TF-E-999",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "False"
+        ],
+        "hi": [
+          "असत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L2-B-MCQ-S-E-998",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Anger — one of the six inner enemies"
+        ],
+        "hi": [
+          "गुस्सा — छह आंतरिक शत्रुओं में से एक"
+        ]
+      }
+    },
+    {
+      "questionId": "L1-B-Match-E-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "1-Ātmā unchanged through life stages, 2-Ātmā as self-luminous awareness, 3-Ātmā moves to new bodies, 4-Ātmā is indestructible"
+        ],
+        "hi": [
+          "1-जीवन की अवस्थाओं में आत्मा अपरिवर्तित रहती है, 2-आत्मा स्वयंप्रकाश चेतना है, 3-आत्मा नए शरीर धारण करती है, 4-आत्मा अविनाशी है"
+        ]
+      }
+    },
+    {
+      "questionId": "L2-B-Arrange-M-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "2 → 4 → 1 → 6 → 5 → 3"
+        ],
+        "hi": [
+          "2 → 4 → 1 → 6 → 5 → 3"
+        ]
+      }
+    },
+    {
+      "questionId": "L3-B-TF-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "False"
+        ],
+        "hi": [
+          "असत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L5-JR-TF-E-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "True"
+        ],
+        "hi": [
+          "सत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L7-JR-TF-E-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "True"
+        ],
+        "hi": [
+          "सत्य"
+        ]
+      }
+    },
+    {
+      "questionId": "L8-JR-MCQ-M-M-001",
+      "correctOptionIds": [
+        "A",
+        "B",
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "The person can no longer discriminate between right and wrong",
+          "The person loses the ability to make wise decisions",
+          "The person can no longer connect with previously learned values"
+        ],
+        "hi": [
+          "व्यक्ति सही और गलत में भेद नहीं कर पाता",
+          "व्यक्ति समझदारी से निर्णय लेने की क्षमता खो देता है",
+          "व्यक्ति पहले सीखे गए मूल्यों से संबंध नहीं जोड़ पाता"
+        ]
+      }
+    },
+    {
+      "questionId": "L9-JR-MCQ-S-E-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Craving or attachment — the strong pull toward things we like"
+        ],
+        "hi": [
+          "लालसा या आसक्ति — पसंद की चीजों के प्रति तीव्र आकर्षण"
+        ]
+      }
+    },
+    {
+      "questionId": "LB-JR-MCQ-S-M-001",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Knowing the ātmā is permanent should inspire us to perform our duties with less fear and more dedication"
+        ],
+        "hi": [
+          "आत्मा के नित्य होने का ज्ञान हमें कम भय और अधिक समर्पण के साथ अपने कर्तव्य करने के लिए प्रेरित करना चाहिए"
+        ]
+      }
+    }
+  ]
+}

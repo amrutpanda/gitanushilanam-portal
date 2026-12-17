@@ -1,0 +1,753 @@
+{
+  "schemaVersion": 1,
+  "bankVersion": "prepared-c2f37d3ccf98cbba",
+  "category": "Youth_Adult",
+  "questionCount": 50,
+  "sourceHashes": {
+    "Gitanushilanam_2026_Youth_Adult_Source_EN.xlsx": "46fbf86c15e471356c53d94ad5f5408d9324fb3c5154f5fd9bb8da2d311c7046"
+  },
+  "answers": [
+    {
+      "questionId": "YA-001",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Sañjaya"
+        ],
+        "hi": [
+          "संजय"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-002",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Puts on new garments after casting off worn-out ones"
+        ],
+        "hi": [
+          "पुराने, जीर्ण वस्त्र त्यागकर नए वस्त्र पहनता है"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-003",
+      "correctOptionIds": [
+        "C"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "A tortoise withdrawing its limbs"
+        ],
+        "hi": [
+          "जैसे कछुआ अपने अंग समेटता है"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-004",
+      "correctOptionIds": [
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Equanimity in success and failure"
+        ],
+        "hi": [
+          "सफलता और असफलता में समभाव"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-005",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "yogaḥ karmasu kauśalam"
+        ],
+        "hi": [
+          "योगः कर्मसु कौशलम्"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-006",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Dry"
+        ],
+        "hi": [
+          "सुखा"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-007",
+      "correctOptionIds": [
+        "C"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "'I shall not fight'"
+        ],
+        "hi": [
+          "‘मैं युद्ध नहीं करूँगा’"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-008",
+      "correctOptionIds": [
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Smiling"
+        ],
+        "hi": [
+          "मुस्कराते हुए"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-009",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "The ocean, which waters keep entering yet it remains unmoved"
+        ],
+        "hi": [
+          "समुद्र से, जिसमें जल निरंतर प्रवेश करता है, फिर भी वह अचल रहता है"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-010",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "A boat swept away by the wind on water"
+        ],
+        "hi": [
+          "जल पर वायु द्वारा बहाकर ले जाई गई नाव से"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-011",
+      "correctOptionIds": [
+        "C"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Bhīṣma and Droṇa"
+        ],
+        "hi": [
+          "भीष्म और द्रोण"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-012",
+      "correctOptionIds": [
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "A small well whose purposes are served by a great reservoir"
+        ],
+        "hi": [
+          "एक छोटे कुएँ से, जिसके सभी प्रयोजन एक बड़े जलाशय से पूरे हो जाते हैं"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-013",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Brāhmī sthiti, the state of Brahman"
+        ],
+        "hi": [
+          "ब्राह्मी स्थिति, ब्रह्म की अवस्था"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-014",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "A righteous battle"
+        ],
+        "hi": [
+          "धर्मसम्मत युद्ध"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-015",
+      "correctOptionIds": [
+        "C"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Childhood, youth, old age"
+        ],
+        "hi": [
+          "बाल्यावस्था, युवावस्था, वृद्धावस्था"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-016",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Both statements are true"
+        ],
+        "hi": [
+          "दोनों कथन सत्य हैं"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-017",
+      "correctOptionIds": [
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "BG 2.47–53"
+        ],
+        "hi": [
+          "गीता 2.47–53"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-018",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "The complete chain of downfall in BG 2.62–63"
+        ],
+        "hi": [
+          "गीता 2.62–63 में वर्णित पतन की पूरी शृंखला"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-019",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Durvāsā Muni"
+        ],
+        "hi": [
+          "दुर्वासा मुनि"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-020",
+      "correctOptionIds": [
+        "C"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "I am Your disciple, surrendered unto You; please instruct me"
+        ],
+        "hi": [
+          "मैं आपका शिष्य हूँ और आपकी शरण में हूँ; कृपया मुझे उपदेश दें"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-021",
+      "correctOptionIds": [
+        "C",
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "It is unmanifest (avyakta)",
+          "It is inconceivable (acintya)"
+        ],
+        "hi": [
+          "वह अव्यक्त है",
+          "वह अचिन्त्य है"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-022",
+      "correctOptionIds": [
+        "A",
+        "B",
+        "C"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Attachment (rāga)",
+          "Fear (bhaya)",
+          "Anger (krodha)"
+        ],
+        "hi": [
+          "आसक्ति (राग)",
+          "भय",
+          "क्रोध"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-023",
+      "correctOptionIds": [
+        "C"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "P-3, Q-1, R-2, S-4"
+        ],
+        "hi": [
+          "P-3, Q-1, R-2, S-4"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-024",
+      "correctOptionIds": [
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Saṁsāra, the cycle of repeated birth and death"
+        ],
+        "hi": [
+          "संसार — बार-बार जन्म और मृत्यु का चक्र"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-025",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Kṛpaṇāḥ (misers)"
+        ],
+        "hi": [
+          "कृपणाः (कंजूस)"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-026",
+      "correctOptionIds": [
+        "A",
+        "C",
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Never consider yourself the cause of the results",
+          "Never be attached to not doing your duty",
+          "You have a right to perform your prescribed duty"
+        ],
+        "hi": [
+          "स्वयं को कभी कर्मों के फल का कारण न मानें",
+          "अपना कर्तव्य न करने के प्रति कभी आसक्त न हों",
+          "आपको अपना निर्धारित कर्तव्य करने का अधिकार है"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-027",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Transcendent to the three modes (nistrai-guṇya)"
+        ],
+        "hi": [
+          "तीनों गुणों से परे (निस्त्रैगुण्य)"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-028",
+      "correctOptionIds": [
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "3, 1, 4, 2"
+        ],
+        "hi": [
+          "3, 1, 4, 2"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-029",
+      "correctOptionIds": [
+        "C"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "How he speaks, how he sits and how he walks"
+        ],
+        "hi": [
+          "वह कैसे बोलता है, कैसे बैठता है और कैसे चलता है"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-030",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Only Statement I is true"
+        ],
+        "hi": [
+          "केवल कथन I सत्य है"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-031",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "2, 4, 1, 3"
+        ],
+        "hi": [
+          "2, 4, 1, 3"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-032",
+      "correctOptionIds": [
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Kārpaṇya"
+        ],
+        "hi": [
+          "कार्पण्य"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-033",
+      "correctOptionIds": [
+        "A",
+        "C"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "tvāṁ prapannam",
+          "śiṣyas te 'ham"
+        ],
+        "hi": [
+          "त्वां प्रपन्नम्",
+          "शिष्यस्तेऽहम्"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-034",
+      "correctOptionIds": [
+        "A",
+        "B",
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Niryoga-kṣemaḥ (free from concern for gain and security)",
+          "Ātmavān (established in the self)",
+          "Nirdvandvaḥ (free from dualities)"
+        ],
+        "hi": [
+          "निर्योगक्षेमः (प्राप्ति और सुरक्षा की चिंता से मुक्त)",
+          "आत्मवान् (आत्मा में स्थित)",
+          "निर्द्वन्द्वः (द्वन्द्वों से मुक्त)"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-035",
+      "correctOptionIds": [
+        "B",
+        "C",
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Peace (śānti)",
+          "Intelligence (buddhi)",
+          "Steady contemplation (bhāvanā)"
+        ],
+        "hi": [
+          "शांति",
+          "बुद्धि",
+          "स्थिर चिंतन (भावना)"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-036",
+      "correctOptionIds": [
+        "C"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Only Statement II is true"
+        ],
+        "hi": [
+          "केवल कथन II सत्य है"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-037",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Viśvāmitra and Menakā"
+        ],
+        "hi": [
+          "विश्वामित्र और मेनका"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-038",
+      "correctOptionIds": [
+        "C"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "P-3, Q-4, R-1, S-2"
+        ],
+        "hi": [
+          "P-3, Q-4, R-1, S-2"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-039",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Ānandamaya"
+        ],
+        "hi": [
+          "आनन्दमय"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-040",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "P-3, Q-4, R-1, S-2"
+        ],
+        "hi": [
+          "P-3, Q-4, R-1, S-2"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-041",
+      "correctOptionIds": [
+        "C"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "BG 2.16: the unreal has no endurance and the real never ceases to be"
+        ],
+        "hi": [
+          "गीता 2.16: असत् का स्थायी अस्तित्व नहीं है और सत् का अस्तित्व कभी समाप्त नहीं होता"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-042",
+      "correctOptionIds": [
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "BG 2.47"
+        ],
+        "hi": [
+          "गीता 2.47"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-043",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "What is night for all beings is the time of wakefulness for the self-controlled"
+        ],
+        "hi": [
+          "जो सभी प्राणियों के लिए रात्रि है, वह आत्म-संयमी व्यक्ति के जागने का समय है"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-044",
+      "correctOptionIds": [
+        "B"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Therefore you should not grieve over the unavoidable"
+        ],
+        "hi": [
+          "इसलिए तुम्हें अपरिहार्य बात के लिए शोक नहीं करना चाहिए"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-045",
+      "correctOptionIds": [
+        "A",
+        "B",
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Delusion (sammoha)",
+          "Loss of intelligence (buddhi-nāśa)",
+          "Bewilderment of memory (smṛti-vibhrama)"
+        ],
+        "hi": [
+          "भ्रम (सम्मोह)",
+          "बुद्धि का नाश (बुद्धिनाश)",
+          "स्मृति का भ्रमित होना (स्मृति-विभ्रम)"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-046",
+      "correctOptionIds": [
+        "C"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "BG 2.26"
+        ],
+        "hi": [
+          "गीता 2.26"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-047",
+      "correctOptionIds": [
+        "A",
+        "B",
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Madhusūdana",
+          "Govinda",
+          "Hṛṣīkeśa"
+        ],
+        "hi": [
+          "मधुसूदन",
+          "गोविंद",
+          "हृषीकेश"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-048",
+      "correctOptionIds": [
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "No one truly understands it"
+        ],
+        "hi": [
+          "कोई भी उसे वास्तव में नहीं समझता"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-049",
+      "correctOptionIds": [
+        "A"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Conqueror of wealth"
+        ],
+        "hi": [
+          "धन को जीतने वाला"
+        ]
+      }
+    },
+    {
+      "questionId": "YA-050",
+      "correctOptionIds": [
+        "D"
+      ],
+      "correctAnswerText": {
+        "en": [
+          "Both statements are false"
+        ],
+        "hi": [
+          "दोनों कथन असत्य हैं"
+        ]
+      }
+    }
+  ]
+}

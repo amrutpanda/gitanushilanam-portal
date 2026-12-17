@@ -1,0 +1,13 @@
+// LOCAL PREVIEW ONLY. These IDs are synthetic; there are no remote database IDs or secrets.
+{
+  "name": "gitanushilanam-exam-local-preview",
+  "main": "exam-worker.ts",
+  "compatibility_date": "2026-09-11",
+  "workers_dev": false,
+  "dev": { "ip": "127.0.0.1", "port": 8787 },
+  "d1_databases": [
+    { "binding": "QUIZ_DB", "database_name": "exam-preview-quiz", "database_id": "00000000-0000-0000-0000-000000000001", "migrations_dir": "../migrations-quiz" },
+    { "binding": "gitanushilanam_db", "database_name": "exam-preview-participants", "database_id": "00000000-0000-0000-0000-000000000002" },
+    { "binding": "SCHOOL_STUDENTS_DB", "database_name": "exam-preview-schools", "database_id": "00000000-0000-0000-0000-000000000003", "migrations_dir": "../migrations-school-students" }
+  ]
+}

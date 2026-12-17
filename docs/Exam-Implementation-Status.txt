@@ -1,0 +1,171 @@
+GITANUSHILANAM 2026 — EXAM IMPLEMENTATION STATUS
+Updated: 18 December 2026 (IST)
+Reference: docs/Gitanushilanam-2026-Exam-Plan.md
+
+CURRENT STATUS
+The official Main Quiz participant flow, normal test registrations and core
+Competition Management workflow are implemented for LOCAL verification.
+No production deployments, remote migrations, registration emails or pushes were
+performed. Remaining plan items and policy decisions are listed below.
+
+1. QUESTION AND ANSWER PREPARATION — IMPLEMENTED
+- Source workbooks renamed and preserved in exam_questions/.
+- English/Hindi category banks prepared: Junior 74 questions, Senior 84,
+  Youth/Adult 50. Sub Junior remains postponed.
+- Separate structured question and answer-key files; no answer explanations.
+- Prepared 20-question participant sets and separate organizer keys.
+- Runtime importer validates the bilingual banks and converts matching/ordering
+  questions into interactive tile data without rewriting the source workbooks.
+- Stable question IDs and bank versions connect questions to their private keys.
+- YA-048 wording remains flagged for organizer review; supplied wording/key kept.
+
+2. QUESTION SELECTION — IMPLEMENTED
+- A new paper contains exactly 20 questions: 8 single-answer MCQ, 4 True/False,
+  4 multiple-answer MCQ, 2 matching and 2 ordering.
+- All question types are mixed throughout the paper, following the latest choice.
+- Uses the closest available difficulty mix to 30% Easy / 50% Medium / 20% Hard.
+- Junior/Senior respect category/Both eligibility, the lesson cap, at least six
+  lessons and the case-study requirement; case continuations stay with parents.
+- Youth/Adult uses the same type quotas and closest difficulty mix. Its supplied
+  single-chapter bank cannot meet the six-lesson/case-study rules.
+- Shuffled question/option/tile maps are saved with the attempt and reused on
+  refresh. Youth/Adult paired-statement True/False retains its supplied options.
+
+3. PARTICIPANT PAGES — IMPLEMENTED LOCALLY
+- Website pages: main-quiz.html and treasure-hunt-exam.html.
+- Main Quiz uses the competition theme, fonts, language chooser and Sample Quiz
+  timer style, with interactive matching/ordering tiles.
+- Normal participants use their registered email and phone with country code.
+- Excel-imported school students use email plus their 16-digit school Login ID.
+- Login shows the participant's applicable exams/category. The instruction page
+  begins at the welcome heading and does not expose implementation notes.
+- Sub Junior shows postponed. Treasure Hunt opens a Ready soon notice; it has
+  no live question bank or playable examination yet.
+- The Sample Quiz remains a separate practice experience.
+
+4. EXAM LIFECYCLE AND BACKEND — IMPLEMENTED LOCALLY
+- Dedicated modules: exam-config.ts, exam-model.ts, exam-selection.ts,
+  exam-codec.ts and exam-routes.ts, with routing from src/index.ts.
+- Additive schema: migrations-quiz/0003_official_exams.sql in QUIZ_DB.
+- Instructions consume no attempt. Start fixes the paper, language and deadline.
+- One remaining submission by default, 20 minutes total, 60 seconds per question.
+- Super Admin can set remaining submissions (for example 10); a successful submit
+  deducts exactly once. The latest result counts and earlier results are retained.
+- Next moves forward only. Early Next resets the question timer only; expiry
+  advances automatically. No previous-question navigation.
+- Same-tab refresh resumes the saved paper, shuffle maps, draft and timer.
+  A competing tab cannot take ownership of an active attempt.
+- Browser draft recovery plus five-minute server checkpoints; no heartbeat.
+- Server enforces the overall deadline, ownership, revisions and valid answers.
+- Assignment/response BLOBs are versioned. Grading keys stay server-side.
+- Exact-answer grading currently awards one point per correct question; blank,
+  partial or incorrect answers receive zero. Final scoring-policy approval is
+  still required before production.
+- Final submission stores results with idempotent retry handling. Missing final
+  submissions become incomplete and retain the last confirmed save.
+- Completion shows Submission received and a centered Close button. Scores,
+  solutions and receipt numbers are hidden. An internal receipt is retained.
+- Super Admin can reopen incomplete exams, extend individual timers, transfer
+  the existing paper to another session, or set the remaining allowance to zero.
+
+5. OFFICIAL SCHEDULE — CONFIGURED, NOT DEPLOYED
+- Opens: 18 December 2026, 12:00 noon IST.
+- Ends: 20 December 2026 at midnight (exclusive 21 December, 00:00 IST).
+- src/exam-config.ts exposes OFFICIAL_EXAM_OPENS_AT and OFFICIAL_EXAM_DEADLINE.
+- Worker environment variable OFFICIAL_EXAM_DEADLINE can override the closing
+  setting. Changing local code alone does not update a live Worker.
+- The local preview uses an available window outside the official schedule.
+- Audited Competition Management window/timer overrides take precedence over
+  code/environment defaults. Active attempts retain their original deadlines.
+
+6. NORMAL TEST REGISTRATIONS — IMPLEMENTED LOCALLY
+- The separate reviewer page/login/access codes/database binding are retired.
+- Four ordinary registrations use email plus +91 phone on main-quiz.html:
+  Junior, Senior, Youth/Adult and postponed Sub Junior.
+- Each begins with ten submissions. After submitting, another login can start a
+  fresh paper while allowance remains. There is no Try again button.
+- Expired incomplete attempts require explicit organizer reopening.
+- Test registrations are tagged and excluded from official counts, rankings,
+  qualification and default exports. Include test accounts to manage them.
+- Private copy/share file: review_accounts/Reviewer_Access.txt.
+- Organizer-only local token: review_accounts/Organizer_Only.txt.
+- Both files are Git-ignored. Production test registrations are not created yet.
+
+7. COMPETITION MANAGEMENT — IMPLEMENTED LOCALLY
+- New website page: admin-competitions.html, linked only for Super Admins from
+  admin.html. Ordinary dashboard initialization makes no management requests.
+- Separate competition-admin.ts, competition-data.ts, competition-actions.ts;
+  index.ts delegates using the existing Super Admin check for every request.
+- Manually refreshed competition/group summaries; paginated participant search;
+  individual/school/offline sources; test accounts hidden by default.
+- Per-person allowance, explicit incomplete reopening, timer extension, session
+  transfer, submission history and audit history. Every write requires a preview,
+  reason and confirmation; stale previews fail and repeated requests are safe.
+- Shloka and Gita Reel: existing submitted/missing/removed links, View video,
+  revision history, per-round score/maximum/notes/evaluator. Zero is a score;
+  blank is pending. Replaced/removed videos flag evaluations for fresh review.
+  The participant video upload pages and their existing API remain in place.
+- Results: score histogram, mean/median/highest, question-level counts loaded
+  separately, cutoff slider without server requests per move, tied candidates,
+  manual/offline approvals and explicit online/offline score resolution.
+- Cutoffs have separate draft, confirm and publish actions. Published snapshots
+  preserve qualification reasons. Changed populations require a fresh draft.
+- Announcements expose only each signed-in participant's own qualification and
+  approved joining instructions. No notification email is sent automatically.
+- Offline participant creation and row-validated score XLSX/CSV imports. Preview
+  all rows before applying; duplicate/unmatched/uninvited references are rejected.
+  Each row is an audited, retryable update; earlier saved rows survive failures.
+- Excel roster and published-invitation exports omit school Login IDs and keys.
+  Later-round scores require qualification in the preceding published list.
+- Online exam window, duration, question timer and pause controls. Question-bank
+  inventory and private shuffled preview use the shared instructions, language
+  chooser, interactive tiles, timer and completion screen without an attempt.
+- A Main Quiz shortcut is added below the homepage hero alongside Sample Quiz
+  and the existing Shloka/Gita Reel submission links.
+
+8. MIGRATIONS AND LOCAL VERIFICATION
+- QUIZ_DB migrations 0003 (official exams), 0004 (allowances/history/latest result),
+  0005 (competition management) and 0006 (indexed publication membership).
+- Existing participant registration/submission production schema is unchanged.
+- The local fixture schema adds missing registration display fields only locally.
+- Scripts: seed_exam_preview.py, prepare_exam_test_accounts.py,
+  seed_competition_preview.py. None uses remote D1 or sends email.
+- TypeScript and 22 focused official exam/management backend tests pass.
+- Local Chrome management checks pass: separate Shloka/Reel links and revision
+  history, Excel round trip/import including zero, cutoff draft, allowance edit,
+  shared interactive paper preview, mobile layout and no idle/slider polling.
+- Browser script: scripts/test_competition_browser.cjs. Placeholder Drive URLs
+  are intentionally synthetic; this check verifies link handling, not playback.
+- Normal test-account Chrome verification also passes: homepage shortcut, +91
+  email/phone login, two fresh papers and exactly one deduction per submission,
+  completion with only Close and no receipt. The synthetic allowance was restored
+  to ten afterwards. Script: scripts/test_test_accounts_browser.cjs.
+- Worker types regenerated after removing the obsolete local review binding.
+- Local Main Quiz: http://127.0.0.1:5500/main-quiz.html
+- Local management: http://127.0.0.1:5500/admin-competitions.html
+- Local Worker: http://127.0.0.1:8787
+
+9. STILL TO COMPLETE FROM THE BROADER PLAN
+- Browser question-bank import/version assignment and defective-question/key
+  correction with audited selective regrading. Prepared banks are currently
+  validated/imported through scripts/prepare_official_exams.py.
+- Batch offline qualification imports and linking an offline record to a later
+  registration. Individual approval and bulk score import are implemented.
+- Adaptation to the vendor's actual workbook format once supplied; current import
+  uses the provided canonical score template and preceding-round eligibility.
+- Expanded report filters and side-by-side published-list comparisons.
+- Offline roster completeness certification, seat/tie policy and comparability
+  of offline marking must be agreed before operational publication.
+- Treasure Hunt bank/media and Sub Junior exam when the organizer resumes them.
+- Final Hindi/key/content approval including YA-048; confirm scoring, delivery
+  allowance, recovery policy and competition-specific judging rules.
+- Production-size/load verification remains outstanding. Local checks do not
+  establish Cloudflare Free-plan capacity for all participants simultaneously.
+- Production migrations, bank/test-account import, coordinated website/Worker
+  deployment and live verification only after explicit organizer approval.
+
+RELATED DOCUMENTS
+docs/Gitanushilanam-2026-Exam-Plan.md — agreed plan and latest decisions
+docs/Official-Exam-Local-Verification.md — local participant verification
+docs/Exam-Reviewer-Access.md — normal test registrations and handover
+review_accounts/Reviewer_Access.txt — private test-account message (not in Git)

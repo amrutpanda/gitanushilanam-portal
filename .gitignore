@@ -171,8 +171,9 @@ resendKey
 
 # Local database exports contain participant and admin data
 .backups/
+/production_backups/
 /exports/
 /school_registration_excels/
 
-# Private question papers include their answer keys
-/exam_questions/
+# Private reviewer credentials and shareable access notes
+/review_accounts/

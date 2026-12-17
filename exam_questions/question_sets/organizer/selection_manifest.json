@@ -1,0 +1,702 @@
+{
+  "seed": "61b33fcb45edd89368759c87ff922866",
+  "difficulty_target_percent": {
+    "Easy": 30,
+    "Medium": 50,
+    "Hard": 20
+  },
+  "bank_versions": {
+    "Junior": "prepared-0e2f8d8afdcf3633",
+    "Senior": "prepared-b734b63605a5cd0a",
+    "Youth_Adult": "prepared-c2f37d3ccf98cbba"
+  },
+  "source_sha256": {
+    "school": "2ea56efc07ee49b51acc61e4b861a496bb9e73163a3250e791a8bbf6ec75f30c",
+    "adult": "46fbf86c15e471356c53d94ad5f5408d9324fb3c5154f5fd9bb8da2d311c7046"
+  },
+  "youth_adult_rules": "Same type and difficulty ratios. Complex / Verse-based uses the Hard selection bucket. Chapter-only source: no six-lesson constraint or case-study quota.",
+  "sets": {
+    "Junior": {
+      "type_counts": {
+        "MCQ-S": 8,
+        "TF": 4,
+        "MCQ-M": 4,
+        "Match": 2,
+        "Arrange": 2
+      },
+      "difficulty_by_type": {
+        "MCQ-S": {
+          "Easy": 3,
+          "Medium": 4,
+          "Hard": 1
+        },
+        "TF": {
+          "Easy": 1,
+          "Medium": 2,
+          "Hard": 1
+        },
+        "MCQ-M": {
+          "Easy": 0,
+          "Medium": 4,
+          "Hard": 0
+        },
+        "Match": {
+          "Easy": 1,
+          "Medium": 1,
+          "Hard": 0
+        },
+        "Arrange": {
+          "Easy": 0,
+          "Medium": 1,
+          "Hard": 1
+        }
+      },
+      "lesson_counts": {
+        "L1": 4,
+        "L2": 4,
+        "L8": 3,
+        "L9": 1,
+        "L6": 4,
+        "L3": 1,
+        "L5": 2,
+        "L4": 1
+      },
+      "case_study_count": 1,
+      "questions": [
+        {
+          "number": 1,
+          "id": "L1-B-MCQ-S-M-001",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L1",
+          "case_study": false
+        },
+        {
+          "number": 2,
+          "id": "L1-B-MCQ-S-M-002",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L1",
+          "case_study": false
+        },
+        {
+          "number": 3,
+          "id": "L2-B-MCQ-S-E-998",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Easy",
+          "source_difficulty": "Easy",
+          "lesson": "L2",
+          "case_study": false
+        },
+        {
+          "number": 4,
+          "id": "CS1-JR-MCQ-S-M-001",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L8",
+          "case_study": true
+        },
+        {
+          "number": 5,
+          "id": "L9-JR-MCQ-S-E-001",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Easy",
+          "source_difficulty": "Easy",
+          "lesson": "L9",
+          "case_study": false
+        },
+        {
+          "number": 6,
+          "id": "L6-B-MCQ-S-M-002",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L6",
+          "case_study": false
+        },
+        {
+          "number": 7,
+          "id": "L3-B-MCQ-S-H-001",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Hard",
+          "source_difficulty": "Hard",
+          "lesson": "L3",
+          "case_study": false
+        },
+        {
+          "number": 8,
+          "id": "L5-B-MCQ-S-E-001",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Easy",
+          "source_difficulty": "Easy",
+          "lesson": "L5",
+          "case_study": false
+        },
+        {
+          "number": 9,
+          "id": "L6-B-TF-M-001",
+          "type": "TF",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L6",
+          "case_study": false
+        },
+        {
+          "number": 10,
+          "id": "L4-B-TF-M-001",
+          "type": "TF",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L4",
+          "case_study": false
+        },
+        {
+          "number": 11,
+          "id": "L8-B-TF-H-001",
+          "type": "TF",
+          "difficulty_bucket": "Hard",
+          "source_difficulty": "Hard",
+          "lesson": "L8",
+          "case_study": false
+        },
+        {
+          "number": 12,
+          "id": "L5-JR-TF-E-001",
+          "type": "TF",
+          "difficulty_bucket": "Easy",
+          "source_difficulty": "Easy",
+          "lesson": "L5",
+          "case_study": false
+        },
+        {
+          "number": 13,
+          "id": "L1-JR-MCQ-M-M-001",
+          "type": "MCQ-M",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L1",
+          "case_study": false
+        },
+        {
+          "number": 14,
+          "id": "L8-JR-MCQ-M-M-001",
+          "type": "MCQ-M",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L8",
+          "case_study": false
+        },
+        {
+          "number": 15,
+          "id": "L6-JR-MCQ-M-M-001",
+          "type": "MCQ-M",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L6",
+          "case_study": false
+        },
+        {
+          "number": 16,
+          "id": "L2-JR-MCQ-M-M-001",
+          "type": "MCQ-M",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L2",
+          "case_study": false
+        },
+        {
+          "number": 17,
+          "id": "L2-B-Match-M-001",
+          "type": "Match",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L2",
+          "case_study": false
+        },
+        {
+          "number": 18,
+          "id": "L1-B-Match-E-001",
+          "type": "Match",
+          "difficulty_bucket": "Easy",
+          "source_difficulty": "Easy",
+          "lesson": "L1",
+          "case_study": false
+        },
+        {
+          "number": 19,
+          "id": "L2-B-Arrange-M-001",
+          "type": "Arrange",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L2",
+          "case_study": false
+        },
+        {
+          "number": 20,
+          "id": "L6-B-Arrange-H-001",
+          "type": "Arrange",
+          "difficulty_bucket": "Hard",
+          "source_difficulty": "Hard",
+          "lesson": "L6",
+          "case_study": false
+        }
+      ]
+    },
+    "Senior": {
+      "type_counts": {
+        "MCQ-S": 8,
+        "TF": 4,
+        "MCQ-M": 4,
+        "Match": 2,
+        "Arrange": 2
+      },
+      "difficulty_by_type": {
+        "MCQ-S": {
+          "Easy": 2,
+          "Medium": 4,
+          "Hard": 2
+        },
+        "TF": {
+          "Easy": 1,
+          "Medium": 2,
+          "Hard": 1
+        },
+        "MCQ-M": {
+          "Easy": 0,
+          "Medium": 1,
+          "Hard": 3
+        },
+        "Match": {
+          "Easy": 1,
+          "Medium": 1,
+          "Hard": 0
+        },
+        "Arrange": {
+          "Easy": 0,
+          "Medium": 1,
+          "Hard": 1
+        }
+      },
+      "lesson_counts": {
+        "L4": 1,
+        "L1": 4,
+        "L5": 2,
+        "L6": 2,
+        "Bridge": 2,
+        "L9": 2,
+        "L3": 2,
+        "L7": 2,
+        "L8": 2,
+        "L2": 1
+      },
+      "case_study_count": 1,
+      "questions": [
+        {
+          "number": 1,
+          "id": "L4-B-MCQ-S-M-001",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L4",
+          "case_study": false
+        },
+        {
+          "number": 2,
+          "id": "L1-B-MCQ-S-M-001",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L1",
+          "case_study": false
+        },
+        {
+          "number": 3,
+          "id": "L5-B-MCQ-S-E-001",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Easy",
+          "source_difficulty": "Easy",
+          "lesson": "L5",
+          "case_study": false
+        },
+        {
+          "number": 4,
+          "id": "L5-SR-MCQ-S-M-001",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L5",
+          "case_study": false
+        },
+        {
+          "number": 5,
+          "id": "L6-B-MCQ-S-M-001",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L6",
+          "case_study": false
+        },
+        {
+          "number": 6,
+          "id": "LB-B-MCQ-S-E-001",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Easy",
+          "source_difficulty": "Easy",
+          "lesson": "Bridge",
+          "case_study": false
+        },
+        {
+          "number": 7,
+          "id": "L1-SR-MCQ-S-H-001",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Hard",
+          "source_difficulty": "Hard",
+          "lesson": "L1",
+          "case_study": false
+        },
+        {
+          "number": 8,
+          "id": "LB-SR-MCQ-S-H-001",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Hard",
+          "source_difficulty": "Hard",
+          "lesson": "Bridge",
+          "case_study": false
+        },
+        {
+          "number": 9,
+          "id": "L9-B-TF-M-001",
+          "type": "TF",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L9",
+          "case_study": false
+        },
+        {
+          "number": 10,
+          "id": "L3-B-TF-M-001",
+          "type": "TF",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L3",
+          "case_study": false
+        },
+        {
+          "number": 11,
+          "id": "L1-SR-TF-H-999",
+          "type": "TF",
+          "difficulty_bucket": "Hard",
+          "source_difficulty": "Hard",
+          "lesson": "L1",
+          "case_study": false
+        },
+        {
+          "number": 12,
+          "id": "L7-B-TF-E-001",
+          "type": "TF",
+          "difficulty_bucket": "Easy",
+          "source_difficulty": "Easy",
+          "lesson": "L7",
+          "case_study": false
+        },
+        {
+          "number": 13,
+          "id": "L7-SR-MCQ-M-H-001",
+          "type": "MCQ-M",
+          "difficulty_bucket": "Hard",
+          "source_difficulty": "Hard",
+          "lesson": "L7",
+          "case_study": false
+        },
+        {
+          "number": 14,
+          "id": "CS2-SR-MCQ-M-H-001",
+          "type": "MCQ-M",
+          "difficulty_bucket": "Hard",
+          "source_difficulty": "Hard",
+          "lesson": "L9",
+          "case_study": true
+        },
+        {
+          "number": 15,
+          "id": "L3-SR-MCQ-M-M-001",
+          "type": "MCQ-M",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L3",
+          "case_study": false
+        },
+        {
+          "number": 16,
+          "id": "L8-SR-MCQ-M-H-001",
+          "type": "MCQ-M",
+          "difficulty_bucket": "Hard",
+          "source_difficulty": "Hard",
+          "lesson": "L8",
+          "case_study": false
+        },
+        {
+          "number": 17,
+          "id": "L8-B-Match-M-001",
+          "type": "Match",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L8",
+          "case_study": false
+        },
+        {
+          "number": 18,
+          "id": "L1-B-Match-E-001",
+          "type": "Match",
+          "difficulty_bucket": "Easy",
+          "source_difficulty": "Easy",
+          "lesson": "L1",
+          "case_study": false
+        },
+        {
+          "number": 19,
+          "id": "L6-B-Arrange-H-001",
+          "type": "Arrange",
+          "difficulty_bucket": "Hard",
+          "source_difficulty": "Hard",
+          "lesson": "L6",
+          "case_study": false
+        },
+        {
+          "number": 20,
+          "id": "L2-B-Arrange-M-001",
+          "type": "Arrange",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "L2",
+          "case_study": false
+        }
+      ]
+    },
+    "Youth_Adult": {
+      "type_counts": {
+        "MCQ-S": 8,
+        "TF": 4,
+        "MCQ-M": 4,
+        "Match": 2,
+        "Arrange": 2
+      },
+      "difficulty_by_type": {
+        "MCQ-S": {
+          "Easy": 2,
+          "Medium": 4,
+          "Hard": 2
+        },
+        "TF": {
+          "Easy": 1,
+          "Medium": 1,
+          "Hard": 2
+        },
+        "MCQ-M": {
+          "Easy": 0,
+          "Medium": 3,
+          "Hard": 1
+        },
+        "Match": {
+          "Easy": 0,
+          "Medium": 1,
+          "Hard": 1
+        },
+        "Arrange": {
+          "Easy": 0,
+          "Medium": 1,
+          "Hard": 1
+        }
+      },
+      "lesson_counts": {
+        "Chapter 2": 20
+      },
+      "case_study_count": 0,
+      "questions": [
+        {
+          "number": 1,
+          "id": "YA-039",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Hard",
+          "source_difficulty": "Hard",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 2,
+          "id": "YA-020",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Easy",
+          "source_difficulty": "Easy",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 3,
+          "id": "YA-029",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 4,
+          "id": "YA-044",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Hard",
+          "source_difficulty": "Complex / Verse-based",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 5,
+          "id": "YA-011",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Easy",
+          "source_difficulty": "Easy",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 6,
+          "id": "YA-027",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 7,
+          "id": "YA-024",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 8,
+          "id": "YA-025",
+          "type": "MCQ-S",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 9,
+          "id": "YA-016",
+          "type": "TF",
+          "difficulty_bucket": "Easy",
+          "source_difficulty": "Easy",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 10,
+          "id": "YA-036",
+          "type": "TF",
+          "difficulty_bucket": "Hard",
+          "source_difficulty": "Hard",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 11,
+          "id": "YA-050",
+          "type": "TF",
+          "difficulty_bucket": "Hard",
+          "source_difficulty": "Complex / Verse-based",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 12,
+          "id": "YA-030",
+          "type": "TF",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 13,
+          "id": "YA-034",
+          "type": "MCQ-M",
+          "difficulty_bucket": "Hard",
+          "source_difficulty": "Hard",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 14,
+          "id": "YA-022",
+          "type": "MCQ-M",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 15,
+          "id": "YA-021",
+          "type": "MCQ-M",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 16,
+          "id": "YA-026",
+          "type": "MCQ-M",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 17,
+          "id": "YA-038",
+          "type": "Match",
+          "difficulty_bucket": "Hard",
+          "source_difficulty": "Hard",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 18,
+          "id": "YA-023",
+          "type": "Match",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 19,
+          "id": "YA-031",
+          "type": "Arrange",
+          "difficulty_bucket": "Hard",
+          "source_difficulty": "Hard",
+          "lesson": "Chapter 2",
+          "case_study": false
+        },
+        {
+          "number": 20,
+          "id": "YA-028",
+          "type": "Arrange",
+          "difficulty_bucket": "Medium",
+          "source_difficulty": "Medium",
+          "lesson": "Chapter 2",
+          "case_study": false
+        }
+      ]
+    }
+  }
+}
