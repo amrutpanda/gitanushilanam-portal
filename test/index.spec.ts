@@ -221,13 +221,13 @@ describe("Registration API", () => {
         log.mockRestore();
     });
 
-    it.each(['2026-12-01T12:00:00+05:30', '2026-12-14T23:59:59+05:30'])("accepts individual registrations through the deadline at %s", async now => {
-        expect(env.REGISTRATION_DEADLINE).toBe('2026-12-14T23:59:59+05:30');
+    it.each(['2026-12-17T19:00:00+05:30', '2026-12-18T11:59:59.999+05:30'])("accepts individual registrations through the deadline at %s", async now => {
+        expect(env.REGISTRATION_DEADLINE).toBe('2026-12-18T11:59:59.999+05:30');
         vi.spyOn(Date, 'now').mockReturnValue(Date.parse(now));
         expect((await submit(validRegistration, { REGISTRATION_DEADLINE: env.REGISTRATION_DEADLINE })).status).toBe(200);
     });
-    it("closes individual registration after 14 December IST", async () => {
-        vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-15T00:00:00+05:30'));
+    it("closes individual registration at noon IST on 18 December", async () => {
+        vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-18T12:00:00+05:30'));
         expect((await submit(validRegistration, { REGISTRATION_DEADLINE: env.REGISTRATION_DEADLINE })).status).toBe(410);
         expect(await db.prepare('SELECT COUNT(*) FROM registrations').first<number>('COUNT(*)')).toBe(0);
     });
@@ -471,12 +471,12 @@ describe("Institute registration", () => {
         expect((await institute(changes)).status).toBe(400);
         expect(await db.prepare("SELECT COUNT(*) FROM registrations").first("COUNT(*)")).toBe(0);
     });
-    it.each(['2026-12-01T12:00:00+05:30', '2026-12-14T23:59:59+05:30'])("accepts school registrations through the deadline at %s", async now => {
+    it.each(['2026-12-17T19:00:00+05:30', '2026-12-18T11:59:59.999+05:30'])("accepts school registrations through the deadline at %s", async now => {
         vi.spyOn(Date, 'now').mockReturnValue(Date.parse(now));
         expect((await institute({}, { REGISTRATION_DEADLINE: env.REGISTRATION_DEADLINE })).status).toBe(200);
     });
-    it("closes new school registrations after 14 December IST", async () => {
-        vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-15T00:00:00+05:30'));
+    it("closes new school registrations at noon IST on 18 December", async () => {
+        vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-18T12:00:00+05:30'));
         expect((await institute({}, { REGISTRATION_DEADLINE: env.REGISTRATION_DEADLINE })).status).toBe(410);
         expect(await db.prepare('SELECT COUNT(*) FROM registrations').first<number>('COUNT(*)')).toBe(0);
     });
