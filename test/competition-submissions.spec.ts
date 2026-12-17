@@ -94,9 +94,31 @@ describe('Participant submission login', () => {
         expect((await login(undefined,undefined,'wrong-action')).status).toBe(403);
         expect((await login(undefined,'9876543210')).status).toBe(400);
     });
-    it('limits repeated login attempts', async () => {
+    it('limits repeated failed security checks', async () => {
         for (let i=0;i<15;i++) expect((await login(undefined,undefined,'bad')).status).toBe(403);
         expect((await login()).status).toBe(429);
+    });
+    it('allows a classroom of regular participants to log in from one network without using up the failure limits', async () => {
+        for (let i = 11; i <= 61; i++) {
+            const email = `student${i}@example.org`, phone = `+9198765432${i}`;
+            await seed(i, phone, email);
+            const token = await session(email, phone);
+            await api('/api/participant-submissions/logout', 'POST', undefined, token);
+        }
+        for (let i = 0; i < 16; i++) await session();
+        expect(await db.prepare('SELECT COUNT(*) AS n FROM participant_submission_attempts').first('n')).toBe(0);
+    });
+    it('keeps failed credentials limited across successful logins and releases the network after 15 minutes', async () => {
+        const now = Date.now();
+        const clock = vi.spyOn(Date, 'now').mockReturnValue(now);
+        for (let i = 0; i < 15; i++) expect((await login('wrong@example.org')).status).toBe(401);
+        expect((await login('WRONG@example.org', '+91 98765 43210')).status).toBe(429);
+        await session();
+        for (let i = 0; i < 35; i++) expect((await login(`wrong${i}@example.org`)).status).toBe(401);
+        expect((await login()).status).toBe(429);
+        clock.mockReturnValue(now + 900_000);
+        await session();
+        expect((await login('wrong@example.org')).status).toBe(401);
     });
     it('expires sessions, logs out and invalidates access after contact details change', async () => {
         const token = await session();

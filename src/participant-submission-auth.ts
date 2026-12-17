@@ -13,16 +13,23 @@ export async function submissionParticipant(request: Request, env: Env): Promise
         WHERE s.session_hash = ? AND s.expires_at > ? AND r.email = s.email COLLATE NOCASE AND r.phone = s.phone`)
         .bind(hash, now).first<SubmissionParticipant>();
 }
-async function limitLogin(request: Request, env: Env, identity: string): Promise<boolean> {
-    const now = Math.floor(Date.now() / 1000), ip = request.headers.get('CF-Connecting-IP') || 'local';
-    const keys = await Promise.all([submissionHash(`ip:${ip}`), submissionHash(`identity:${identity}`)]);
-    const statements = keys.map(key => env.gitanushilanam_db.prepare(`
-        INSERT INTO participant_submission_attempts (attempt_key, attempts, expires_at) VALUES (?, 1, ?)
-        ON CONFLICT(attempt_key) DO UPDATE SET attempts = CASE WHEN expires_at <= ? THEN 1 ELSE attempts + 1 END,
-        expires_at = CASE WHEN expires_at <= ? THEN excluded.expires_at ELSE expires_at END RETURNING attempts`).bind(key, now + 900, now, now));
-    const result = await env.gitanushilanam_db.batch<{ attempts: number }>([...statements,
-        env.gitanushilanam_db.prepare('DELETE FROM participant_submission_attempts WHERE expires_at <= ?').bind(now)]);
-    return result[0].results[0].attempts <= 50 && result[1].results[0].attempts <= 15;
+async function loginFailures(request: Request, db: D1Database, identity: string) {
+    // A classroom can share one IP. Keep failures separate from previous all-attempt counters.
+    const ip = request.headers.get('CF-Connecting-IP') || 'local';
+    const keys = await Promise.all([submissionHash(`failed:ip:${ip}`), submissionHash(`failed:identity:${identity}`)]);
+    const limited = await db.prepare(`SELECT 1 FROM participant_submission_attempts WHERE expires_at > ?
+        AND ((attempt_key = ? AND attempts >= 50) OR (attempt_key = ? AND attempts >= 15)) LIMIT 1`)
+        .bind(Math.floor(Date.now() / 1000), ...keys).first();
+    async function record() {
+        const now = Math.floor(Date.now() / 1000);
+        const failure = db.prepare(`INSERT INTO participant_submission_attempts (attempt_key, attempts, expires_at)
+            VALUES (?, 1, ?) ON CONFLICT(attempt_key) DO UPDATE SET attempts = attempts + 1`);
+        await db.batch([
+            db.prepare('DELETE FROM participant_submission_attempts WHERE expires_at <= ?').bind(now),
+            ...keys.map(key => failure.bind(key, now + 900))
+        ]);
+    }
+    return { limited, record };
 }
 export async function participantSubmissionLogin(request: Request, env: Env): Promise<Response> {
     const data = await readSubmissionJson(request);
@@ -30,14 +37,19 @@ export async function participantSubmissionLogin(request: Request, env: Env): Pr
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(email)) throw new ValidationError('Enter a valid email address.');
     const id = schoolLoginId(readRequiredText(data.phone, 'Registered phone', 50));
     const phone = id ? null : readPhoneNumber(data.phone, 'Registered phone');
-    if (phone && !await limitLogin(request, env, `${email}:${phone}`)) return jsonResponse(request, { success: false, message: 'Too many login attempts. Please try again in 15 minutes.' }, 429);
+    const failures = phone ? await loginFailures(request, env.gitanushilanam_db, `${email}:${phone}`) : null;
+    if (failures?.limited) return jsonResponse(request, { success: false, message: 'Too many login attempts. Please try again in 15 minutes.' }, 429);
     if (!await verifyTurnstile(readRequiredText(data.turnstile_token, 'Security verification', 2048), request, env.TURNSTILE_SECRET_KEY, 'participant_submission_login')) {
+        await failures?.record();
         return jsonResponse(request, { success: false, message: 'Please complete security verification again.' }, 403);
     }
     if (id) return schoolLogin(request, env, email, id, SESSION_SECONDS);
     const participant = await env.gitanushilanam_db.prepare('SELECT id, email, phone FROM registrations WHERE email = ? COLLATE NOCASE AND phone = ?')
         .bind(email, phone).first<{ id: number; email: string; phone: string }>();
-    if (!participant) return jsonResponse(request, { success: false, message: 'No registration matches this email and phone number.' }, 401);
+    if (!participant) {
+        await failures?.record();
+        return jsonResponse(request, { success: false, message: 'No registration matches this email and phone number.' }, 401);
+    }
     const token = (crypto.randomUUID() + crypto.randomUUID()).replaceAll('-', ''), now = Math.floor(Date.now() / 1000);
     await env.gitanushilanam_db.batch([
         env.gitanushilanam_db.prepare('DELETE FROM participant_submission_sessions WHERE expires_at <= ?').bind(now),
