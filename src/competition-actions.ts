@@ -1,6 +1,7 @@
 import {Env,ValidationError,readRequiredText} from './registration-support';
 import {requestId,submissionHash} from './submission-support';
 import {examAllowance} from './exam-allowances';
+import {deliveryMs} from './exam-config';
 import {category,CompetitionAdmin,getRound,person,selectionPopulation} from './competition-data';
 
 type Input={action:string;round:string;participant?:string;data:Record<string,any>};
@@ -15,7 +16,7 @@ async function build(env:Env,input:Input,admin:CompetitionAdmin):Promise<Built> 
         await person(env,r,ref);const remaining=finite(d.remaining_submissions,'remaining submissions',0,1000);
         if(!Number.isInteger(remaining)||typeof d.reopen_incomplete!=='boolean')throw new ValidationError('Use a whole-number allowance and choose whether to reopen an incomplete exam.');
         const attempt=await db.prepare('SELECT id,status,deadline,delivery_ms FROM official_attempts WHERE exam=? AND participant=?').bind(r.id,ref).first<any>();
-        if(d.reopen_incomplete && attempt?.status==='active' && Date.now()<=attempt.deadline+attempt.delivery_ms)throw new ValidationError('An active exam must keep its original timer. Reopen is only for incomplete or expired exams.');
+        if(d.reopen_incomplete && attempt?.status==='active' && Date.now()<=attempt.deadline+deliveryMs(r.id,attempt.delivery_ms))throw new ValidationError('An active exam must keep its original timer. Reopen is only for incomplete or expired exams.');
         const before={allowance:await examAllowance(db,r.id,ref),attempt};
         return {before,after:{remaining_submissions:remaining,reopen_incomplete:d.reopen_incomplete},statements:token=>[
             db.prepare(`INSERT INTO official_allowances(exam,participant,remaining_submissions,reopen_incomplete) SELECT ?,?,?,? WHERE ${guard}

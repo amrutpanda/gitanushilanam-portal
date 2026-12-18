@@ -4,7 +4,7 @@ import { readSubmissionJson, requestId, submissionHash } from './submission-supp
 import { Answer, Assignment, Attempt, Content, Exam, Language, Meta, Question, SAVE_MS, isTiles } from './exam-model';
 import { selectQuestions, randomSource, shuffle } from './exam-selection';
 import { examAllowance, permitsNewAttempt } from './exam-allowances';
-import { effectiveExam } from './exam-config';
+import { effectiveExam, deliveryMs } from './exam-config';
 import { decodeResponses, encodeResponses, packAssignment, stableAnswer, unpackAssignment } from './exam-codec';
 
 class ExamError extends Error { constructor(public status: number, message: string) { super(message); } }
@@ -14,6 +14,7 @@ const findAttempt = (db: D1Database, exam: string, participant: string) =>
 function snapshot(a: Attempt, exam: Exam) {
     return { id:a.id, attempt_no:a.attempt_no, session_version:a.session_version, revision:a.revision,
         language:a.language, category:a.category, started_at:a.started_at, deadline:a.deadline,
+        delivery_ms:deliveryMs(a.exam,a.delivery_ms),
         position:a.position, next_at:a.next_at, saved_at:a.saved_at, status:a.status,
         submitted_at:a.submitted_at, receipt:a.receipt,
         result:a.status==='submitted' ? exam.results_published ? {score:a.score,maximum:20} : 'pending_publication' : null };
@@ -75,23 +76,26 @@ export async function handleOfficialExams(request: Request, env: Env, localPrevi
         if (!eligible(exam)) return reply({message:'Your registration does not include this competition.'},403);
         const data=await readSubmissionJson(request), now=Date.now();
         let attempt=await findAttempt(db,id,owner);
-        if (attempt?.status==='active' && now>attempt.deadline+attempt.delivery_ms) {
-            await db.prepare("UPDATE official_attempts SET status='incomplete' WHERE id=? AND status='active' AND deadline+delivery_ms<?")
-                .bind(attempt.id,now).run();
+        const delivery=attempt ? deliveryMs(id,attempt.delivery_ms) : exam.delivery_ms;
+        if (attempt?.status==='active' && now>attempt.deadline+delivery) {
+            await db.prepare("UPDATE official_attempts SET status='incomplete' WHERE id=? AND status='active' AND deadline+?<?")
+                .bind(attempt.id,delivery,now).run();
             attempt=await findAttempt(db,id,owner);
         }
         const bank=await db.prepare('SELECT bank_version FROM official_exam_banks WHERE exam=? AND category=?')
             .bind(id,participant.participant_group||'').first<{bank_version:string}>();
-        let allowance=await examAllowance(db,id,owner);
-        const canStart=permitsNewAttempt(attempt,allowance);
+        const allowance=await examAllowance(db,id,owner);
+        const canStart=await permitsNewAttempt(db,attempt,allowance);
+        const checkpoint=attempt?.status==='incomplete' && attempt.saved_at!==null && id==='main-quiz-r1';
         const unavailable=participant.participant_group==='sub_junior' ? 'The Sub Junior exam has been postponed.'
             : !bank ? 'The question bank for this examination and category is not available yet.'
             : !exam.enabled ? 'This examination is not open yet.'
             : now<exam.opens_at ? 'This examination has not opened yet.'
             : now>=exam.closes_at ? 'The examination start window has closed.' : allowance.remaining_submissions<1 ? 'No submissions remaining. Contact the organizer if another attempt is needed.'
-            : attempt?.status==='incomplete' && !allowance.reopen_incomplete ? 'This incomplete exam needs organizer approval before another start.' : null;
+            : attempt?.status==='incomplete' && !canStart ? 'This incomplete exam needs organizer approval before another start.' : null;
         if (action==='status') return reply({exam:{id,title:exam.title,opens_at:exam.opens_at,closes_at:exam.closes_at,
-            duration_ms:exam.duration_ms,step_ms:exam.step_ms,save_ms:SAVE_MS,local_preview:localPreview},
+            duration_ms:exam.duration_ms,step_ms:exam.step_ms,save_ms:SAVE_MS,delivery_ms:exam.delivery_ms,local_preview:localPreview},
+            recovery:attempt?.status==='incomplete' && canStart && !unavailable ? (checkpoint?'checkpoint':'restart') : null,
             attempt:attempt?snapshot(attempt,exam):null,remaining_submissions:allowance.remaining_submissions,can_start_new:canStart && !unavailable,unavailable:attempt?.status==='active'?null:unavailable});
         const hash=await credential(data);
         if (action==='start') {
@@ -100,39 +104,57 @@ export async function handleOfficialExams(request: Request, env: Env, localPrevi
                 if (data.language!=='en' && data.language!=='hi') fail(400,'Choose English or Hindi.');
                 if (attempt && data.previous_attempt_id!==attempt.id) fail(409,'The exam changed. Reopen the instructions before starting again.');
                 const attemptId=requestId(data.id);
-                const rows=await db.prepare('SELECT id,source_id,type,difficulty,lesson,case_study,parent_id FROM official_questions WHERE bank_version=?')
-                    .bind(bank!.bank_version).all<Meta>();
-                const random=randomSource(), selected=selectQuestions(rows.results,participant.participant_group!,random);
-                const ids=selected.map(q=>q.id);
-                const contents=await db.prepare(`SELECT id,content FROM official_questions WHERE bank_version=? AND id IN (${ids.map(()=>'?').join(',')})`)
-                    .bind(bank!.bank_version,...ids).all<{id:number;content:string}>();
-                const sizes=new Map(contents.results.map(row=>{
-                    const q=(JSON.parse(row.content) as Content).en; return [row.id,(q.tiles||q.options)!.length];
-                }));
-                const assigned: Assignment={version:1,questions:selected.map(q=>{
-                    const size=sizes.get(q.id)!;
-                    return {id:q.id,type:q.type,size,order:shuffle(Array.from({length:size},(_,i)=>i+1),random)};
-                })};
-                const started=Date.now(), deadline=Math.min(started+exam.duration_ms,exam.closes_at);
-                if (started>=exam.closes_at) fail(403,'The examination start window has closed.');
                 const initial=db.prepare('INSERT OR IGNORE INTO official_allowances(exam,participant) VALUES(?,?)').bind(id,owner);
-                const values=[attemptId,id,owner,participant.participant_group,data.language,bank!.bank_version,hash,
-                    started,deadline,exam.step_ms,exam.delivery_ms,packAssignment(assigned),encodeResponses(assigned,Array(20).fill(0)),Math.min(deadline,started+exam.step_ms)];
-                const insert=db.prepare(`INSERT INTO official_attempts
-                    (id,exam,participant,category,language,bank_version,session_hash,started_at,deadline,step_ms,delivery_ms,assignment,responses,next_at)
-                    SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM official_allowances WHERE exam=? AND participant=? AND remaining_submissions>0)
-                    ON CONFLICT(exam,participant) DO NOTHING`).bind(...values,id,owner);
-                const replace=attempt ? db.prepare(`UPDATE official_attempts SET id=?,attempt_no=attempt_no+1,
-                    category=?,language=?,bank_version=?,session_hash=?,session_version=session_version+1,revision=0,
-                    started_at=?,deadline=?,step_ms=?,delivery_ms=?,assignment=?,responses=?,position=0,next_at=?,saved_at=NULL,
-                    status='active',submitted_at=NULL,receipt=NULL,score=NULL,answered=NULL
-                    WHERE id=? AND status IN ('submitted','incomplete') AND EXISTS(SELECT 1 FROM official_allowances
-                    WHERE exam=? AND participant=? AND remaining_submissions>0 AND (official_attempts.status='submitted' OR reopen_incomplete=1))`)
-                    .bind(attemptId,participant.participant_group,data.language,bank!.bank_version,hash,started,deadline,
-                        exam.step_ms,exam.delivery_ms,packAssignment(assigned),encodeResponses(assigned,Array(20).fill(0)),
-                        Math.min(deadline,started+exam.step_ms),attempt.id,id,owner) : insert;
+                let replace:D1PreparedStatement;
+                if (checkpoint && attempt && attempt.saved_at!==null) {
+                    // Retain the exact paper and responses. Pause both clocks at the
+                    // last confirmed save, including on a second interruption.
+                    const started=Date.now();
+                    const paused=Math.max(attempt.started_at,attempt.saved_at);
+                    const deadline=Math.min(exam.closes_at,started+attempt.deadline-paused);
+                    if (deadline<=started) fail(403,'The examination window has closed.');
+                    const stepLeft=Math.min(attempt.step_ms,Math.max(0,attempt.next_at-paused));
+                    const nextAt=Math.min(deadline,started+stepLeft);
+                    replace=db.prepare(`UPDATE official_attempts SET id=?,attempt_no=attempt_no+1,
+                        session_hash=?,session_version=session_version+1,started_at=?,deadline=?,next_at=?,
+                        delivery_ms=?,status='active'
+                        WHERE id=? AND status='incomplete' AND saved_at=? AND EXISTS(
+                            SELECT 1 FROM official_allowances WHERE exam=? AND participant=? AND remaining_submissions>0 AND version=?)`)
+                        .bind(attemptId,hash,started,deadline,nextAt,exam.delivery_ms,attempt.id,attempt.saved_at,id,owner,allowance.version);
+                } else {
+                    const rows=await db.prepare('SELECT id,source_id,type,difficulty,lesson,case_study,parent_id FROM official_questions WHERE bank_version=?')
+                        .bind(bank!.bank_version).all<Meta>();
+                    const random=randomSource(), selected=selectQuestions(rows.results,participant.participant_group!,random);
+                    const ids=selected.map(q=>q.id);
+                    const contents=await db.prepare(`SELECT id,content FROM official_questions WHERE bank_version=? AND id IN (${ids.map(()=>'?').join(',')})`)
+                        .bind(bank!.bank_version,...ids).all<{id:number;content:string}>();
+                    const sizes=new Map(contents.results.map(row=>{
+                        const q=(JSON.parse(row.content) as Content).en; return [row.id,(q.tiles||q.options)!.length];
+                    }));
+                    const assigned: Assignment={version:1,questions:selected.map(q=>{
+                        const size=sizes.get(q.id)!;
+                        return {id:q.id,type:q.type,size,order:shuffle(Array.from({length:size},(_,i)=>i+1),random)};
+                    })};
+                    const started=Date.now(), deadline=Math.min(started+exam.duration_ms,exam.closes_at);
+                    if (started>=exam.closes_at) fail(403,'The examination start window has closed.');
+                    const values=[attemptId,id,owner,participant.participant_group,data.language,bank!.bank_version,hash,
+                        started,deadline,exam.step_ms,exam.delivery_ms,packAssignment(assigned),encodeResponses(assigned,Array(20).fill(0)),Math.min(deadline,started+exam.step_ms)];
+                    const insert=db.prepare(`INSERT INTO official_attempts
+                        (id,exam,participant,category,language,bank_version,session_hash,started_at,deadline,step_ms,delivery_ms,assignment,responses,next_at)
+                        SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM official_allowances WHERE exam=? AND participant=? AND remaining_submissions>0)
+                        ON CONFLICT(exam,participant) DO NOTHING`).bind(...values,id,owner);
+                    replace=attempt ? db.prepare(`UPDATE official_attempts SET id=?,attempt_no=attempt_no+1,
+                        category=?,language=?,bank_version=?,session_hash=?,session_version=session_version+1,revision=0,
+                        started_at=?,deadline=?,step_ms=?,delivery_ms=?,assignment=?,responses=?,position=0,next_at=?,saved_at=NULL,
+                        status='active',submitted_at=NULL,receipt=NULL,score=NULL,answered=NULL
+                        WHERE id=? AND status IN ('submitted','incomplete') AND EXISTS(SELECT 1 FROM official_allowances
+                        WHERE exam=? AND participant=? AND remaining_submissions>0 AND version=?)`)
+                        .bind(attemptId,participant.participant_group,data.language,bank!.bank_version,hash,started,deadline,
+                            exam.step_ms,exam.delivery_ms,packAssignment(assigned),encodeResponses(assigned,Array(20).fill(0)),
+                            Math.min(deadline,started+exam.step_ms),attempt.id,id,owner,allowance.version) : insert;
+                }
                 await db.batch([initial,replace,db.prepare(`UPDATE official_allowances SET reopen_incomplete=0
-                    WHERE exam=? AND participant=? AND EXISTS(SELECT 1 FROM official_attempts WHERE id=? AND status='active')`).bind(id,owner,attemptId)]);
+                    WHERE exam=? AND participant=? AND reopen_incomplete=1 AND EXISTS(SELECT 1 FROM official_attempts WHERE id=? AND status='active')`).bind(id,owner,attemptId)]);
                 attempt=await findAttempt(db,id,owner);
             }
             if (!attempt) throw new Error('Attempt creation failed.');
@@ -152,7 +174,7 @@ export async function handleOfficialExams(request: Request, env: Env, localPrevi
         if (data.id!==current.id) fail(409,'This request belongs to an earlier exam. It cannot change the current attempt.');
         if (current.status==='submitted') return reply({attempt:snapshot(current,exam)});
         checkOwner(current,hash,data);
-        if (current.status==='incomplete') return reply({attempt:snapshot(current,exam),message:'Time has expired. The last confirmed save is retained for organizer review.'},410);
+        if (current.status==='incomplete') return reply({attempt:snapshot(current,exam),message:'The delivery window ended. Check the exam instructions for recovery options.'},410);
         if (!Number.isSafeInteger(data.revision) || (data.revision as number)<1) fail(400,'Invalid save revision.');
         if ((data.revision as number)<=current.revision) return reply({attempt:snapshot(current,exam),message:'A newer save is already recorded.'},409);
         const assigned=unpackAssignment(current.assignment);
@@ -187,13 +209,13 @@ export async function handleOfficialExams(request: Request, env: Env, localPrevi
                 if (JSON.stringify(stableAnswer(a,assigned.questions[i]))===JSON.stringify(map.get(assigned.questions[i].id))) score++;
             });
             const committedAt=Date.now();
-            if (committedAt>current.deadline+current.delivery_ms) fail(410,'Submission arrived after the delivery allowance. The last saved answers remain for review.');
+            if (committedAt>current.deadline+delivery) fail(410,'The delivery window ended. Check the exam instructions for recovery options.');
             await db.prepare(`UPDATE official_attempts SET responses=?,position=?,next_at=?,revision=?,saved_at=?,
                 status='submitted',submitted_at=?,receipt=?,score=?,answered=?
-                WHERE id=? AND status='active' AND session_version=? AND revision<? AND deadline+delivery_ms>=?
+                WHERE id=? AND status='active' AND session_version=? AND revision<? AND deadline+?>=?
                 AND EXISTS(SELECT 1 FROM official_allowances WHERE exam=official_attempts.exam AND participant=official_attempts.participant AND remaining_submissions>0)`)
                 .bind(responseBlob,position,nextAt,revision,committedAt,committedAt,crypto.randomUUID(),score,answered,
-                    current.id,current.session_version,revision,committedAt).run();
+                    current.id,current.session_version,revision,delivery,committedAt).run();
         }
         const saved=await findAttempt(db,id,owner);
         if (!saved) throw new Error('Attempt missing.');

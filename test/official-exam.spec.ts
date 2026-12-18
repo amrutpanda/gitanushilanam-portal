@@ -208,8 +208,8 @@ describe('official attempt lifecycle',()=>{
         const resumed=await call('start',input());expect(resumed.attempt.position).toBe(8);
         const altered=Array(20).fill(0);altered[0]=1;
         expect((await call('submit',payload(resumed.attempt,{answers:altered}))).code).toBe(400);
-        clock=start+1206000;
-        const expired=await call('start',input());expect(expired.attempt.status).toBe('incomplete');
+        clock=start+1260001;
+        const expired=await call('status');expect(expired.attempt.status).toBe('incomplete');
         expect((await row()).saved_at).toBe(start+300000);expect((await row()).score).toBeNull();
         expect(await db.prepare('SELECT COUNT(*) n FROM official_results').first('n')).toBe(0);
     });
@@ -233,7 +233,11 @@ describe('official attempt lifecycle',()=>{
         const issued=await call('start',input());
         expect((await call('submit',payload(issued.attempt,{session_version:2}))).code).toBe(409);
         expect((await call('status',{},'')).code).toBe(401);
-        clock=issued.attempt.deadline+5000;
+        expect(issued.attempt.delivery_ms).toBe(60000);
+        await db.prepare('UPDATE official_attempts SET delivery_ms=5000').run(); // Older open tab
+        clock=issued.attempt.deadline+60000;
+        expect((await call('save',payload(issued.attempt))).code).toBe(410);
+        expect((await call('status')).can_start_new).toBe(false);
         expect((await call('submit',payload(issued.attempt))).attempt.status).toBe('submitted');
     });
 });
@@ -268,17 +272,60 @@ describe('submission allowances and retained history',()=>{
         expect(await db.prepare('SELECT attempt_id FROM official_results').first('attempt_id')).toBe(previous.id);
         expect((await call('status')).can_start_new).toBe(false);
     });
-    it('does not deduct on start/expiry and requires explicit reopening of incomplete attempts',async()=>{
+    it('archives and restarts papers with no save, with a ten-recovery limit and an admin override',async()=>{
         const issued=await call('start',input());
-        clock=issued.attempt.deadline+6000;
+        let paper=issued.attempt;
+        for (let n=1;n<=10;n++) {
+            clock=paper.deadline+60001;
+            expect((await call('submit',payload(paper))).code).toBe(410);
+            expect((await call('status')).recovery).toBe('restart');
+            const next=await call('start',{...input(),previous_attempt_id:paper.id});
+            expect(next.attempt).toMatchObject({attempt_no:n+1,status:'active',position:0,deadline:clock+1200000});
+            expect((await call('submit',payload(paper))).code).toBe(409);
+            paper=next.attempt;
+        }
+        clock=paper.deadline+60001;
         expect((await call('status')).remaining_submissions).toBe(1);
         expect((await call('status')).can_start_new).toBe(false);
         await db.prepare("UPDATE official_allowances SET reopen_incomplete=1 WHERE participant='registration:1'").run();
         expect((await call('status')).can_start_new).toBe(true);
-        const next=await call('start',{...input(),previous_attempt_id:issued.attempt.id});
+        const next=await call('start',{...input(),previous_attempt_id:paper.id});
+        expect(next.attempt.attempt_no).toBe(12);
         expect(next.attempt.id).not.toBe(issued.attempt.id);
         expect(await db.prepare('SELECT status FROM official_attempt_history WHERE id=?').bind(issued.attempt.id).first('status')).toBe('incomplete');
         expect((await call('status')).remaining_submissions).toBe(1);
+    });
+    it('recovers one saved paper with its own language, answers and remaining clocks across competing starts',async()=>{
+        const issued=await call('start',{...input(),language:'hi'});
+        const answers=issued.answers.slice();
+        const first=issued.questions[0];
+        answers[0]=first.tiles?[1,...Array(first.tiles.length-1).fill(0)]:1;
+        clock=start+315000;
+        expect((await call('save',payload(issued.attempt,{answers,position:7,next_at:start+345000}))).code).toBe(200);
+        clock=issued.attempt.deadline+60001;
+        expect((await call('status')).recovery).toBe('checkpoint');
+        const restart={...input(),previous_attempt_id:issued.attempt.id};
+        const next=await Promise.all([call('start',restart),call('start',{...restart,id:crypto.randomUUID()})]);
+        expect(next.map(r=>r.code).sort()).toEqual([200,409]);
+        const resumed=next.find(r=>r.code===200)!;
+        expect(resumed.attempt).toMatchObject({attempt_no:2,position:7,language:'hi',deadline:clock+885000,next_at:clock+30000});
+        expect(resumed.questions).toEqual(issued.questions);
+        expect(resumed.answers).toEqual(answers);
+        expect((await call('submit',payload(issued.attempt))).code).toBe(409);
+        const submitted=await call('submit',payload(resumed.attempt,{answers}));
+        expect(submitted.attempt.receipt).toBeTruthy();
+        expect((await call('status')).can_start_new).toBe(false);
+        expect((await call('status')).recovery).toBeNull();
+    });
+    it('blocks expired recovery when the allowance is zero or the exam window is closed',async()=>{
+        const {attempt}=await call('start',input());
+        clock=attempt.deadline+60001;
+        await db.prepare('UPDATE official_allowances SET remaining_submissions=0').run();
+        expect((await call('status')).can_start_new).toBe(false);
+        await db.prepare('UPDATE official_allowances SET remaining_submissions=1').run();
+        await db.prepare('UPDATE official_exams SET enabled=0').run();
+        expect((await call('status')).can_start_new).toBe(false);
+        expect((await call('start',{...input(),previous_attempt_id:attempt.id})).code).toBe(403);
     });
 });
 

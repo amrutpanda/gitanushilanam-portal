@@ -2,7 +2,7 @@ import {Env,ValidationError,isAllowedOrigin,jsonResponse} from './registration-s
 import {readSubmissionJson} from './submission-support';
 import {CompetitionAdmin,Round,category,getRound,participantPage,person,selectionPopulation,testReferences} from './competition-data';
 import {competitionAction} from './competition-actions';
-import {effectiveExam} from './exam-config';
+import {effectiveExam,MAIN_DELIVERY_MS} from './exam-config';
 import {Exam,Meta,Content,Assignment} from './exam-model';
 import {selectQuestions,randomSource,shuffle} from './exam-selection';
 import {content} from './exam-routes';
@@ -18,10 +18,11 @@ async function summary(env:Env,r:Round,group:string,local:boolean) {
     const school=r.competition==='bhagavad_gita_quiz'?await env.SCHOOL_STUDENTS_DB.prepare(`SELECT COUNT(*) n FROM school_roster WHERE login_issued=1 ${filter}`).bind(...(group?[group]:[])).first<number>('n'):0;
     const scoped=group?' AND category=?':'';
     const args=[r.id,...(group?[group]:[])];
+    const now=Date.now(), delivery=r.id==='main-quiz-r1'?String(MAIN_DELIVERY_MS):'delivery_ms';
     const reads=await env.QUIZ_DB.batch([
-        env.QUIZ_DB.prepare(`SELECT COUNT(*) started,SUM(status='submitted') submitted,SUM(status='active' AND deadline>=?) active,
-            SUM(status='incomplete' OR (status='active' AND deadline<?)) incomplete FROM official_attempts a
-            WHERE exam=? ${scoped} AND NOT EXISTS(SELECT 1 FROM official_test_participants t WHERE t.participant=a.participant)`).bind(Date.now(),Date.now(),...args),
+        env.QUIZ_DB.prepare(`SELECT COUNT(*) started,SUM(status='submitted') submitted,SUM(status='active' AND deadline+${delivery}>=?) active,
+            SUM(status='incomplete' OR (status='active' AND deadline+${delivery}<?)) incomplete FROM official_attempts a
+            WHERE exam=? ${scoped} AND NOT EXISTS(SELECT 1 FROM official_test_participants t WHERE t.participant=a.participant)`).bind(now,now,...args),
         env.QUIZ_DB.prepare(`SELECT COUNT(*) evaluated,SUM(attended) attended,COUNT(score) graded FROM competition_scores s WHERE round=? ${scoped} AND NOT EXISTS(SELECT 1 FROM official_test_participants t WHERE t.participant=s.participant)`).bind(...args),
         env.QUIZ_DB.prepare('SELECT * FROM official_exams WHERE id=?').bind(r.id),
         env.QUIZ_DB.prepare(`SELECT COUNT(*) n FROM competition_scores s JOIN official_attempts a ON a.exam=s.round AND a.participant=s.participant WHERE s.round=? ${group?'AND s.category=?':''}`).bind(...args)

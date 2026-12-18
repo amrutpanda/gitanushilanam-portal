@@ -6,6 +6,11 @@ export const OFFICIAL_EXAM_OPENS_AT = '2026-12-18T12:00:00+05:30';
 import { Env } from './registration-support';
 import { Exam } from './exam-model';
 
+// The original exam settings table caps delivery_ms at 30 seconds. Apply the
+// Main Quiz policy here, including to papers issued before this release.
+export const MAIN_DELIVERY_MS = 60_000;
+export const deliveryMs = (id:string, stored:number) => id==='main-quiz-r1' ? MAIN_DELIVERY_MS : stored;
+
 export function configuredExam(exam: Exam, deadlineOverride?: string): Exam {
     if (exam.id !== 'main-quiz-r1') return exam;
     // Date strings use an explicit zone; never depend on the computer's timezone.
@@ -19,5 +24,6 @@ export function configuredExam(exam: Exam, deadlineOverride?: string): Exam {
 export async function effectiveExam(env:Env,exam:Exam,local=false) {
     const base=local?exam:configuredExam(exam,env.OFFICIAL_EXAM_DEADLINE);
     const override=await env.QUIZ_DB.prepare('SELECT settings FROM official_exam_settings WHERE exam=?').bind(exam.id).first<{settings:string}>();
-    return override?{...base,...JSON.parse(override.settings)} as Exam:base;
+    const effective=override?{...base,...JSON.parse(override.settings)} as Exam:base;
+    return {...effective,delivery_ms:deliveryMs(effective.id,effective.delivery_ms)};
 }
