@@ -41,7 +41,7 @@ async function paper(env:Env,r:Round,group:string,language:string) {
     const meta=await env.QUIZ_DB.prepare('SELECT id,source_id,type,difficulty,lesson,case_study,parent_id,content FROM official_questions WHERE bank_version=?').bind(bank.bank_version).all<Meta&{content:string}>();
     const random=randomSource(),chosen=selectQuestions(meta.results,group,random);
     const assignment:Assignment={version:1,questions:chosen.map(q=>{const c=(JSON.parse((q as Meta&{content:string}).content) as Content).en;const size=(c.tiles||c.options)!.length;return {id:q.id,type:q.type,size,order:shuffle(Array.from({length:size},(_,i)=>i+1),random)};})};
-    return {questions:await content(env.QUIZ_DB,bank.bank_version,assignment,language as 'en'|'hi'),bank_version:bank.bank_version};
+    return {questions:await content(env.QUIZ_DB,bank.bank_version,assignment,language as 'en'|'hi',r.id),bank_version:bank.bank_version};
 }
 async function questionAnalysis(env:Env,r:Round,group:string,offset:number) {
     const rows=await env.QUIZ_DB.prepare(`SELECT h.* FROM official_results r JOIN official_attempt_history h ON h.id=r.attempt_id

@@ -5,21 +5,24 @@ import { Answer, Assignment, Attempt, Content, Exam, Language, Meta, Question, S
 import { selectQuestions, randomSource, shuffle } from './exam-selection';
 import { examAllowance, permitsNewAttempt } from './exam-allowances';
 import { effectiveExam, deliveryMs } from './exam-config';
+import { marksFor, maximumFor } from './exam-scoring';
 import { decodeResponses, encodeResponses, packAssignment, stableAnswer, unpackAssignment } from './exam-codec';
 
 class ExamError extends Error { constructor(public status: number, message: string) { super(message); } }
 const fail = (status: number, message: string): never => { throw new ExamError(status,message); };
 const findAttempt = (db: D1Database, exam: string, participant: string) =>
-    db.prepare('SELECT * FROM official_attempts WHERE exam=? AND participant=?').bind(exam,participant).first<Attempt>();
+    db.prepare(`SELECT a.*,CASE WHEN a.status='submitted' THEN
+        (SELECT maximum FROM official_results WHERE attempt_id=a.id) END AS maximum
+        FROM official_attempts a WHERE a.exam=? AND a.participant=?`).bind(exam,participant).first<Attempt>();
 function snapshot(a: Attempt, exam: Exam) {
     return { id:a.id, attempt_no:a.attempt_no, session_version:a.session_version, revision:a.revision,
         language:a.language, category:a.category, started_at:a.started_at, deadline:a.deadline,
         delivery_ms:deliveryMs(a.exam,a.delivery_ms),
         position:a.position, next_at:a.next_at, saved_at:a.saved_at, status:a.status,
         submitted_at:a.submitted_at, receipt:a.receipt,
-        result:a.status==='submitted' ? exam.results_published ? {score:a.score,maximum:20} : 'pending_publication' : null };
+        result:a.status==='submitted' ? exam.results_published ? {score:a.score,maximum:a.maximum??20} : 'pending_publication' : null };
 }
-export async function content(db: D1Database, bank: string, assignment: Assignment, language: Language): Promise<Question[]> {
+export async function content(db: D1Database, bank: string, assignment: Assignment, language: Language,exam:string): Promise<Question[]> {
     const ids=assignment.questions.map(q=>q.id);
     const rows=await db.prepare(`SELECT id,content FROM official_questions WHERE bank_version=? AND id IN (${ids.map(()=>'?').join(',')})`)
         .bind(bank,...ids).all<{id:number;content:string}>();
@@ -28,9 +31,10 @@ export async function content(db: D1Database, bank: string, assignment: Assignme
         const source=map.get(q.id)?.[language];
         if (!source) throw new Error('Assigned question is missing.');
         // Explicit presentation allowlist. Stable IDs, shuffle maps and keys stay private.
-        if (isTiles(q)) return {text:source.text, kind:source.kind,
+        const marks=marksFor(exam,q.type);
+        if (isTiles(q)) return {text:source.text, kind:source.kind, marks,
             tiles:q.order.map(id=>source.tiles![id-1]), ...(source.terms ? {terms:source.terms} : {})};
-        return {text:source.text, multiple:q.type==='MCQ-M', options:q.order.map(id=>source.options![id-1])};
+        return {text:source.text, multiple:q.type==='MCQ-M', marks, options:q.order.map(id=>source.options![id-1])};
     });
 }
 async function credential(data: Record<string,unknown>): Promise<string> {
@@ -167,7 +171,7 @@ export async function handleOfficialExams(request: Request, env: Env, localPrevi
             checkOwner(attempt,hash);
             const assigned=unpackAssignment(attempt.assignment);
             return reply({attempt:snapshot(attempt,exam),step_ms:attempt.step_ms,save_ms:SAVE_MS,
-                questions:await content(db,attempt.bank_version,assigned,attempt.language),answers:decodeResponses(assigned,attempt.responses)});
+                questions:await content(db,attempt.bank_version,assigned,attempt.language,id),answers:decodeResponses(assigned,attempt.responses)});
         }
         if (!attempt) fail(404,'Start the examination from its instructions first.');
         const current=attempt!;
@@ -206,16 +210,22 @@ export async function handleOfficialExams(request: Request, env: Env, localPrevi
             answers.forEach((a,i)=>{
                 if (blank(a)) return;
                 answered++;
-                if (JSON.stringify(stableAnswer(a,assigned.questions[i]))===JSON.stringify(map.get(assigned.questions[i].id))) score++;
+                const q=assigned.questions[i];
+                if (JSON.stringify(stableAnswer(a,q))===JSON.stringify(map.get(q.id))) score+=marksFor(id,q.type);
             });
             const committedAt=Date.now();
             if (committedAt>current.deadline+delivery) fail(410,'The delivery window ended. Check the exam instructions for recovery options.');
-            await db.prepare(`UPDATE official_attempts SET responses=?,position=?,next_at=?,revision=?,saved_at=?,
+            const finish=db.prepare(`UPDATE official_attempts SET responses=?,position=?,next_at=?,revision=?,saved_at=?,
                 status='submitted',submitted_at=?,receipt=?,score=?,answered=?
                 WHERE id=? AND status='active' AND session_version=? AND revision<? AND deadline+?>=?
                 AND EXISTS(SELECT 1 FROM official_allowances WHERE exam=official_attempts.exam AND participant=official_attempts.participant AND remaining_submissions>0)`)
                 .bind(responseBlob,position,nextAt,revision,committedAt,committedAt,crypto.randomUUID(),score,answered,
-                    current.id,current.session_version,revision,delivery,committedAt).run();
+                    current.id,current.session_version,revision,delivery,committedAt);
+            // The existing result trigger writes a 20-point default. Update only
+            // this new result in the same transaction. Older records keep their scale.
+            if (id==='main-quiz-r1') await db.batch([finish,db.prepare(`UPDATE official_results SET maximum=?
+                WHERE attempt_id=? AND exam=? AND changes()=1`).bind(maximumFor(id),current.id,id)]);
+            else await finish.run();
         }
         const saved=await findAttempt(db,id,owner);
         if (!saved) throw new Error('Attempt missing.');

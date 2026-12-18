@@ -6,6 +6,7 @@ export interface Meta {
     case_study: number; parent_id: string | null;
 }
 export interface Question {
+    marks?: number;
     text: string; options?: string[]; multiple?: boolean;
     kind?: 'sequence' | 'match'; tiles?: string[]; terms?: string[];
 }
@@ -22,6 +23,7 @@ export interface Exam {
     delivery_ms: number; enabled: number; results_published: number;
 }
 export interface Attempt {
+    maximum?: number;
     id: string; exam: string; participant: string; category: string; language: Language;
     bank_version: string; attempt_no: number; session_hash: string; session_version: number;
     revision: number; started_at: number; deadline: number; step_ms: number; delivery_ms: number;

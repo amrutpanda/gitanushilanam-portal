@@ -192,11 +192,35 @@ describe('official attempt lifecycle',()=>{
         const results=await Promise.all([call('submit',data),call('submit',data)]);
         expect(results[0].attempt.receipt).toBe(results[1].attempt.receipt);
         expect(results[0].attempt.result).toBe('pending_publication');
-        expect((await row()).score).toBe(20);
+        expect((await row()).score).toBe(34);
+        expect(issued.questions.reduce((n:number,q:any)=>n+q.marks,0)).toBe(34);
+        expect(await db.prepare('SELECT score,maximum FROM official_results').first()).toEqual({score:34,maximum:34});
+        expect(await db.prepare('SELECT score FROM official_attempt_history').first('score')).toBe(34);
         expect(await db.prepare('SELECT COUNT(*) n FROM official_results').first('n')).toBe(1);
         clock+=1_000_000;
         expect((await call('submit',data)).attempt.receipt).toBe(results[0].attempt.receipt);
         expect((await call('start',input())).attempt.status).toBe('submitted');
+    });
+    it.each([['MCQ-S',1],['TF',1],['MCQ-M',2],['Match',3],['Arrange',4]] as const)('weighted %s gives exactly %i marks for one correct answer',async(type,points)=>{
+        const issued=await call('start',input()),stored=await row();
+        const assigned=unpackAssignment(stored.assignment),bank=banks.find(b=>b.version===stored.bank_version)!;
+        const i=assigned.questions.findIndex(q=>q.type===type),q=assigned.questions[i];
+        expect(issued.questions[i].marks).toBe(points);
+        const answers=Array(20).fill(0);
+        answers[i]=displayedAnswer(bank.questions.find(b=>b.id===q.id)!.answer as Answer,q);
+        await db.prepare('UPDATE official_exams SET results_published=1').run();
+        const result=await call('submit',payload(issued.attempt,{answers}));
+        expect(result.attempt.result).toEqual({score:points,maximum:34});
+        expect((await row()).answered).toBe(1);
+    });
+    it('weighted grading gives no partial marks for incomplete tiles and keeps old scales readable',async()=>{
+        const issued=await call('start',input());
+        const answers=issued.questions.map((q:any)=>q.tiles?[1,...Array(q.tiles.length-1).fill(0)]:0);
+        await call('submit',payload(issued.attempt,{answers}));
+        expect((await row()).score).toBe(0);
+        await db.prepare('UPDATE official_results SET maximum=20').run();
+        await db.prepare('UPDATE official_exams SET results_published=1').run();
+        expect((await call('status')).attempt.result).toEqual({score:0,maximum:20});
     });
     it('saves at five minutes, rejects prior-question edits and stale saves, then retains incomplete attempts',async()=>{
         const issued=await call('start',input());
